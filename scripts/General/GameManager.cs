@@ -7,10 +7,10 @@ public partial class GameManager : Node
 
 	public int Score = 0;
 	public Rect2 WorldBounds = new Rect2(-5000, -5000, 10000, 10000);
-	public Godot.Collections.Dictionary<string, PackedScene> Scenes = new Godot.Collections.Dictionary<string, PackedScene>()
+	public Godot.Collections.Dictionary<string, string> Scenes = new Godot.Collections.Dictionary<string, string>()
 	{
-		{ "GameOver", GD.Load<PackedScene>("res://Scenes/UI/GameOver.tscn") },
-		{ "SurvivalMode" , GD.Load<PackedScene>("res://Scenes/LevelOne.tscn") }
+		{ "GameOver","res://Scenes/UI/GameOver.tscn" },
+		{ "SurvivalMode" ,"res://Scenes/LevelOne.tscn" }
 	};
 	public static GameManager Instance { get; private set; }
 
@@ -44,6 +44,6 @@ public partial class GameManager : Node
 	}
 	private void _ChangeSceneDeferred(string sceneKey)
 	{
-		GetTree().ChangeSceneToPacked(Scenes[sceneKey]);
+		GetTree().ChangeSceneToFile(Scenes[sceneKey]);
 	}
 }

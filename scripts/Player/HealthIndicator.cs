@@ -1,52 +1,51 @@
 using Godot;
 using System;
 
-public partial class HealthIndicator : Node2D
+public partial class HealthIndicator : Node
 {
+    [Export] public float MaxHealth = 100f;
 
-    [Export]
-    public float CurrentHealth = 100f;
+    public float CurrentHealth { get; private set; }
 
-    [Export]
-    public float MaxHealth = 100f;
+    private bool isDead = false;
 
-    [Export] public bool IsPlayer;
+    // 🔥 Signals
+    [Signal] public delegate void DiedEventHandler();
+    [Signal] public delegate void DamagedEventHandler(float currentHealth, float maxHealth);
 
-    [Signal]
-    public delegate void ShouldDieEventHandler();
-    [Signal]
-    public delegate void TookDamageEventHandler();
-    [Signal]
-    public delegate void PlayerTookDamageEventHandler(float CurrentHeal, float MaxHealth);
     public override void _Ready()
     {
-        UpdateHealth(0);
+        CurrentHealth = MaxHealth;
+        EmitSignal(SignalName.Damaged, CurrentHealth, MaxHealth);
     }
 
-    public void UpdateHealth(float damage)
+    // ✅ Apply damage (positive = damage, negative = heal optional)
+    public void ApplyDamage(float amount)
     {
-        CurrentHealth += damage;
-        if (IsPlayer)
-        {
-            EmitSignal(SignalName.PlayerTookDamage, CurrentHealth, MaxHealth);
-            if (CurrentHealth < 0)
-            {
-                EmitSignal(SignalName.ShouldDie);
-            
-            }
-        }
-        else
-        {
-            if (CurrentHealth < 0)
-            {
-                EmitSignal(SignalName.ShouldDie);
-            }
-            else
-            {
-                EmitSignal(SignalName.TookDamage);
+        if (isDead) return;
 
-            }
+        CurrentHealth -= amount;
+        CurrentHealth = Mathf.Clamp(CurrentHealth, 0, MaxHealth);
+
+        EmitSignal(SignalName.Damaged, CurrentHealth, MaxHealth);
+
+        if (CurrentHealth <= 0 && !isDead)
+        {
+            isDead = true;
+            EmitSignal(SignalName.Died);
         }
     }
 
+    // ✅ Optional healing method (cleaner API)
+    public void Heal(float amount)
+    {
+        if (isDead) return;
+
+        CurrentHealth += amount;
+        CurrentHealth = Mathf.Clamp(CurrentHealth, 0, MaxHealth);
+
+        EmitSignal(SignalName.Damaged, CurrentHealth, MaxHealth);
+    }
+
+    public bool IsDead() => isDead;
 }

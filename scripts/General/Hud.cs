@@ -11,7 +11,7 @@ public partial class Hud : Control
 	private Label TimerLabel;
 
 	private float elapsedTime = 0f;
-
+	private Label AnouncementLabel;
 	private float targetBoostValue = 100f;
 	private float targetCharge = 0f;
 	float currentAngle;
@@ -23,6 +23,7 @@ public partial class Hud : Control
 		SpeedMeter = GetNode<ColorRect>("BottomContainer/HBoxContainer/BottomCenterStatus/SpeedMeter");
 		ScoreLabel = GetNode<Label>("MarginContainer/HBoxContainer/ScoreLabel");
 		TimerLabel = GetNode<Label>("MarginContainer/HBoxContainer2/TimerLabel");
+		AnouncementLabel = GetNode<Label>("Anoucement");
 		GameManager.Instance.ScoreChanged += OnScoreUpdated;
 
 		var players = GetTree().GetNodesInGroup("PlayerObject");
@@ -36,10 +37,10 @@ public partial class Hud : Control
 
 			if (health != null)
 			{
-				health.PlayerTookDamage += OnHealthChanged;
+				health.Damaged += OnHealthChanged;
 				OnHealthChanged(health.CurrentHealth, health.MaxHealth);
 			}
-
+			(player as PlayerObject).CurrentZoneChanged += OnAnoucementChange;
 			control.ChargeUpdated += OnChargeUpdated;
 			control.BoostChanged += OnBoostChanged;
 			control.SpeedChanged += OnSpeedChanged;
@@ -49,8 +50,6 @@ public partial class Hud : Control
 	public override void _Process(double delta)
 	{
 		float dt = (float)delta;
-
-
 		ChargeBar.Value = Mathf.Lerp(
 			(float)ChargeBar.Value,
 			targetCharge,
@@ -107,6 +106,9 @@ public partial class Hud : Control
 	{
 		(SpeedMeter.Material as ShaderMaterial).SetShaderParameter("value", speedRatio);
 
-	
+	}
+	public void OnAnoucementChange(string annoucement)
+	{
+		this.AnouncementLabel.Text = annoucement;
 	}
 }

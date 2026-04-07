@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cjfeiqr3pst8f"]
+
+[ext_resource type="Script" uid="uid://ccaxlw671gxte" path="res://scripts/Player/HealthIndicator.cs" id="1_fxtmh"]
+
+[node name="Hitbox" type="Area2D" unique_id=2118200357]
+collision_layer = 2
+collision_mask = 9
+input_pickable = false
+
+[node name="HealthIndicator" type="Node2D" parent="." unique_id=588634463]
+script = ExtResource("1_fxtmh")
+
+[node name="HitboxCollider" type="CollisionPolygon2D" parent="." unique_id=1340005856]
+polygon = PackedVector2Array(-8, -4, -11, -10, -12, -8, -12, -2, -12, 5, -10, 7, -8, 7, -8, 2, -6, 2, -4, 3, -6, 5, -6, 10, -5, 11, -2, 9, 1, 9, 4, 10, 6, 10, 6, 5, 4, 4, 3, 5, 3, 2, 6, 1, 8, 2, 8, 7, 9, 8, 12, 6, 12, -9, 11, -10, 8, -8, 8, -3, 5, -3, 4, -5, 3, -7, 3, -10, 0, -11, -2, -10, -3, -7, -4, -6, -4, -4, -6, -3)

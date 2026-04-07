@@ -36,8 +36,8 @@
 [sub_resource type="Resource" id="Resource_5a1qa"]
 resource_local_to_scene = true
 script = ExtResource("8_alcsi")
-Speed = 800.0
-Acceleration = 250.0
+Speed = 250.0
+Acceleration = 70.0
 Friction = 2.0
 RotationSpeed = 2.0
 metadata/_custom_type_script = "uid://d10iglnkdck5e"
@@ -117,7 +117,8 @@ animations = [{
 }]
 
 [node name="PlayerObject" type="CharacterBody2D" unique_id=833827351 groups=["PlayerObject"]]
-collision_mask = 6
+visibility_layer = 15
+collision_mask = 15
 script = ExtResource("1_p2sgo")
 Damaged = ExtResource("2_7jct2")
 SlightDamage = ExtResource("3_dnrfy")
@@ -126,7 +127,6 @@ FullHealth = ExtResource("3_8b8mw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=980764683]
 position = Vector2(-0.57471263, 1.7241373)
-scale = Vector2(1.4846742, 1.0387931)
 texture = ExtResource("3_8b8mw")
 
 [node name="Canon" type="Marker2D" parent="." unique_id=1491459631]
@@ -139,7 +139,7 @@ one_shot = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1044933025]
 position = Vector2(-0.57471263, -0.57471263)
-polygon = PackedVector2Array(-0.57471263, -11.494253, -4.597701, -9.195402, -7.4712644, -2.8735633, -22.988506, 7.4712644, -21.83908, 13.21839, -8.571428, 8.571428, -5.747126, 8.620689, -2.8735633, 8.620689, -1.4285713, 8.571428, 4.0229883, 8.620689, 5.172414, 8.620689, 20.689655, 13.21839, 20.689655, 8.045977, 6.8965516, -2.2988505, 2.8735633, -10.344828)
+polygon = PackedVector2Array(0.57471263, -10.425287, -2.4252872, -8.425287, -5.4252872, -1.4252874, -15.425287, 8.574713, -13.425287, 13.574713, -8.571428, 8.571428, -5.747126, 8.620689, -2.8735633, 8.620689, -1.4285713, 8.571428, 4.0229883, 8.620689, 5.172414, 8.620689, 14.574713, 12.574713, 14.574713, 7.5747128, 5.5747128, -1.4252874, 2.5747128, -9.425287)
 
 [node name="EngineMarker" type="Marker2D" parent="." unique_id=240335635]
 position = Vector2(-0.57471263, 10.91954)
@@ -152,7 +152,7 @@ script = ExtResource("1_dnrfy")
 
 [node name="HealthIndicator" type="Node2D" parent="." unique_id=494965518]
 script = ExtResource("5_0cra0")
-IsPlayer = true
+MaxHealth = 900000000.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=25205993]
 visible = false

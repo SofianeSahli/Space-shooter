@@ -2,16 +2,109 @@
 
 [ext_resource type="Script" uid="uid://bufpix5w161is" path="res://scripts/Ennemies/Hunter.cs" id="1_40fbp"]
 [ext_resource type="Texture2D" uid="uid://dig3ua2fc8tna" path="res://arts/Ennemies/Kla'ed - Fighter - Base.png" id="2_6xs1j"]
+[ext_resource type="Texture2D" uid="uid://u7a4mxist08h" path="res://arts/Ennemies/Hunter/Engine/tile000.png" id="3_2kle7"]
+[ext_resource type="Texture2D" uid="uid://dqvt8s26pmtt2" path="res://arts/Ennemies/Hunter/Engine/tile001.png" id="4_txox5"]
+[ext_resource type="Texture2D" uid="uid://c1df2u7vu4b1o" path="res://arts/Ennemies/Hunter/Engine/tile002.png" id="5_3yj56"]
+[ext_resource type="Texture2D" uid="uid://d1a85hq0e4esg" path="res://arts/Ennemies/Hunter/Engine/tile003.png" id="6_os6xu"]
+[ext_resource type="Texture2D" uid="uid://c8vw4om3wjx8u" path="res://arts/Ennemies/Hunter/Engine/tile004.png" id="7_emrja"]
+[ext_resource type="Texture2D" uid="uid://c5eylherrijd" path="res://arts/Ennemies/Hunter/Engine/tile005.png" id="8_7e7gl"]
+[ext_resource type="Texture2D" uid="uid://b0ubwnl72afuc" path="res://arts/Ennemies/Hunter/Engine/tile006.png" id="9_5gd00"]
+[ext_resource type="Texture2D" uid="uid://p6p622xqp6me" path="res://arts/Ennemies/Hunter/Engine/tile007.png" id="10_hnmqe"]
+[ext_resource type="Texture2D" uid="uid://byplllifyq7q0" path="res://arts/Ennemies/Hunter/Engine/tile008.png" id="11_t2t0m"]
+[ext_resource type="Texture2D" uid="uid://ctlrxghdqppua" path="res://arts/Ennemies/Hunter/Engine/tile009.png" id="12_4bgcr"]
+[ext_resource type="Script" uid="uid://ccaxlw671gxte" path="res://scripts/Player/HealthIndicator.cs" id="13_txox5"]
+[ext_resource type="Texture2D" uid="uid://u53h2vur0dr5" path="res://arts/Ennemies/Hunter/DeahtAnimation/tile000.png" id="14_4bgcr"]
+[ext_resource type="Texture2D" uid="uid://broswxrrm64cf" path="res://arts/Ennemies/Hunter/DeahtAnimation/tile001.png" id="15_q437s"]
+[ext_resource type="Texture2D" uid="uid://db323wgvq0fdu" path="res://arts/Ennemies/Hunter/DeahtAnimation/tile002.png" id="16_l71nd"]
+[ext_resource type="Texture2D" uid="uid://dfm3nnvlkdkq8" path="res://arts/Ennemies/Hunter/DeahtAnimation/tile003.png" id="17_qycx3"]
+[ext_resource type="Texture2D" uid="uid://cgwosdnfu1am" path="res://arts/Ennemies/Hunter/DeahtAnimation/tile004.png" id="18_3qqcg"]
+[ext_resource type="Texture2D" uid="uid://bi4fgn8kuhk5q" path="res://arts/Ennemies/Hunter/DeahtAnimation/tile005.png" id="19_n4yfc"]
+[ext_resource type="Texture2D" uid="uid://c6xp11ryyki2y" path="res://arts/Ennemies/Hunter/DeahtAnimation/tile006.png" id="20_lq5tq"]
+[ext_resource type="Texture2D" uid="uid://cep3cipnjy40r" path="res://arts/Ennemies/Hunter/DeahtAnimation/tile007.png" id="21_mt2m2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_40fbp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_2kle7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_txox5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3yj56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_os6xu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_emrja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_7e7gl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_5gd00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_hnmqe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_t2t0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_4bgcr")
+}],
+"loop": true,
+"name": &"Boost",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vygg1"]
+animations = [{
+"frames": [{
+"duration": 0.9,
+"texture": ExtResource("14_4bgcr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_q437s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_l71nd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_qycx3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_3qqcg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_n4yfc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_lq5tq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_mt2m2")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 5.0
+}]
 
 [node name="HunterObject" type="CharacterBody2D" unique_id=861522211 groups=["Hunntersa", "RadarDetectable"]]
 scale = Vector2(2, 2)
-disable_mode = 2
-collision_layer = 2
-collision_mask = 9
+disable_mode = 1
+collision_layer = 4
+collision_mask = 15
 script = ExtResource("1_40fbp")
-Speed = 1800.0
-Acceleration = 900.0
+Speed = 300.0
+Acceleration = 150.0
 ShootCooldown = 1.5
+
+[node name="HitboxCollider" type="CollisionPolygon2D" parent="." unique_id=1035171907]
+visibility_layer = 9
+polygon = PackedVector2Array(-8, -4, -11, -10, -12, -8, -12, -2, -12, 5, -10, 7, -8, 7, -8, 2, -6, 2, -4, 3, -6, 5, -6, 10, -5, 11, -2, 9, 1, 9, 4, 10, 6, 10, 6, 5, 4, 4, 3, 5, 3, 2, 6, 1, 8, 2, 8, 7, 9, 8, 12, 6, 12, -9, 11, -10, 8, -8, 8, -3, 5, -3, 4, -5, 3, -7, 3, -10, 0, -11, -2, -10, -3, -7, -4, -6, -4, -4, -6, -3)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1478887082]
 texture = ExtResource("2_6xs1j")
@@ -19,17 +112,37 @@ texture = ExtResource("2_6xs1j")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=85374044]
 light_mask = 2
 polygon = PackedVector2Array(-8, -4, -11, -10, -12, -8, -12, -2, -12, 5, -10, 7, -8, 7, -8, 2, -6, 2, -4, 3, -6, 5, -6, 10, -5, 11, -2, 9, 1, 9, 4, 10, 6, 10, 6, 5, 4, 4, 3, 5, 3, 2, 6, 1, 8, 2, 8, 7, 9, 8, 12, 6, 12, -9, 11, -10, 8, -8, 8, -3, 5, -3, 4, -5, 3, -7, 3, -10, 0, -11, -2, -10, -3, -7, -4, -6, -4, -4, -6, -3)
-disabled = true
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1494136441]
-collision_layer = 2
-collision_mask = 9
+collision_layer = 4
+collision_mask = 15
 input_pickable = false
 
 [node name="HitboxCollider" type="CollisionPolygon2D" parent="Hitbox" unique_id=1629238192]
+light_mask = 3
 polygon = PackedVector2Array(-8, -4, -11, -10, -12, -8, -12, -2, -12, 5, -10, 7, -8, 7, -8, 2, -6, 2, -4, 3, -6, 5, -6, 10, -5, 11, -2, 9, 1, 9, 4, 10, 6, 10, 6, 5, 4, 4, 3, 5, 3, 2, 6, 1, 8, 2, 8, 7, 9, 8, 12, 6, 12, -9, 11, -10, 8, -8, 8, -3, 5, -3, 4, -5, 3, -7, 3, -10, 0, -11, -2, -10, -3, -7, -4, -6, -4, -4, -6, -3)
 
 [node name="Cannon" type="Marker2D" parent="." unique_id=260046049]
 position = Vector2(0, -13)
+
+[node name="EngineAnimator" type="AnimatedSprite2D" parent="." unique_id=1877035423]
+position = Vector2(0, 2.5)
+sprite_frames = SubResource("SpriteFrames_40fbp")
+animation = &"Boost"
+autoplay = "Boost"
+frame_progress = 0.11111111
+speed_scale = 80.0
+
+[node name="DeathAnimator" type="AnimatedSprite2D" parent="." unique_id=2143555662]
+process_mode = 3
+visible = false
+sprite_frames = SubResource("SpriteFrames_vygg1")
+animation = &"Death"
+frame = 7
+frame_progress = 1.0
+speed_scale = 2.0
+
+[node name="HealthIndicator" type="Node2D" parent="." unique_id=1714496288]
+script = ExtResource("13_txox5")
 
 [connection signal="body_entered" from="Hitbox" to="." method="OnBodyEntered"]

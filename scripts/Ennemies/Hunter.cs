@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Hunter : CharacterBody2D
+public partial class Hunter : CharacterBody2D, IDamageable
 {
 	[Export] public float Speed = 1500f;
 	[Export] public float Acceleration = 500f;
@@ -20,14 +20,18 @@ public partial class Hunter : CharacterBody2D
 	PackedScene Bullet;
 	Marker2D Cannon;
 	private RandomNumberGenerator rng = new RandomNumberGenerator();
-
+	private HealthIndicator HealthManger;
+	private bool isDying = false;
+	private AnimatedSprite2D DeathAnimator;
 	public override void _Ready()
 	{
 		rng.Randomize();
-		Bullet = GD.Load<PackedScene>("res://Scenes/Ennemies/EnnemiesBullet.tscn");
+		Bullet = GD.Load<PackedScene>("res://Scenes/Ennemies/Ammos/BulletRedEnnemies.tscn");
 		Cannon = GetNode<Marker2D>("Cannon");
-		var hitbox = GetNode<Area2D>("Hitbox");
-		hitbox.BodyEntered += OnBodyEntered;
+		DeathAnimator = GetNode<AnimatedSprite2D>("DeathAnimator");
+		HealthManger = DamageableHelper.Setup(this, OnShouldDie, OnTookDamage);
+
+
 		var players = GetTree().GetNodesInGroup("PlayerObject");
 		if (players.Count > 0)
 		{
@@ -112,7 +116,6 @@ public partial class Hunter : CharacterBody2D
 		Vector2 toPlayer = player.GlobalPosition - Cannon.GlobalPosition;
 		float distance = toPlayer.Length();
 		float travelTime = distance / speed;
-
 		float leadFactor = Mathf.Clamp(distance / 500f, 1f, 2.5f);
 		Vector2 predictedPosition = player.GlobalPosition + player.Velocity * travelTime * leadFactor;
 		Vector2 shootDirection = (predictedPosition - Cannon.GlobalPosition).Normalized();
@@ -129,4 +132,40 @@ public partial class Hunter : CharacterBody2D
 		{
 		}
 	}
+
+
+	private void OnAnimationFinished()
+	{
+		QueueFree();
+	}
+	public override void _ExitTree()
+	{
+		base._ExitTree();
+		DeathAnimator.AnimationFinished -= OnAnimationFinished;
+	}
+
+	public void OnShouldDie()
+	{
+		foreach (Node child in GetChildren())
+		{
+			if (child != DeathAnimator)
+			{
+				child.ProcessMode = ProcessModeEnum.Disabled;
+
+				if (child is CanvasItem canvasItem)
+					canvasItem.Visible = false;
+			}
+		}
+
+		DeathAnimator.Visible = true;
+		DeathAnimator.Play("Death");
+		DeathAnimator.AnimationFinished += OnAnimationFinished;
+	}
+
+	public void OnTookDamage(float CurrentHeal, float MaxHealth)
+	{
+
+	}
+
+	
 }

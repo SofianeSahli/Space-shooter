@@ -17,7 +17,6 @@ public partial class PlayerCamera : Camera2D
 
 		if (Player == null)
 		{
-			GD.PrintErr("Player not found in group!");
 			return;
 		}
 

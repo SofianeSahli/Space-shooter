@@ -38,11 +38,13 @@ animations = [{
 [node name="AsteroidSmall" type="Area2D" unique_id=2038348368]
 scale = Vector2(0.05, 0.05)
 collision_layer = 2
-collision_mask = 9
+collision_mask = 15
 script = ExtResource("1_limho")
 MaxSpeed = 400.0
+MinSpeed = 150.0
 RotationMaxAngle = 0.05
 RotationMinAngle = 0.09
+ImpactDamage = 25.0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=497988969]
 position = Vector2(-218.37262, -79.99999)
@@ -60,11 +62,8 @@ speed_scale = 0.5
 [node name="HealthIndicator" type="Node2D" parent="." unique_id=1389540981]
 position = Vector2(19.999998, 0)
 script = ExtResource("8_8j4yg")
-CurrentHealth = 50.0
 MaxHealth = 50.0
 
 [connection signal="body_entered" from="." to="." method="CollisionDetected"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnAnimationFinished"]
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="OnAnimationFinished"]
-[connection signal="ShouldDie" from="HealthIndicator" to="." method="ShouldDie"]
-[connection signal="TookDamage" from="HealthIndicator" to="." method="TookDamage"]

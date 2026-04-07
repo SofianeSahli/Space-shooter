@@ -15,7 +15,7 @@ public partial class Bullet : Area2D
 		tween.TweenProperty(this, "scale", DesiredScale, 0.5f)
 				 .SetTrans(Tween.TransitionType.Bounce)
 				 .SetEase(Tween.EaseType.Out);
-
+		BodyEntered += CollisionDetected;
 	}
 
 	public override void _Process(double delta)
@@ -28,15 +28,24 @@ public partial class Bullet : Area2D
 			moveDir = -Transform.Y; // fallback (player shooting)
 		Position += moveDir * Speed * (float)delta;
 	}
+
+
 	public void CollisionDetected(Node2D body)
 	{
-		HealthIndicator Health = body.GetNodeOrNull<HealthIndicator>("HealthIndicator");
-		if (Health == null) return;
-		Health.UpdateHealth(-ImpactDamage);
-		var impact = ImpactScene.Instantiate<Node2D>();
-		GD.Print("Spawn");
-		GetTree().CurrentScene.AddChild(impact);
+		GD.Print(body.Name);
 
+		Node target = body;
+		while (target != null && target.GetNodeOrNull<HealthIndicator>("HealthIndicator") == null)
+		{
+			target = target.GetParent();
+		}
+
+		if (target == null) return;
+
+		HealthIndicator health = target.GetNode<HealthIndicator>("HealthIndicator");
+		health.ApplyDamage(-ImpactDamage);
+		var impact = ImpactScene.Instantiate<Node2D>();
+		GetTree().CurrentScene.AddChild(impact);
 		impact.GlobalPosition = GlobalPosition;
 		QueueFree();
 	}

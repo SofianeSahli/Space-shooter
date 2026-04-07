@@ -5,8 +5,8 @@ public partial class Asteroids : Area2D
 {
 
 	float Score = 50f;
-	[Export] float MaxSpeed = 500f;
-	[Export] float MinSpeed = 350f;
+	[Export] float MaxSpeed;
+	[Export] float MinSpeed;
 	[Export] float RotationMaxAngle;
 	[Export] float RotationMinAngle;
 	[Export] float ImpactDamage;
@@ -26,7 +26,7 @@ public partial class Asteroids : Area2D
 
 		var screenSize = GetViewport().GetVisibleRect().Size;
 		var center = camera.GlobalPosition;
-		var halfSize = screenSize * 0.5f * camera.Zoom;
+		var halfSize = screenSize * camera.Zoom;
 		var left = center.X - halfSize.X;
 		var right = center.X + halfSize.X;
 		var top = center.Y - halfSize.Y;
@@ -60,9 +60,20 @@ public partial class Asteroids : Area2D
 	{
 		if (isDying) return;
 
-		HealthIndicator health = body.GetNodeOrNull<HealthIndicator>("HealthIndicator");
-		if (health == null) return;
-		health.UpdateHealth(-ImpactDamage);
+		Node target = body;
+
+		// 🔥 climb up until we find something with HealthIndicator
+		while (target != null && target.GetNodeOrNull<HealthIndicator>("HealthIndicator") == null)
+		{
+			target = target.GetParent();
+		}
+
+		if (target == null) return;
+
+		HealthIndicator health = target.GetNode<HealthIndicator>("HealthIndicator");
+
+		health.ApplyDamage(-ImpactDamage);
+
 		ShouldDie();
 	}
 
@@ -92,5 +103,6 @@ public partial class Asteroids : Area2D
 		base._ExitTree();
 		Animator.AnimationFinished -= OnAnimationFinished;
 	}
+
 
 }

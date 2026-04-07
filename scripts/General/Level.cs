@@ -4,24 +4,13 @@ using System.Collections.Generic;
 
 public partial class Level : Node2D
 {
-    [Export]
-    PackedScene AsteroidBluePrint = GD.Load<PackedScene>("res://Scenes/Ennemies/Asteroid.tscn");
-    [Export]
-    private Node2D AsteroidManager;
+
 
     public override void _Ready()
     {
-        AsteroidManager = GetNode<Node2D>("AsteroidManager");
-        SelectStarsParentAndLayout("Foreground/RedStars");
-        SelectStarsParentAndLayout("Foreground/GreenStars");
+    
     }
 
-    public void TimerTimeOut()
-    {
-        /*    var Asteroid = AsteroidBluePrint.Instantiate();
-            AsteroidManager.AddChild(Asteroid);
-        */
-    }
 
 
     private void SelectStarsParentAndLayout(string ParentName)

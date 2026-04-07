@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class PlayerObject : CharacterBody2D
+public partial class PlayerObject : CharacterBody2D, IDamageable
 {
 	[Export]
 	public Texture2D Damaged;
@@ -13,23 +13,54 @@ public partial class PlayerObject : CharacterBody2D
 	public Texture2D FullHealth;
 	public Sprite2D PlayerSprite;
 	private AnimatedSprite2D AnimatedSprite;
-
+	public String CurrentZone { get; set; }
 	private CollisionPolygon2D CollisionPolygon;
+	[Signal]
+	public delegate void CurrentZoneChangedEventHandler(string CurrentZone);
 	Camera2D Camera;
+	private HealthIndicator HealthIndicator;
 	public override void _Ready()
 	{
 		base._Ready();
 		PlayerSprite = GetNode<Sprite2D>("Sprite2D");
-		HealthIndicator healthIndicator = GetNode<HealthIndicator>("HealthIndicator");
-		healthIndicator.PlayerTookDamage += HealthUpdated;
-		healthIndicator.ShouldDie += PlayDeathAnimation;
+		HealthIndicator = DamageableHelper.Setup(this, OnShouldDie, OnTookDamage);
 		AnimatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		AnimatedSprite.AnimationFinished += OnAnimationFinished;
 		CollisionPolygon = GetNode<CollisionPolygon2D>("CollisionPolygon2D");
 	}
 	public void HealthUpdated(float current, float max)
 	{
-		float healthPercent = current / max;
+
+	}
+
+	public void PlayDeathAnimation()
+	{
+		PlayerSprite.Visible = false;
+		AnimatedSprite.Visible = true;
+		GetNode<Node2D>("EngineMarker").QueueFree();
+		AnimatedSprite.Play("Explosion");
+		CollisionPolygon.SetDeferred("disabled", true); ;
+	}
+	public void OnAnimationFinished()
+	{
+		GameManager.Instance.ChangeScene("GameOver");
+
+	}
+
+	public void ChangeCurrentZone(string NewZone)
+	{
+		CurrentZone = NewZone;
+		EmitSignal(SignalName.CurrentZoneChanged, CurrentZone);
+	}
+
+	public void OnShouldDie()
+	{
+		PlayDeathAnimation();
+	}
+
+	public void OnTookDamage(float CurrentHeal, float MaxHealth)
+	{
+		float healthPercent = CurrentHeal / MaxHealth;
 		if (healthPercent > 0.75f)
 		{
 			PlayerSprite.Texture = FullHealth;
@@ -48,17 +79,5 @@ public partial class PlayerObject : CharacterBody2D
 		}
 	}
 
-	public void PlayDeathAnimation()
-	{
-		PlayerSprite.Visible = false;
-		AnimatedSprite.Visible = true;
-		GetNode<Node2D>("EngineMarker").QueueFree();
-		AnimatedSprite.Play("Explosion");
-		CollisionPolygon.SetDeferred("disabled", true); ;
-	}
-	public void OnAnimationFinished()
-	{
-		GameManager.Instance.ChangeScene("GameOver");
 
-	}
 }

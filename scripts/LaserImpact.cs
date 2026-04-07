@@ -5,7 +5,6 @@ public partial class LaserImpact : GpuParticles2D
 {
 	public override void _Ready()
 	{
-		GD.Print("Spawned");
 		Restart();
 		Emitting = true;
 		OneShot = true;

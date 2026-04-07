@@ -28,7 +28,7 @@ public partial class Controls : Node2D
 		engine = Player.GetNode<Marker2D>("EngineMarker")
 					   .FindChild("*", true, false) as Engine;
 
-		Player.GetNode<HealthIndicator>("HealthIndicator").ShouldDie += () =>
+		Player.GetNode<HealthIndicator>("HealthIndicator").Died += () =>
 		{
 			IsDying = true;
 		};
@@ -64,6 +64,7 @@ public partial class Controls : Node2D
 
 	public override void _Process(double delta)
 	{
+		if (Player == null || IsDying) return;
 		if (Input.IsActionPressed("ui_accept"))
 		{
 			isCharging = true;
@@ -77,6 +78,7 @@ public partial class Controls : Node2D
 			EmitSignal(SignalName.ChargeUpdated, 0f);
 			ReleaseAttack();
 		}
+
 	}
 	// ------------------- BOOST SYSTEM (HOLD BASED) -------------------
 

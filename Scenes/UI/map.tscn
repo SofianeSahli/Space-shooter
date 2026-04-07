@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bkfa7u4pn173w"]
+
+[ext_resource type="Script" uid="uid://wtjuxwrj64v7" path="res://scripts/General/Map.cs" id="1_7lws2"]
+[ext_resource type="Texture2D" uid="uid://bdayuymcqrcmn" path="res://arts/Backgrounds/Blue Nebula 1 - 1024x1024.png" id="1_k3vwj"]
+[ext_resource type="Texture2D" uid="uid://b3o6x2uqts4ya" path="res://arts/MainShip/Main Ship - Base - Slight damage.png" id="3_yijh4"]
+
+[node name="Map" type="CanvasLayer" unique_id=266350271]
+follow_viewport_enabled = true
+follow_viewport_scale = 2.89
+script = ExtResource("1_7lws2")
+
+[node name="Control" type="Control" parent="." unique_id=1319051349]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MapContainer" type="MarginContainer" parent="Control" unique_id=1822495186]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="MapTexture" type="TextureRect" parent="Control/MapContainer" unique_id=992841760]
+layout_mode = 2
+texture = ExtResource("1_k3vwj")
+
+[node name="PlayerIcon" type="Sprite2D" parent="Control/MapContainer" unique_id=370067601]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_yijh4")

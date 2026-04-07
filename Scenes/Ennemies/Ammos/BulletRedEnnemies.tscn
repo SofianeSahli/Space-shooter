@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://d342uvyduknu"]
+
+[ext_resource type="Script" uid="uid://dlbfvnciyempm" path="res://scripts/Player/Ammos/Bullet.cs" id="1_g3wwk"]
+[ext_resource type="Texture2D" uid="uid://c5utk07iirl0v" path="res://arts/Bullets/bullet_red.png" id="2_i45ak"]
+
+[node name="BulletRed" type="Area2D" unique_id=1921236181]
+scale = Vector2(0.5, 0.5)
+disable_mode = 2
+collision_layer = 4
+collision_mask = 11
+input_pickable = false
+script = ExtResource("1_g3wwk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=941637696]
+texture = ExtResource("2_i45ak")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1255079822]
+light_mask = 8
+position = Vector2(0, -2)
+polygon = PackedVector2Array(-6, -20, 0, -26, 4, -22, 6, -16, 6, -8, 4, 2, 0, 22, -6, 0, -6, -10)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=960188310]
+
+[connection signal="area_entered" from="." to="." method="CollisionDetected"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="Destroy"]
