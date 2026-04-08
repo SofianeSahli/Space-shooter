@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cp374h8dax5f7"]
 
 [ext_resource type="Script" uid="uid://houaq16lpuo5" path="res://scripts/Player/Mouvement/Controls.cs" id="1_dnrfy"]
-[ext_resource type="Script" uid="uid://dquvyi5om50ux" path="res://scripts/PlayerObject.cs" id="1_p2sgo"]
+[ext_resource type="Script" uid="uid://dquvyi5om50ux" path="res://scripts/Player/PlayerObject.cs" id="1_tfryp"]
 [ext_resource type="Texture2D" uid="uid://m2sieljthp7a" path="res://arts/MainShip/Main Ship - Base - Damaged.png" id="2_7jct2"]
 [ext_resource type="Texture2D" uid="uid://cyfpi8xfp2raf" path="res://arts/MainShip/Main Ship - Base - Full health.png" id="3_8b8mw"]
 [ext_resource type="Texture2D" uid="uid://b3o6x2uqts4ya" path="res://arts/MainShip/Main Ship - Base - Slight damage.png" id="3_dnrfy"]
@@ -119,7 +119,7 @@ animations = [{
 [node name="PlayerObject" type="CharacterBody2D" unique_id=833827351 groups=["PlayerObject"]]
 visibility_layer = 15
 collision_mask = 15
-script = ExtResource("1_p2sgo")
+script = ExtResource("1_tfryp")
 Damaged = ExtResource("2_7jct2")
 SlightDamage = ExtResource("3_dnrfy")
 VeryDamaged = ExtResource("4_aafbm")
@@ -152,7 +152,6 @@ script = ExtResource("1_dnrfy")
 
 [node name="HealthIndicator" type="Node2D" parent="." unique_id=494965518]
 script = ExtResource("5_0cra0")
-MaxHealth = 900000000.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=25205993]
 visible = false

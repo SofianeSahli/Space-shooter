@@ -6,10 +6,11 @@
 [node name="BulletRed" type="Area2D" unique_id=1921236181]
 scale = Vector2(0.5, 0.5)
 disable_mode = 2
-collision_layer = 4
+collision_layer = 8
 collision_mask = 11
 input_pickable = false
 script = ExtResource("1_g3wwk")
+ImpactDamage = 25.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=941637696]
 texture = ExtResource("2_i45ak")

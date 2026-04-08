@@ -3,9 +3,9 @@
 [ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="1_8vcfy"]
 [ext_resource type="FontFile" uid="uid://bu5ipyv113ec8" path="res://arts/Fonts/CodexItalic-9Ma52.ttf" id="1_chfh5"]
 [ext_resource type="Script" uid="uid://cr5855bc7hy05" path="res://scripts/General/Hud.cs" id="2_puttd"]
-[ext_resource type="Script" uid="uid://lbgqogvpfg8c" path="res://Scenes/UI/Radar.cs" id="4_3ov73"]
 [ext_resource type="Shader" uid="uid://cbh3qfpytdi7n" path="res://Scenes/UI/Hud.gdshader" id="4_duido"]
 [ext_resource type="Shader" uid="uid://0jgbhin7jqsb" path="res://Shaders/Speed.gdshader" id="4_kdvds"]
+[ext_resource type="Script" uid="uid://lbgqogvpfg8c" path="res://scripts/Player/Radar.cs" id="5_kdvds"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_npgtc"]
 shader = ExtResource("4_kdvds")
@@ -168,7 +168,7 @@ theme_override_constants/margin_bottom = 15
 
 [node name="Panel" type="Panel" parent="BottomContainer/HBoxContainer/BottomRightStatus" unique_id=346777840]
 layout_mode = 2
-script = ExtResource("4_3ov73")
+script = ExtResource("5_kdvds")
 
 [node name="Radar" type="ColorRect" parent="BottomContainer/HBoxContainer/BottomRightStatus/Panel" unique_id=981066824]
 z_index = -3

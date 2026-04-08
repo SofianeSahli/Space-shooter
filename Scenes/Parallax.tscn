@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dgpgbmfb4sjcw"]
 
 [ext_resource type="Texture2D" uid="uid://bp8c5gaxcp3mi" path="res://arts/Starry background  - Layer 01 - Void.png" id="1_1na8k"]
-[ext_resource type="Shader" uid="uid://cq88jnh2183d5" path="res://Scenes/Parallax.gdshader" id="1_nam1v"]
 [ext_resource type="Texture2D" uid="uid://bpv4cwpn82x10" path="res://arts/Backgrounds/Animated/tile000.png" id="2_1na8k"]
 [ext_resource type="Texture2D" uid="uid://7a7bll2rrvj" path="res://arts/Backgrounds/Animated/tile001.png" id="3_nam1v"]
 [ext_resource type="Texture2D" uid="uid://cremjjkqh13c8" path="res://arts/Backgrounds/Animated/tile002.png" id="4_ojyoj"]
@@ -11,18 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://dfeh8nsn3k7lh" path="res://arts/Backgrounds/Animated/tile006.png" id="8_n7cpx"]
 [ext_resource type="Texture2D" uid="uid://dhadrht7mxrwq" path="res://arts/Backgrounds/Animated/tile007.png" id="9_4lkka"]
 [ext_resource type="Texture2D" uid="uid://b4ajcmocwdcny" path="res://arts/Backgrounds/Animated/tile008.png" id="10_a417p"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_nam1v"]
-shader = ExtResource("1_nam1v")
-shader_parameter/target_resolution = Vector2(1280, 730)
-shader_parameter/scroll_speed = Vector2(0, 0)
-shader_parameter/zoom = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ojyoj"]
-shader = ExtResource("1_nam1v")
-shader_parameter/target_resolution = Vector2(1280, 720)
-shader_parameter/scroll_speed = Vector2(0, 0)
-shader_parameter/zoom = 1.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_r42fk"]
 animations = [{
@@ -62,29 +49,22 @@ animations = [{
 [node name="Background" type="Node2D" unique_id=218395768]
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=2010811977]
-scroll_scale = Vector2(1.5, 1.5)
-scroll_offset = Vector2(0, 10)
-repeat_size = Vector2(1280, 720)
-autoscroll = Vector2(5, 5)
-screen_offset = Vector2(0.1, 0)
+repeat_size = Vector2(1, 1)
+autoscroll = Vector2(0.5, 5)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=102256017]
-material = SubResource("ShaderMaterial_nam1v")
-position = Vector2(1307.2999, 2859)
-scale = Vector2(7.348611, 1)
+position = Vector2(2244, 1442.4999)
+scale = Vector2(12.411111, 0.50399303)
 texture = ExtResource("1_1na8k")
 
 [node name="Parallax2D2" type="Parallax2D" parent="." unique_id=973471652]
 scale = Vector2(1.536, 1)
-repeat_size = Vector2(720, 720)
-autoscroll = Vector2(3, 3)
-limit_begin = Vector2(0, 0)
-limit_end = Vector2(0, 0)
+repeat_size = Vector2(1, 1)
+autoscroll = Vector2(10, 10)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Parallax2D2" unique_id=584250408]
-material = SubResource("ShaderMaterial_ojyoj")
-position = Vector2(516.2761, 421.00012)
-scale = Vector2(1.6133628, 2.2833335)
+position = Vector2(1841.0464, 1785.8779)
+scale = Vector2(5.7477875, 9.922899)
 sprite_frames = SubResource("SpriteFrames_r42fk")
 autoplay = "default"
 frame_progress = 0.0147454785

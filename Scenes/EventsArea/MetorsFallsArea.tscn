@@ -6,8 +6,8 @@
 script = ExtResource("1_4iwos")
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1481409989]
-position = Vector2(63.571594, 33.612854)
-polygon = PackedVector2Array(624.4284, -301.61285, 996.4284, -297.61285, 1529.4285, -274.61285, 2494.4285, -12.612854, 2646.4285, 1655.3872, 1617.4285, 1453.3872, 1074.4285, 1600.3872, -923.5716, 1513.3872, -1636.5715, 520.38715, -217.14827, -111.36238)
+scale = Vector2(0.2, 0.194)
+polygon = PackedVector2Array(-5020, -5000, 2984.428, -5000, 5000, -5092.613, 5000, 838.387, 5000, 7000, -489.572, 7000, -7000, 7000, -7000, -1427.835, -7000, -5000)
 
 [node name="AsteroidManager" type="Node2D" parent="." unique_id=1921340569]
 position = Vector2(70, 30)

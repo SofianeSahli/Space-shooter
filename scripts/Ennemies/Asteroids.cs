@@ -26,7 +26,7 @@ public partial class Asteroids : Area2D
 
 		var screenSize = GetViewport().GetVisibleRect().Size;
 		var center = camera.GlobalPosition;
-		var halfSize = screenSize * camera.Zoom;
+		var halfSize = (screenSize * 0.5f) / camera.Zoom;
 		var left = center.X - halfSize.X;
 		var right = center.X + halfSize.X;
 		var top = center.Y - halfSize.Y;

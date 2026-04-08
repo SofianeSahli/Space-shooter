@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cdkpg2eimdqrc"]
+
+[ext_resource type="Script" uid="uid://ccaxlw671gxte" path="res://scripts/Player/HealthIndicator.cs" id="1_lm71b"]
+[ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="2_avgmf"]
+
+[node name="HealthIndicator" type="Node2D" unique_id=614783873]
+script = ExtResource("1_lm71b")
+
+[node name="Control" type="Control" parent="." unique_id=358518935]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -42.0
+offset_top = -66.66667
+offset_right = 42.66667
+offset_bottom = 60.66667
+theme = ExtResource("2_avgmf")
+
+[node name="HealthBar" type="HSlider" parent="Control" unique_id=1150261611]
+modulate = Color(0.111202456, 0.73659796, 0, 1)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -127.33334
+offset_bottom = -119.33334
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_avgmf")

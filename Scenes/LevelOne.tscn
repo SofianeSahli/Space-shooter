@@ -1,22 +1,24 @@
 [gd_scene format=3 uid="uid://3734twhb0uys"]
 
 [ext_resource type="PackedScene" uid="uid://cp374h8dax5f7" path="res://Scenes/Character/PlayerObject.tscn" id="1_pkd3b"]
-[ext_resource type="Script" uid="uid://dlkech4n53m6j" path="res://scripts/General/Level.cs" id="1_tocei"]
-[ext_resource type="PackedScene" uid="uid://2rfelqlpgw7n" path="res://Scenes/Ennemies/Hunter.tscn" id="2_86mp4"]
-[ext_resource type="PackedScene" uid="uid://dgmwnfupaujhx" path="res://Scenes/Bullets/BulletImpact.tscn" id="2_ufbp1"]
 [ext_resource type="PackedScene" uid="uid://crtmbuvoshbul" path="res://Scenes/EventsArea/MetorsFallsArea.tscn" id="7_cvavm"]
 [ext_resource type="Script" uid="uid://dtuucmvie338f" path="res://scripts/Player/PlayerCamera.cs" id="7_vhmom"]
 [ext_resource type="PackedScene" uid="uid://bkfa7u4pn173w" path="res://Scenes/UI/map.tscn" id="8_86mp4"]
 [ext_resource type="PackedScene" uid="uid://bqhx50sd653iu" path="res://Scenes/UI/Hud.tscn" id="8_vhmom"]
 [ext_resource type="PackedScene" uid="uid://dgpgbmfb4sjcw" path="res://Scenes/Parallax.tscn" id="9_86mp4"]
+[ext_resource type="PackedScene" uid="uid://h3vffka84v34" path="res://Scenes/Ennemies/Dreadnought/Dreadnought.tscn" id="10_ufbp1"]
 
 [node name="RootLevel" type="Node2D" unique_id=1689617371]
-script = ExtResource("1_tocei")
 
-[node name="LaserImpact" parent="." unique_id=397705475 instance=ExtResource("2_ufbp1")]
-scale = Vector2(2, 2)
+[node name="Sprite2D" type="ColorRect" parent="." unique_id=1807483024]
+offset_left = -5000.0
+offset_top = -5000.0
+offset_right = 5000.0
+offset_bottom = 5000.0
+color = Color(0.37100083, 0.501479, 0.25678688, 1)
 
 [node name="Background3" parent="." unique_id=218395768 instance=ExtResource("9_86mp4")]
+position = Vector2(-1666, -666)
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1342020954]
 
@@ -28,19 +30,22 @@ position = Vector2(1589, 2443)
 [node name="Camera2D" type="Camera2D" parent="PlayerObject" unique_id=211750514]
 position = Vector2(-562, -1518)
 scale = Vector2(4.9999995, 4.9999995)
+zoom = Vector2(0.5, 0.5)
 process_callback = 0
 limit_smoothed = true
-position_smoothing_enabled = true
 drag_horizontal_offset = 0.07
 drag_vertical_offset = 0.07
+editor_draw_limits = true
+editor_draw_drag_margin = true
 script = ExtResource("7_vhmom")
 
 [node name="MeteorFallsArea" parent="." unique_id=198403118 instance=ExtResource("7_cvavm")]
-
-[node name="HunterObject" parent="." unique_id=861522211 instance=ExtResource("2_86mp4")]
-position = Vector2(1878, 2477)
+position = Vector2(439, -811)
 
 [node name="Map" parent="." unique_id=266350271 instance=ExtResource("8_86mp4")]
 visible = false
 follow_viewport_enabled = false
 follow_viewport_scale = 1.0
+
+[node name="Dreadnought" parent="." unique_id=1566359011 instance=ExtResource("10_ufbp1")]
+position = Vector2(1191, 2400)

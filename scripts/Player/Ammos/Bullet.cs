@@ -6,12 +6,15 @@ public partial class Bullet : Area2D
 	private PackedScene ImpactScene = GD.Load<PackedScene>("res://Scenes/Bullets/BulletImpact.tscn");
 
 	public float Speed { get; set; }
+	[Export]
 	public float ImpactDamage { get; set; }
+	[Export]
 	public Vector2 DesiredScale { get; set; }
 	public Vector2 Direction { get; set; } = Vector2.Zero;
 	public override void _Ready()
 	{
 		Tween tween = CreateTween();
+		GD.Print(ImpactDamage);
 		tween.TweenProperty(this, "scale", DesiredScale, 0.5f)
 				 .SetTrans(Tween.TransitionType.Bounce)
 				 .SetEase(Tween.EaseType.Out);
@@ -32,14 +35,12 @@ public partial class Bullet : Area2D
 
 	public void CollisionDetected(Node2D body)
 	{
-		GD.Print(body.Name);
 
 		Node target = body;
 		while (target != null && target.GetNodeOrNull<HealthIndicator>("HealthIndicator") == null)
 		{
 			target = target.GetParent();
 		}
-
 		if (target == null) return;
 
 		HealthIndicator health = target.GetNode<HealthIndicator>("HealthIndicator");

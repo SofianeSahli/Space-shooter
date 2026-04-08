@@ -1,0 +1,402 @@
+[gd_scene format=3 uid="uid://h3vffka84v34"]
+
+[ext_resource type="Script" uid="uid://c088gs25oxwnu" path="res://scripts/Ennemies/Dreadnought.cs" id="1_s42on"]
+[ext_resource type="Texture2D" uid="uid://dt0qopfe7y0f0" path="res://arts/Ennemies/Dreadnought/Engine/tile000.png" id="2_s42on"]
+[ext_resource type="Texture2D" uid="uid://jnytldcxduh2" path="res://arts/Ennemies/Dreadnought/Engine/tile001.png" id="3_n1hpo"]
+[ext_resource type="Texture2D" uid="uid://dgvebnrnkq5pm" path="res://arts/Ennemies/Dreadnought/Engine/tile002.png" id="4_prc6m"]
+[ext_resource type="Texture2D" uid="uid://kccpv8nkn5i5" path="res://arts/Ennemies/Dreadnought/Engine/tile003.png" id="5_txqsy"]
+[ext_resource type="Texture2D" uid="uid://de6iqj0kb2bcq" path="res://arts/Ennemies/Dreadnought/Engine/tile004.png" id="6_700wt"]
+[ext_resource type="Texture2D" uid="uid://b8xkbvdh805l5" path="res://arts/Ennemies/Dreadnought/Engine/tile005.png" id="7_bai3m"]
+[ext_resource type="Texture2D" uid="uid://dgcsys3rc2wl8" path="res://arts/Ennemies/Dreadnought/Engine/tile006.png" id="8_ar186"]
+[ext_resource type="Texture2D" uid="uid://bypbuhq2oyris" path="res://arts/Ennemies/Dreadnought/Engine/tile007.png" id="9_eb5ue"]
+[ext_resource type="Texture2D" uid="uid://mqsmnxlck771" path="res://arts/Ennemies/Dreadnought/Engine/tile008.png" id="10_5ygha"]
+[ext_resource type="Texture2D" uid="uid://bpjbvkoaxy3ej" path="res://arts/Ennemies/Dreadnought/Engine/tile009.png" id="11_wqtq8"]
+[ext_resource type="Texture2D" uid="uid://cqeuuxiajfqfp" path="res://arts/Ennemies/Dreadnought/Engine/tile010.png" id="12_vllw6"]
+[ext_resource type="Texture2D" uid="uid://5i81df8eksyi" path="res://arts/Ennemies/Dreadnought/Engine/tile011.png" id="13_7aivx"]
+[ext_resource type="Texture2D" uid="uid://dauneevnbi8sl" path="res://arts/Ennemies/Dreadnought/Attack/tile000.png" id="15_8l4j2"]
+[ext_resource type="PackedScene" uid="uid://cdkpg2eimdqrc" path="res://Scenes/Ennemies/HealthIndicator.tscn" id="15_50l6k"]
+[ext_resource type="Texture2D" uid="uid://bisylpq6iedss" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile000.png" id="16_50l6k"]
+[ext_resource type="Texture2D" uid="uid://dvrm1jc36attp" path="res://arts/Ennemies/Dreadnought/Attack/tile001.png" id="16_cw5tu"]
+[ext_resource type="Texture2D" uid="uid://dkmhnn487pq0a" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile001.png" id="17_h0og3"]
+[ext_resource type="Texture2D" uid="uid://b62jd61ahg8uc" path="res://arts/Ennemies/Dreadnought/Attack/tile002.png" id="17_x0at6"]
+[ext_resource type="Texture2D" uid="uid://ydwxlsqykr68" path="res://arts/Ennemies/Dreadnought/Attack/tile003.png" id="18_0fa44"]
+[ext_resource type="Texture2D" uid="uid://4a4m18774i72" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile002.png" id="18_u03mc"]
+[ext_resource type="Texture2D" uid="uid://bc18gr7qpxlup" path="res://arts/Ennemies/Dreadnought/Attack/tile004.png" id="19_kb3ud"]
+[ext_resource type="Texture2D" uid="uid://b6xpewnxv0huh" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile003.png" id="19_rq62p"]
+[ext_resource type="Texture2D" uid="uid://d1ja7a4moyqbo" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile004.png" id="20_ob24b"]
+[ext_resource type="Texture2D" uid="uid://dqmlqjv2fee43" path="res://arts/Ennemies/Dreadnought/Attack/tile005.png" id="20_va8l3"]
+[ext_resource type="Texture2D" uid="uid://1a4xj3lwvkam" path="res://arts/Ennemies/Dreadnought/Attack/tile006.png" id="21_01u0l"]
+[ext_resource type="Texture2D" uid="uid://dfk6fgk0sas7a" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile005.png" id="21_hpjx0"]
+[ext_resource type="Texture2D" uid="uid://coq6np8uvmmge" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile006.png" id="22_g21ao"]
+[ext_resource type="Texture2D" uid="uid://cpcouwsifty7c" path="res://arts/Ennemies/Dreadnought/Attack/tile007.png" id="22_ixtgx"]
+[ext_resource type="Texture2D" uid="uid://uhax08c7mnkq" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile007.png" id="23_h7unq"]
+[ext_resource type="Texture2D" uid="uid://oyjhu8fqv8fo" path="res://arts/Ennemies/Dreadnought/Attack/tile008.png" id="23_pjcq2"]
+[ext_resource type="Texture2D" uid="uid://bg5nujejaxug0" path="res://arts/Ennemies/Dreadnought/Attack/tile009.png" id="24_kocgj"]
+[ext_resource type="Texture2D" uid="uid://3a00rwlfo2vp" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile008.png" id="24_ull3s"]
+[ext_resource type="Texture2D" uid="uid://cd3mnpjw6xwpt" path="res://arts/Ennemies/Dreadnought/Attack/tile010.png" id="25_tucrd"]
+[ext_resource type="Texture2D" uid="uid://loeqatehvxcb" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile009.png" id="25_xv30g"]
+[ext_resource type="Texture2D" uid="uid://d0o4n0k2r8p3f" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile010.png" id="26_jfo4k"]
+[ext_resource type="Texture2D" uid="uid://cfoevkybn65mi" path="res://arts/Ennemies/Dreadnought/Attack/tile011.png" id="26_qfbf3"]
+[ext_resource type="Texture2D" uid="uid://bl832ms0uwy86" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile011.png" id="27_co3l8"]
+[ext_resource type="Texture2D" uid="uid://b722p3g0bwu63" path="res://arts/Ennemies/Dreadnought/Attack/tile012.png" id="27_n30e1"]
+[ext_resource type="Texture2D" uid="uid://c60q7r0262dkn" path="res://arts/Ennemies/Dreadnought/Attack/tile013.png" id="28_3wa4y"]
+[ext_resource type="Texture2D" uid="uid://c061r5n3xfyxs" path="res://arts/Ennemies/Dreadnought/Attack/tile014.png" id="29_0y6fd"]
+[ext_resource type="Texture2D" uid="uid://dybytwh003y72" path="res://arts/Ennemies/Dreadnought/Attack/tile015.png" id="30_7027s"]
+[ext_resource type="Texture2D" uid="uid://cswe4kwv7vqmm" path="res://arts/Ennemies/Dreadnought/Attack/tile016.png" id="31_6dic2"]
+[ext_resource type="Texture2D" uid="uid://ba2qpme1kmowa" path="res://arts/Ennemies/Dreadnought/Attack/tile017.png" id="32_yny2v"]
+[ext_resource type="Texture2D" uid="uid://dwyr3jh13pebv" path="res://arts/Ennemies/Dreadnought/Attack/tile018.png" id="33_3cvdc"]
+[ext_resource type="Texture2D" uid="uid://h3v35eeusial" path="res://arts/Ennemies/Dreadnought/Attack/tile019.png" id="34_sijk3"]
+[ext_resource type="Texture2D" uid="uid://cdn2b7lr4fsvn" path="res://arts/Ennemies/Dreadnought/Attack/tile020.png" id="35_78f6l"]
+[ext_resource type="Texture2D" uid="uid://bh6pjww11kt1a" path="res://arts/Ennemies/Dreadnought/Attack/tile021.png" id="36_wq1su"]
+[ext_resource type="Texture2D" uid="uid://cdf1yo75d5f4p" path="res://arts/Ennemies/Dreadnought/Attack/tile022.png" id="37_iks0s"]
+[ext_resource type="Texture2D" uid="uid://barby4bsaxlv3" path="res://arts/Ennemies/Dreadnought/Attack/tile023.png" id="38_s3nn7"]
+[ext_resource type="Texture2D" uid="uid://dwfbstlc2sgtl" path="res://arts/Ennemies/Dreadnought/Attack/tile024.png" id="39_f711f"]
+[ext_resource type="Texture2D" uid="uid://4j4isprctt5b" path="res://arts/Ennemies/Dreadnought/Attack/tile025.png" id="40_o2fs4"]
+[ext_resource type="Texture2D" uid="uid://bdrfycr3u4ijj" path="res://arts/Ennemies/Dreadnought/Attack/tile026.png" id="41_5nxv5"]
+[ext_resource type="Texture2D" uid="uid://bpq0webircssi" path="res://arts/Ennemies/Dreadnought/Attack/tile027.png" id="42_hwtfy"]
+[ext_resource type="Texture2D" uid="uid://ccga8s7qm1e1m" path="res://arts/Ennemies/Dreadnought/Attack/tile028.png" id="43_xqx3h"]
+[ext_resource type="Texture2D" uid="uid://b4ltbr820soig" path="res://arts/Ennemies/Dreadnought/Attack/tile029.png" id="44_krei7"]
+[ext_resource type="Texture2D" uid="uid://di05v3a0bs74e" path="res://arts/Ennemies/Dreadnought/Attack/tile030.png" id="45_qsutc"]
+[ext_resource type="Texture2D" uid="uid://ddwi6e0vee46k" path="res://arts/Ennemies/Dreadnought/Attack/tile031.png" id="46_0ld7t"]
+[ext_resource type="Texture2D" uid="uid://dsux208s4stfh" path="res://arts/Ennemies/Dreadnought/Attack/tile032.png" id="47_bvjw2"]
+[ext_resource type="Texture2D" uid="uid://btp5cibuhc1rd" path="res://arts/Ennemies/Dreadnought/Attack/tile033.png" id="48_y262n"]
+[ext_resource type="Texture2D" uid="uid://cv7rllmmcghr7" path="res://arts/Ennemies/Dreadnought/Attack/tile034.png" id="49_gwab4"]
+[ext_resource type="Texture2D" uid="uid://sdgg5te6bjhe" path="res://arts/Ennemies/Dreadnought/Attack/tile035.png" id="50_6dhjb"]
+[ext_resource type="Texture2D" uid="uid://buuirs4me0scs" path="res://arts/Ennemies/Dreadnought/Attack/tile036.png" id="51_epuj5"]
+[ext_resource type="Texture2D" uid="uid://0y170erbmjrg" path="res://arts/Ennemies/Dreadnought/Attack/tile037.png" id="52_3gyxj"]
+[ext_resource type="Texture2D" uid="uid://p762df7nxvff" path="res://arts/Ennemies/Dreadnought/Attack/tile038.png" id="53_msbi0"]
+[ext_resource type="Texture2D" uid="uid://docdl2pf21lnf" path="res://arts/Ennemies/Dreadnought/Attack/tile039.png" id="54_h0der"]
+[ext_resource type="Texture2D" uid="uid://5da6ctosklg" path="res://arts/Ennemies/Dreadnought/Attack/tile040.png" id="55_6mquh"]
+[ext_resource type="Texture2D" uid="uid://hq8137bv6q6c" path="res://arts/Ennemies/Dreadnought/Attack/tile041.png" id="56_njkmw"]
+[ext_resource type="Texture2D" uid="uid://b0fvn4mg60jus" path="res://arts/Ennemies/Dreadnought/Attack/tile042.png" id="57_kv27p"]
+[ext_resource type="Texture2D" uid="uid://2rmxj1fneoxe" path="res://arts/Ennemies/Dreadnought/Attack/tile043.png" id="58_mxdo5"]
+[ext_resource type="Texture2D" uid="uid://cf3gkxkmtab7r" path="res://arts/Ennemies/Dreadnought/Attack/tile044.png" id="59_7heoo"]
+[ext_resource type="Texture2D" uid="uid://hojf41ley6q4" path="res://arts/Ennemies/Dreadnought/Attack/tile045.png" id="60_ij0r6"]
+[ext_resource type="Texture2D" uid="uid://dcbdtfgkrf7gm" path="res://arts/Ennemies/Dreadnought/Attack/tile046.png" id="61_a86x3"]
+[ext_resource type="Texture2D" uid="uid://bdvmf4psxgbwy" path="res://arts/Ennemies/Dreadnought/Attack/tile047.png" id="62_adeer"]
+[ext_resource type="Texture2D" uid="uid://b4r0op8c2sont" path="res://arts/Ennemies/Dreadnought/Attack/tile048.png" id="63_7nwsq"]
+[ext_resource type="Texture2D" uid="uid://ly3xugrhahrw" path="res://arts/Ennemies/Dreadnought/Attack/tile049.png" id="64_odhfn"]
+[ext_resource type="Texture2D" uid="uid://ep854o464sun" path="res://arts/Ennemies/Dreadnought/Attack/tile050.png" id="65_igyrk"]
+[ext_resource type="Texture2D" uid="uid://dbyxxw2wsdv5m" path="res://arts/Ennemies/Dreadnought/Attack/tile051.png" id="66_pqqvu"]
+[ext_resource type="Texture2D" uid="uid://hua5xgasbybv" path="res://arts/Ennemies/Dreadnought/Attack/tile052.png" id="67_53d7k"]
+[ext_resource type="Texture2D" uid="uid://btw8d0d5o2pgh" path="res://arts/Ennemies/Dreadnought/Attack/tile053.png" id="68_k42gd"]
+[ext_resource type="Texture2D" uid="uid://b8dmuwmy36yjt" path="res://arts/Ennemies/Dreadnought/Attack/tile054.png" id="69_43e23"]
+[ext_resource type="Texture2D" uid="uid://dg5816ndwd4ru" path="res://arts/Ennemies/Dreadnought/Attack/tile055.png" id="70_i0hd8"]
+[ext_resource type="Texture2D" uid="uid://yqxm5l182gpo" path="res://arts/Ennemies/Dreadnought/Attack/tile056.png" id="71_yitn7"]
+[ext_resource type="Texture2D" uid="uid://crka3so7acf1v" path="res://arts/Ennemies/Dreadnought/Attack/tile057.png" id="72_sylb6"]
+[ext_resource type="Texture2D" uid="uid://bsqqnkf7rv54n" path="res://arts/Ennemies/Dreadnought/Attack/tile058.png" id="73_anb5h"]
+[ext_resource type="Texture2D" uid="uid://dscphaf8gpthp" path="res://arts/Ennemies/Dreadnought/Attack/tile059.png" id="74_pyi3j"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x13ik"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_s42on")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_n1hpo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_prc6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_txqsy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_700wt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bai3m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ar186")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_eb5ue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_5ygha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_wqtq8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_vllw6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_7aivx")
+}],
+"loop": true,
+"name": &"Boost",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n1hpo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_8l4j2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_cw5tu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_x0at6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_0fa44")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_kb3ud")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_va8l3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_01u0l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_ixtgx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_pjcq2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_kocgj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_tucrd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_qfbf3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_n30e1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_3wa4y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_0y6fd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_7027s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_6dic2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_yny2v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_3cvdc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_sijk3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_78f6l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_wq1su")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_iks0s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_s3nn7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_f711f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_o2fs4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_5nxv5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_hwtfy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_xqx3h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_krei7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_qsutc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_0ld7t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_bvjw2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_y262n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_gwab4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_6dhjb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_epuj5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_3gyxj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_msbi0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_h0der")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_6mquh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_njkmw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_kv27p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_mxdo5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_7heoo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_ij0r6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_a86x3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_adeer")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_7nwsq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_odhfn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_igyrk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_pqqvu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_53d7k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_k42gd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_43e23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_i0hd8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_yitn7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_sylb6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_anb5h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_pyi3j")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_50l6k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_h0og3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_u03mc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_rq62p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_ob24b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_hpjx0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_g21ao")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_h7unq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_ull3s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_xv30g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_jfo4k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_co3l8")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 5.0
+}]
+
+[node name="Dreadnought" type="CharacterBody2D" unique_id=1566359011 groups=["RadarDetectable"]]
+scale = Vector2(1.5, 1.5)
+collision_layer = 4
+collision_mask = 10
+script = ExtResource("1_s42on")
+PreferredDistance = 1000.0
+SlowRadius = 900.0
+ShootRange = 1500.0
+ShootCooldown = 1.0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1231903065]
+visible = false
+polygon = PackedVector2Array(-35, -32, -2, -49, 0, -50, 34, -33, 35, -4, 35, 19, 36, 22, 36, 34, 32, 37, 12, 47, 4, 47, 2, 48, -2, 48, -4, 46, -12, 46, -35, 36, -36, 23, -35, 22)
+
+[node name="Engine" type="AnimatedSprite2D" parent="." unique_id=609524093]
+sprite_frames = SubResource("SpriteFrames_x13ik")
+animation = &"Boost"
+autoplay = "Boost"
+frame = 5
+frame_progress = 0.814449
+
+[node name="HealthIndicator" parent="." unique_id=614783873 instance=ExtResource("15_50l6k")]
+position = Vector2(1.3333333, 120.00001)
+MaxHealth = 2500.0
+
+[node name="HitBox" type="Area2D" parent="." unique_id=845347213]
+visible = false
+collision_layer = 4
+
+[node name="HitboxCollider" type="CollisionPolygon2D" parent="HitBox" unique_id=1394195030]
+position = Vector2(-34.666668, -31.333334)
+polygon = PackedVector2Array(0, -0.66666603, 33.333336, -18.000002, 69.333336, -2.000002, 70, 66, 46.666668, 78, 22.666668, 78.66667, -0.66666794, 66.66667, -0.66666794, 55.333336)
+
+[node name="Animator" type="AnimatedSprite2D" parent="." unique_id=964277564 groups=["RadarDetectable"]]
+sprite_frames = SubResource("SpriteFrames_n1hpo")
+animation = &"Attack"
+speed_scale = 5.0
+
+[node name="Cannon" type="Marker2D" parent="." unique_id=1278209181]
+position = Vector2(0, -52)

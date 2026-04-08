@@ -8,7 +8,7 @@ public partial class Map : CanvasLayer
 	PlayerObject Player;
 	Sprite2D PlayerIcon;
 	MarginContainer MapContainer;
-	//
+	Rect2 WorldBound;
 	public override void _Ready()
 	{
 		ProcessMode = ProcessModeEnum.Always;
@@ -46,7 +46,7 @@ public partial class Map : CanvasLayer
 
 				mapPoints[i] = new Vector2(
 					normalized.X * MapSize.X,
-					(1f - normalized.Y) * MapSize.Y
+					 normalized.Y * MapSize.Y
 				);
 			}
 
@@ -92,6 +92,7 @@ public partial class Map : CanvasLayer
 
 			// 📌 layering (zones below player)
 			ui.ZIndex = 1;
+			WorldBound = GameManager.Instance.WorldBounds;
 
 			MapContainer.AddChild(ui);
 		}
@@ -105,21 +106,18 @@ public partial class Map : CanvasLayer
 			ToggleMap();
 		}
 	}
-
 	public override void _Process(double delta)
 	{
-		Rect2 worldBounds = GameManager.Instance.WorldBounds;
+		if (Player == null) return;
 
-		Vector2 normalized = (Player.GlobalPosition - worldBounds.Position) / worldBounds.Size;
-
+		Vector2 normalized = (Player.GlobalPosition - WorldBound.Position) / WorldBound.Size;
+		normalized.X = Mathf.Clamp(normalized.X, 0f, 1f);
+		normalized.Y = Mathf.Clamp(normalized.Y, 0f, 1f);
 		Vector2 mapPos = new Vector2(
 			normalized.X * MapSize.X,
-			normalized.Y * MapSize.Y
+			 normalized.Y * MapSize.Y // ✅ consistent with zones
 		);
-
 		PlayerIcon.Position = mapPos - PlayerIcon.Texture.GetSize() / 2;
-
-		// rotation
 		PlayerIcon.Rotation = Player.Rotation;
 	}
 

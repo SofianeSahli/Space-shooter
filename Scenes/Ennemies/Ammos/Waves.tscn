@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://du1jkwplcn135"]
+
+[ext_resource type="Script" uid="uid://dlbfvnciyempm" path="res://scripts/Player/Ammos/Bullet.cs" id="1_7wtmo"]
+[ext_resource type="Texture2D" uid="uid://uecvak785j38" path="res://arts/Bullets/Waves/tile000.png" id="1_iq6jx"]
+[ext_resource type="Texture2D" uid="uid://b12osca6lcnp2" path="res://arts/Bullets/Waves/tile001.png" id="2_7wtmo"]
+[ext_resource type="Texture2D" uid="uid://6p3jheubgt52" path="res://arts/Bullets/Waves/tile002.png" id="3_wckyp"]
+[ext_resource type="Texture2D" uid="uid://bghx08qfuihc6" path="res://arts/Bullets/Waves/tile003.png" id="4_0mqba"]
+[ext_resource type="Texture2D" uid="uid://cpv5j8y5pmo45" path="res://arts/Bullets/Waves/tile004.png" id="5_6mpmg"]
+[ext_resource type="Texture2D" uid="uid://c51mk4cxvb1t4" path="res://arts/Bullets/Waves/tile005.png" id="6_dv6r1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rvbgt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_iq6jx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7wtmo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wckyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0mqba")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6mpmg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_dv6r1")
+}],
+"loop": true,
+"name": &"Default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7wtmo"]
+size = Vector2(34.000008, 14.000001)
+
+[sub_resource type="Gradient" id="Gradient_7wtmo"]
+offsets = PackedFloat32Array(0, 0.38053098, 1)
+colors = PackedColorArray(0.9843137, 0.41960785, 0.11372549, 1, 0.79685664, 0.6124791, 0.0636835, 1, 1, 1, 0.59607846, 0.34901962)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wckyp"]
+gradient = SubResource("Gradient_7wtmo")
+width = 1
+height = 1
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0mqba"]
+lifetime_randomness = 0.8
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+particle_flag_damping_as_friction = true
+emission_shape_scale = Vector3(3.5, 0.1, 1)
+emission_shape = 3
+emission_box_extents = Vector3(5, 5, 1)
+inherit_velocity_ratio = 1.0
+direction = Vector3(1, 20, 0)
+spread = 60.789
+initial_velocity_min = 42.579998
+initial_velocity_max = 42.579998
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
+gravity = Vector3(0, 0, 0)
+
+[node name="Waves" type="Area2D" unique_id=1586390607]
+scale = Vector2(2, 2)
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_7wtmo")
+ImpactDamage = 75.0
+DesiredScale = Vector2(5, 5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1914012950]
+sprite_frames = SubResource("SpriteFrames_rvbgt")
+animation = &"Default"
+autoplay = "Default"
+frame = 1
+frame_progress = 0.9685123
+speed_scale = 7.0
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="." unique_id=296980965]
+visible = false
+position = Vector2(-0.19999997, 2.2000005)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_7wtmo")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=749737946]
+position = Vector2(1, 2)
+amount = 700
+texture = SubResource("GradientTexture2D_wckyp")
+process_material = SubResource("ParticleProcessMaterial_0mqba")
