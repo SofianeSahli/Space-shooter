@@ -1,22 +1,19 @@
 using Godot;
 using System;
 
-public partial class Map : CanvasLayer
+public partial class Map : MarginContainer
 {
 
 	Vector2 MapSize;
 	PlayerObject Player;
 	Sprite2D PlayerIcon;
-	MarginContainer MapContainer;
 	Rect2 WorldBound;
 	public override void _Ready()
 	{
 		ProcessMode = ProcessModeEnum.Always;
-		ProcessMode = ProcessModeEnum.Always;
-		PlayerIcon = GetNode<Sprite2D>("Control/MapContainer/PlayerIcon");
+		PlayerIcon = GetNode<Sprite2D>("PlayerIcon");
 		var players = GetTree().GetNodesInGroup("PlayerObject");
-		MapSize = GetNode<Control>("Control").Size;
-		MapContainer = GetNode<MarginContainer>("Control/MapContainer");
+		MapSize = GetParent<Control>().Size;
 		if (players.Count > 0)
 		{
 			Player = (players[0] as PlayerObject);
@@ -50,62 +47,39 @@ public partial class Map : CanvasLayer
 				);
 			}
 
-			// 🎨 --- FILL (soft transparent) ---
 			Color fillColor = area.Color;
 			fillColor.A = 0.15f;
-
 			fill.Polygon = mapPoints;
 			fill.Color = fillColor;
-
-			// 🔲 --- OUTLINE (strong + clean) ---
 			outline.Points = mapPoints;
 			outline.Closed = true;
 			outline.Width = 3;
-
 			Color outlineColor = area.Color;
 			outlineColor.A = 0.9f;
-
 			outline.DefaultColor = outlineColor;
-
-			// ✨ --- OPTIONAL GLOW (fake) ---
 			outline.Width = 4;
 			outline.DefaultColor = outlineColor.Lightened(0.2f);
-
-			// 🏷️ --- LABEL (better centering) ---
 			Vector2 center = Vector2.Zero;
 			foreach (var p in mapPoints)
 				center += p;
 
 			center /= mapPoints.Length;
-
 			label.Text = area.ZoneName;
 			label.HorizontalAlignment = HorizontalAlignment.Center;
 			label.VerticalAlignment = VerticalAlignment.Center;
-
 			label.Size = new Vector2(220, 60);
 			label.Position = center - label.Size / 2;
-
-			// ✨ nicer readability
 			label.Modulate = Colors.White;
 			label.AddThemeColorOverride("font_outline_color", Colors.Black);
 			label.AddThemeConstantOverride("outline_size", 6);
-
-			// 📌 layering (zones below player)
 			ui.ZIndex = 1;
 			WorldBound = GameManager.Instance.WorldBounds;
 
-			MapContainer.AddChild(ui);
+			AddChild(ui);
 		}
 	}
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Input(InputEvent @event)
-	{
 
-		if (Input.IsActionJustPressed("Map"))
-		{
-			ToggleMap();
-		}
-	}
 	public override void _Process(double delta)
 	{
 		if (Player == null) return;
@@ -120,10 +94,11 @@ public partial class Map : CanvasLayer
 		PlayerIcon.Position = mapPos - PlayerIcon.Texture.GetSize() / 2;
 		PlayerIcon.Rotation = Player.Rotation;
 	}
-
+/*
 	private void ToggleMap()
 	{
-		Visible = !Visible;
-		GetTree().Paused = Visible;
+		GetParent().GetParent<CanvasLayer>().Visible = !GetParent().GetParent<CanvasLayer>().Visible;
+		GetTree().Paused = GetParent().GetParent<CanvasLayer>().Visible;
 	}
+*/
 }

@@ -17,6 +17,7 @@ public partial class Controls : Node2D
 
 	public bool IsDying { get; set; } = false;
 	private Engine engine;
+
 	private float lastBoostValue = -1f;
 	private bool lastCoolingState = false;
 
@@ -33,7 +34,7 @@ public partial class Controls : Node2D
 			IsDying = true;
 		};
 
-
+	GD.Print(engine.Stats.BoostMultiplier);
 	}
 
 	private void ReleaseAttack()
@@ -135,27 +136,46 @@ public partial class Controls : Node2D
 	private void PhysicsHandling(float dt)
 	{
 		Vector2 velocity = Player.Velocity;
+		Vector2 mousePos = GetGlobalMousePosition();
+		Vector2 toMouse = mousePos - Player.GlobalPosition;
 
-		float rotationInput = Input.GetAxis("ui_left", "ui_right");
-		Player.Rotation += rotationInput * engine.Stats.RotationSpeed * dt;
+		if (toMouse.Length() > 5f)
+		{
+			float targetRotation = toMouse.Angle() + Mathf.Pi / 2f;
 
-		float moveInput = Input.GetAxis("ui_down", "ui_up");
+			Player.Rotation = Mathf.LerpAngle(
+				Player.Rotation,
+				targetRotation,
+				engine.Stats.RotationSpeed * dt
+			);
+		}
+
+		// 🎮 --- 2D Input ---
+		Vector2 input = new Vector2(
+			Input.GetAxis("ui_left", "ui_right"),
+			Input.GetAxis( "ui_down","ui_up")
+		);
+
+		if (input.Length() > 1f)
+			input = input.Normalized();
+
 		float maxSpeed = engine.Stats.Speed;
 
-		if (moveInput != 0)
+		if (input != Vector2.Zero)
 		{
 			float currentSpeed = engine.Stats.Speed;
 			float currentAcceleration = engine.Stats.Acceleration;
+			float speedFactor = 1f;
 
-			if (moveInput < 0)
-			{
-				currentSpeed /= 3f;
-				maxSpeed /= 3f;
-			}
+			if (input.Y < 0 || Mathf.Abs(input.X) > 0)
+				speedFactor = 0.33f;
 
+			currentSpeed *= speedFactor;
+			maxSpeed *= speedFactor;
 			if (engine.Stats.IsBoosting)
 			{
 				engine.UpdateAnimation(EngineData.BOOST_ANIMATION);
+
 				currentSpeed *= engine.Stats.BoostMultiplier;
 				maxSpeed *= engine.Stats.BoostMultiplier;
 				currentAcceleration *= engine.Stats.BoostAccelerationModifier;
@@ -164,27 +184,31 @@ public partial class Controls : Node2D
 			{
 				engine.UpdateAnimation(EngineData.MOVING_ANIMATION);
 			}
-
 			Vector2 forward = -Player.Transform.Y;
+			Vector2 right = Player.Transform.X;
 
-			if (engine.Stats.IsBoosting && moveInput > 0)
+			Vector2 moveDir =
+				forward * input.Y +
+				right * input.X;
+
+			if (engine.Stats.IsBoosting && input.Y > 0)
 			{
 				velocity += forward * 200f;
 			}
 
 			velocity = velocity.MoveToward(
-				forward * moveInput * currentSpeed,
+				moveDir * currentSpeed,
 				currentAcceleration * dt
 			);
 		}
 		else
 		{
-			engine.UpdateAnimation("");
 			velocity = velocity.MoveToward(
 				Vector2.Zero,
 				engine.Stats.Friction * dt
 			);
 		}
+
 		velocity = velocity.LimitLength(maxSpeed);
 		Player.Velocity = velocity;
 		engine?.ChangeAnimation(velocity);

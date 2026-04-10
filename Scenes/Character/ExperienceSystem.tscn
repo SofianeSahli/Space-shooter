@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c3fawqy6cerwd"]
+
+[ext_resource type="Script" uid="uid://baicihqaef1w" path="res://scripts/Player/ExperienceSystem.cs" id="1_geylw"]
+
+[node name="ExperiencesSystem" type="Node2D" unique_id=1153985384]
+script = ExtResource("1_geylw")

@@ -20,6 +20,9 @@ public partial class Hunter : BaseEnnemy
     {
         Vector2 toPlayer = player.GlobalPosition - GlobalPosition;
         float distance = toPlayer.Length();
+        if (distance >= DetectionRange && !TargetLocked)
+            return;
+        TargetLocked = true;
         Vector2 direction = toPlayer.Normalized();
 
         Rotation = direction.Angle() + Mathf.Pi / 2f;

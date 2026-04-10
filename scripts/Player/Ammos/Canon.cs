@@ -6,17 +6,58 @@ public partial class Canon : Marker2D
 	public PackedScene Laser;
 	private bool CanShoot = true;
 	Timer ShootTimer;
+	Line2D AimingLine;
+
 	public override void _Ready()
 	{
 		Laser = GD.Load<PackedScene>("res://Scenes/Bullets/BulletRed.tscn");
 		ShootTimer = GetNode<Timer>("BaseShotTimer");
+		AimingLine = GetNode<Line2D>("AimingLine");
+		var Control = GetParent().GetNodeOrNull<Controls>("ControlNode");
+		AimingLine.Visible = false;
+
+		if (Control != null)
+		{
+			Control.ShootSignal += OnBaseShoot;
+			Control.ChargeUpdated += UpdateAimingLine;
+		}
 	}
 
-	public override void _Process(double delta)
+	public void UpdateAimingLine(float chargePercent)
 	{
+		if (chargePercent == 0)
+			return;
+		AimingLine.Visible = true;
+
+		Vector2 start = Vector2.Zero;
+
+		// direction player is facing
+		Vector2 direction = Vector2.Up.Rotated(Rotation);
+
+		float length = 600f;
+
+		var space = GetWorld2D().DirectSpaceState;
+
+		var query = PhysicsRayQueryParameters2D.Create(
+			GlobalPosition,
+			GlobalPosition + direction * length
+		);
+
+		var result = space.IntersectRay(query);
+
+		Vector2 end;
+
+		if (result.Count > 0)
+		{
+			end = ToLocal((Vector2)result["position"]);
+		}
+		else
+		{
+			end = direction * length;
+		}
+
+		AimingLine.Points = new Vector2[] { start, end };
 	}
-
-
 	public void OnBaseShoot(float chargePercent)
 	{
 		if (!CanShoot) return;
@@ -33,6 +74,7 @@ public partial class Canon : Marker2D
 		projectile.GlobalPosition = GetParent<PlayerObject>().GlobalPosition;
 		projectile.Rotation = GetParent<PlayerObject>().Rotation;
 		GetTree().CurrentScene.AddChild(projectile);
+		AimingLine.Visible = false;
 
 		ShootTimer.Start();
 	}

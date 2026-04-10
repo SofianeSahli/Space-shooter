@@ -121,13 +121,12 @@ animations = [{
 }]
 
 [node name="HunterObject" type="CharacterBody2D" unique_id=861522211 groups=["Hunntersa", "RadarDetectable"]]
-scale = Vector2(1.5, 1.5)
 disable_mode = 1
 collision_layer = 4
 collision_mask = 11
 script = ExtResource("1_40fbp")
-PreferredDistance = 300.0
-SlowRadius = 50.0
+PreferredDistance = 200.0
+SlowRadius = 150.0
 Speed = 300.0
 Acceleration = 150.0
 ShootCooldown = 0.5

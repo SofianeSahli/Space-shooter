@@ -5,11 +5,13 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
 {
     [Export] public float Speed = 1000f;
     [Export] public float Acceleration = 400f;
-
+    [Export] public float DetectionRange = 800f;
     [Export] public float ShootRange = 500f;
     [Export] public float ShootCooldown = 1.5f;
     [Export] public float ExperienceReward = 150f;
     protected float shootTimer = 0f;
+    protected bool TargetLocked = false;
+
     protected CharacterBody2D player;
 
     protected PackedScene BulletScene;
@@ -123,7 +125,7 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
     {
         if (IsDying) return;
         IsDying = true;
-
+        GiveExperienceToPlayer();
         foreach (Node child in GetChildren())
         {
             if (child != Animator)
@@ -173,4 +175,15 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
         return separation * 400f; // tweak this
     }
     public abstract void OnTookDamage(float current, float max);
+
+    public void GiveExperienceToPlayer()
+    {
+        if (player == null)
+            return;
+        var ExperienceSytem = player.GetNodeOrNull<ExperienceSystem>("ExperienceSystem");
+        if (ExperienceSytem == null)
+            return;
+
+        ExperienceSytem.AddExperience(ExperienceReward);
+    }
 }

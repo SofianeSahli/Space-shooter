@@ -17,6 +17,7 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 	private CollisionPolygon2D CollisionPolygon;
 	[Signal]
 	public delegate void CurrentZoneChangedEventHandler(string CurrentZone);
+
 	Camera2D Camera;
 	private HealthIndicator HealthIndicator;
 	public override void _Ready()
@@ -27,11 +28,7 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 		AnimatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		AnimatedSprite.AnimationFinished += OnAnimationFinished;
 		CollisionPolygon = GetNode<CollisionPolygon2D>("CollisionPolygon2D");
-	}
-	public void HealthUpdated(float current, float max)
-	{
-
-	}
+	}	
 
 	public void PlayDeathAnimation()
 	{
@@ -61,7 +58,6 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 	public void OnTookDamage(float CurrentHeal, float MaxHealth)
 	{
 		float healthPercent = CurrentHeal / MaxHealth;
-		GD.Print(CurrentHeal, MaxHealth);
 		if (healthPercent > 0.75f)
 		{
 			PlayerSprite.Texture = FullHealth;

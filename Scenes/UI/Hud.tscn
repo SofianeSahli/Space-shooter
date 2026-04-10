@@ -2,10 +2,22 @@
 
 [ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="1_8vcfy"]
 [ext_resource type="FontFile" uid="uid://bu5ipyv113ec8" path="res://arts/Fonts/CodexItalic-9Ma52.ttf" id="1_chfh5"]
-[ext_resource type="Script" uid="uid://cr5855bc7hy05" path="res://scripts/General/Hud.cs" id="2_puttd"]
+[ext_resource type="Script" uid="uid://cr5855bc7hy05" path="res://scripts/General/HUD/Hud.cs" id="2_npgtc"]
 [ext_resource type="Shader" uid="uid://cbh3qfpytdi7n" path="res://Scenes/UI/Hud.gdshader" id="4_duido"]
-[ext_resource type="Shader" uid="uid://0jgbhin7jqsb" path="res://Shaders/Speed.gdshader" id="4_kdvds"]
+[ext_resource type="Shader" uid="uid://dgbij6ejdmyax" path="res://Shaders/Speed.gdshader" id="4_kdvds"]
+[ext_resource type="Script" uid="uid://d2fdirxuhac2l" path="res://scripts/General/HUD/BottomLeftStatusHUD.cs" id="4_npgtc"]
 [ext_resource type="Script" uid="uid://lbgqogvpfg8c" path="res://scripts/Player/Radar.cs" id="5_kdvds"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_npgtc"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.5564456, 0.758758, 0, 0.3137255)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_npgtc"]
 shader = ExtResource("4_kdvds")
@@ -39,7 +51,35 @@ offset_left = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_8vcfy")
-script = ExtResource("2_puttd")
+script = ExtResource("2_npgtc")
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1295158929]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 32
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=199631252]
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="MarginContainer2/HBoxContainer" unique_id=632878425]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_8vcfy")
+theme_override_styles/panel = SubResource("StyleBoxFlat_npgtc")
+
+[node name="LevelUpLabel" type="Label" parent="MarginContainer2/HBoxContainer/Panel" unique_id=636198093]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Press F To open skill Tree
+"
+autowrap_mode = 3
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2062677232]
 layout_mode = 1
@@ -101,6 +141,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 8
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_bottom = 15
+script = ExtResource("4_npgtc")
 
 [node name="Box" type="VBoxContainer" parent="BottomContainer/HBoxContainer/BottomLeftStatus" unique_id=705609124]
 layout_mode = 2
@@ -143,6 +184,19 @@ text = "Engin Boost"
 [node name="EngineBoost" type="HSlider" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box/EngineBoostContainer" unique_id=940715543]
 layout_mode = 2
 step = 0.1
+
+[node name="ExperienceContainer" type="VBoxContainer" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box" unique_id=2027147423]
+layout_mode = 2
+
+[node name="ExperienceLabel" type="Label" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box/ExperienceContainer" unique_id=432533112]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="ExperienceSlider" type="HSlider" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box/ExperienceContainer" unique_id=201073962]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
 
 [node name="BottomCenterStatus" type="MarginContainer" parent="BottomContainer/HBoxContainer" unique_id=674219261]
 layout_mode = 2

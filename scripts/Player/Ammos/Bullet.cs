@@ -14,7 +14,6 @@ public partial class Bullet : Area2D
 	public override void _Ready()
 	{
 		Tween tween = CreateTween();
-		GD.Print(ImpactDamage);
 		tween.TweenProperty(this, "scale", DesiredScale, 0.5f)
 				 .SetTrans(Tween.TransitionType.Bounce)
 				 .SetEase(Tween.EaseType.Out);

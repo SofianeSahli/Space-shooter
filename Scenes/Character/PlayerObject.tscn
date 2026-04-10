@@ -7,9 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://b3o6x2uqts4ya" path="res://arts/MainShip/Main Ship - Base - Slight damage.png" id="3_dnrfy"]
 [ext_resource type="Texture2D" uid="uid://cd371uijunpka" path="res://arts/MainShip/Main Ship - Base - Very damaged.png" id="4_aafbm"]
 [ext_resource type="Script" uid="uid://ccaxlw671gxte" path="res://scripts/Player/HealthIndicator.cs" id="5_0cra0"]
-[ext_resource type="Script" uid="uid://p8fvvexievw0" path="res://scripts/Player/Canon.cs" id="6_dnrfy"]
+[ext_resource type="Script" uid="uid://p8fvvexievw0" path="res://scripts/Player/Ammos/Canon.cs" id="6_alcsi"]
 [ext_resource type="PackedScene" uid="uid://cilqcxylo3v85" path="res://Scenes/Character/BaseEngine.tscn" id="7_5a1qa"]
-[ext_resource type="Script" uid="uid://d10iglnkdck5e" path="res://scripts/Player/Engine/EngineData.cs" id="8_alcsi"]
 [ext_resource type="Texture2D" uid="uid://2djlg7g3aa0v" path="res://arts/Explosion/00_explosion.png" id="9_7t5y5"]
 [ext_resource type="Texture2D" uid="uid://brf41oss34b5a" path="res://arts/Explosion/01_explosion.png" id="10_omxeo"]
 [ext_resource type="Texture2D" uid="uid://bdebxmidhixod" path="res://arts/Explosion/02_explosion.png" id="11_5a1qa"]
@@ -32,15 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://dpas8cj28ch5q" path="res://arts/Explosion/19_explosion.png" id="28_k7ep6"]
 [ext_resource type="Texture2D" uid="uid://do57tyr41tqhv" path="res://arts/Explosion/20_explosion.png" id="29_l87ni"]
 [ext_resource type="Texture2D" uid="uid://dwhbq0rhry3s4" path="res://arts/Explosion/21_explosion.png" id="30_eldix"]
-
-[sub_resource type="Resource" id="Resource_5a1qa"]
-resource_local_to_scene = true
-script = ExtResource("8_alcsi")
-Speed = 250.0
-Acceleration = 70.0
-Friction = 2.0
-RotationSpeed = 2.0
-metadata/_custom_type_script = "uid://d10iglnkdck5e"
+[ext_resource type="PackedScene" uid="uid://c3fawqy6cerwd" path="res://Scenes/Character/ExperienceSystem.tscn" id="33_alcsi"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4lkub"]
 animations = [{
@@ -131,11 +122,16 @@ texture = ExtResource("3_8b8mw")
 
 [node name="Canon" type="Marker2D" parent="." unique_id=1491459631]
 position = Vector2(0, -13.793103)
-script = ExtResource("6_dnrfy")
+script = ExtResource("6_alcsi")
 
 [node name="BaseShotTimer" type="Timer" parent="Canon" unique_id=1677743442]
 wait_time = 1.009
 one_shot = true
+
+[node name="AimingLine" type="Line2D" parent="Canon" unique_id=1130711973]
+points = PackedVector2Array(0, -0.20689678, 0, -36.206898)
+width = 0.3
+default_color = Color(0.66332674, 0, 0.08659714, 1)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1044933025]
 position = Vector2(-0.57471263, -0.57471263)
@@ -145,13 +141,13 @@ polygon = PackedVector2Array(0.57471263, -10.425287, -2.4252872, -8.425287, -5.4
 position = Vector2(-0.57471263, 10.91954)
 
 [node name="BaseEngine" parent="EngineMarker" unique_id=1234698946 instance=ExtResource("7_5a1qa")]
-Stats = SubResource("Resource_5a1qa")
 
 [node name="ControlNode" type="Node2D" parent="." unique_id=1570221039]
 script = ExtResource("1_dnrfy")
 
 [node name="HealthIndicator" type="Node2D" parent="." unique_id=494965518]
 script = ExtResource("5_0cra0")
+MaxHealth = 100000.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=25205993]
 visible = false
@@ -160,5 +156,6 @@ animation = &"Explosion"
 frame = 21
 frame_progress = 1.0
 
+[node name="ExperienceSystem" parent="." unique_id=1153985384 instance=ExtResource("33_alcsi")]
+
 [connection signal="timeout" from="Canon/BaseShotTimer" to="Canon" method="CansShootAgain"]
-[connection signal="ShootSignal" from="ControlNode" to="Canon" method="OnBaseShoot"]
