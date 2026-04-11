@@ -10,16 +10,15 @@ public partial class Canon : Marker2D
 
 	public override void _Ready()
 	{
-		Laser = GD.Load<PackedScene>("res://Scenes/Bullets/BulletRed.tscn");
+		Laser = GD.Load<PackedScene>("res://Scenes/Character/Ammos/BulletRed.tscn");
 		ShootTimer = GetNode<Timer>("BaseShotTimer");
 		AimingLine = GetNode<Line2D>("AimingLine");
-		var Control = GetParent().GetNodeOrNull<Controls>("ControlNode");
 		AimingLine.Visible = false;
 
-		if (Control != null)
+		if (PlayerEventBus.Instance != null)
 		{
-			Control.ShootSignal += OnBaseShoot;
-			Control.ChargeUpdated += UpdateAimingLine;
+			PlayerEventBus.Instance.ShootSignal += OnBaseShoot;
+			PlayerEventBus.Instance.ChargeUpdated += UpdateAimingLine;
 		}
 	}
 
@@ -28,23 +27,15 @@ public partial class Canon : Marker2D
 		if (chargePercent == 0)
 			return;
 		AimingLine.Visible = true;
-
 		Vector2 start = Vector2.Zero;
-
-		// direction player is facing
 		Vector2 direction = Vector2.Up.Rotated(Rotation);
-
 		float length = 600f;
-
 		var space = GetWorld2D().DirectSpaceState;
-
 		var query = PhysicsRayQueryParameters2D.Create(
 			GlobalPosition,
 			GlobalPosition + direction * length
 		);
-
 		var result = space.IntersectRay(query);
-
 		Vector2 end;
 
 		if (result.Count > 0)
@@ -63,19 +54,17 @@ public partial class Canon : Marker2D
 		if (!CanShoot) return;
 
 		var projectile = Laser.Instantiate<Bullet>();
-		float damage = Mathf.Lerp(10f, 100f, chargePercent);
-		float speed = Mathf.Lerp(1800f, 3600f, chargePercent);
-		float scale = Mathf.Lerp(0.5f, 2.0f, chargePercent);
-		projectile.ImpactDamage = damage;
-		projectile.Speed = speed;
-		projectile.DesiredScale = Vector2.One * scale;
+		float damage = Mathf.Lerp(projectile.AmmoStat.MaxDamage, projectile.AmmoStat.MinDamage, chargePercent);
+		float speed = Mathf.Lerp(projectile.AmmoStat.MaxSpeed, projectile.AmmoStat.MinSpeed, chargePercent);
+		float scale = Mathf.Lerp(projectile.AmmoStat.MaxScale, projectile.AmmoStat.MinScale, chargePercent);
+		projectile.AmmoStat.ImpactDamage = damage;
+		projectile.AmmoStat.Speed = speed;
+		projectile.AmmoStat.DesiredScale = Vector2.One * scale;
 		projectile.GlobalPosition = GlobalPosition;
-
 		projectile.GlobalPosition = GetParent<PlayerObject>().GlobalPosition;
 		projectile.Rotation = GetParent<PlayerObject>().Rotation;
 		GetTree().CurrentScene.AddChild(projectile);
 		AimingLine.Visible = false;
-
 		ShootTimer.Start();
 	}
 

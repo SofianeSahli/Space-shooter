@@ -15,8 +15,7 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 	private AnimatedSprite2D AnimatedSprite;
 	public String CurrentZone { get; set; }
 	private CollisionPolygon2D CollisionPolygon;
-	[Signal]
-	public delegate void CurrentZoneChangedEventHandler(string CurrentZone);
+
 
 	Camera2D Camera;
 	private HealthIndicator HealthIndicator;
@@ -28,7 +27,7 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 		AnimatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		AnimatedSprite.AnimationFinished += OnAnimationFinished;
 		CollisionPolygon = GetNode<CollisionPolygon2D>("CollisionPolygon2D");
-	}	
+	}
 
 	public void PlayDeathAnimation()
 	{
@@ -47,7 +46,7 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 	public void ChangeCurrentZone(string NewZone)
 	{
 		CurrentZone = NewZone;
-		EmitSignal(SignalName.CurrentZoneChanged, CurrentZone);
+		PlayerEventBus.Instance.EmitZoneChanged(CurrentZone);
 	}
 
 	public void OnShouldDie()

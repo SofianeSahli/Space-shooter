@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cygabmyeikdok"]
+
+[ext_resource type="Script" uid="uid://dlbfvnciyempm" path="res://scripts/Player/Ammos/Bullet.cs" id="1_x4jut"]
+[ext_resource type="PackedScene" uid="uid://dgmwnfupaujhx" path="res://Scenes/Character/Ammos/BulletImpact.tscn" id="2_kkho4"]
+[ext_resource type="Script" uid="uid://sahnndrvahn0" path="res://scripts/Items/Ammos/AmmoData.cs" id="3_rw787"]
+[ext_resource type="Texture2D" uid="uid://c5utk07iirl0v" path="res://arts/Bullets/bullet_red.png" id="4_mpf4q"]
+
+[sub_resource type="Resource" id="Resource_e5cst"]
+script = ExtResource("3_rw787")
+Speed = 900.0
+ImpactScene = ExtResource("2_kkho4")
+MaxScale = 0.2
+MinScale = 1.5
+IsCharedShot = true
+MaxSpeed = 1200.0
+MinSpeed = 700.0
+MaxDamage = 50.0
+MinDamage = 80.0
+Id = "BasePlayerShot"
+Name = "Over loaded main canon shot"
+metadata/_custom_type_script = "uid://sahnndrvahn0"
+
+[node name="BulletRed" type="Area2D" unique_id=1921236181]
+scale = Vector2(0.5, 0.5)
+collision_layer = 8
+collision_mask = 14
+input_pickable = false
+script = ExtResource("1_x4jut")
+AmmoStat = SubResource("Resource_e5cst")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=941637696]
+texture = ExtResource("4_mpf4q")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1255079822]
+polygon = PackedVector2Array(-6, -20, 0, -26, 4, -22, 6, -16, 6, -8, 4, 2, 0, 22, -6, 0, -6, -10)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=960188310]
+
+[connection signal="area_entered" from="." to="." method="CollisionDetected"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="Destroy"]

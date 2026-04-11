@@ -4,8 +4,6 @@ using System;
 public partial class Engine : Node2D
 {
     [Export] public EngineData Stats;
-
-
     public bool IsBoosting { get; set; } = false;
     public bool IsMoving { get; set; } = false;
     public GpuParticles2D LeftFlame;

@@ -31,10 +31,7 @@ public partial class BottomLeftStatusHUD : Control
 			return;
 
 		var player = players[0];
-
-		var control = player.GetNodeOrNull<Controls>("ControlNode");
 		var health = player.GetNodeOrNull<HealthIndicator>("HealthIndicator");
-		var Experience = player.GetNodeOrNull<ExperienceSystem>("ExperienceSystem");
 		// Health
 		if (health != null)
 		{
@@ -42,16 +39,12 @@ public partial class BottomLeftStatusHUD : Control
 			OnHealthChanged(health.CurrentHealth, health.MaxHealth);
 		}
 
-		if (control != null)
+		if (PlayerEventBus.Instance != null)
 		{
-			control.ChargeUpdated += OnChargeUpdated;
-			control.BoostChanged += OnBoostChanged;
-		}
+			PlayerEventBus.Instance.ChargeUpdated += OnChargeUpdated;
+			PlayerEventBus.Instance.BoostChanged += OnBoostChanged;
 
-		if (Experience != null)
-		{
-			Experience.ExperienceUpdate += OnExperienceUpdate;
-			OnExperienceUpdate(Experience.CurrentXp, Experience.XpToNextLevel, Experience.CurrentLevel, Experience.SkillPoint);
+			PlayerEventBus.Instance.ExperienceUpdate += OnExperienceUpdate;
 		}
 	}
 
@@ -111,11 +104,6 @@ public partial class BottomLeftStatusHUD : Control
 		if (health != null)
 			health.Damaged -= OnHealthChanged;
 
-		if (control != null)
-		{
-			control.ChargeUpdated -= OnChargeUpdated;
-			control.BoostChanged -= OnBoostChanged;
-		}
 	}
 
 	public void OnExperienceUpdate(float CurrentExperience, float XpToNextLevel, int CurrentLevel, int SkillPoint)

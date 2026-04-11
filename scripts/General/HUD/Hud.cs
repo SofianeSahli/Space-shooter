@@ -22,13 +22,10 @@ public partial class Hud : Control
 
 		var players = GetTree().GetNodesInGroup("PlayerObject");
 
-		if (players.Count > 0)
+		if (PlayerEventBus.Instance != null)
 		{
-			var player = players[0];
-			var control = player.GetNode<Controls>("ControlNode");
-			var health = player.GetNodeOrNull<HealthIndicator>("HealthIndicator");
-			(player as PlayerObject).CurrentZoneChanged += OnAnoucementChange;
-			control.SpeedChanged += OnSpeedChanged;
+			PlayerEventBus.Instance.CurrentZoneChanged += OnAnoucementChange;
+			PlayerEventBus.Instance.SpeedChanged += OnSpeedChanged;
 		}
 
 	}

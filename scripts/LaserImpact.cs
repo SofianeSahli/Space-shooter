@@ -11,7 +11,5 @@ public partial class LaserImpact : GpuParticles2D
 		GetTree().CreateTimer(Lifetime).Timeout += QueueFree;
 	}
 
-	public override void _Process(double delta)
-	{
-	}
+
 }

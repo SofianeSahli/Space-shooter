@@ -1,0 +1,74 @@
+using Godot;
+using System;
+
+public partial class PlayerEventBus : Node
+{
+
+    [Signal] public delegate void ShootSignalEventHandler(float chargePercent);
+    [Signal] public delegate void ChargeUpdatedEventHandler(float chargePercent);
+
+    [Signal] public delegate void BoostChangedEventHandler(float value, bool isCoolingDown);
+    [Signal] public delegate void SpeedChangedEventHandler(float speed);
+
+    [Signal]
+    public delegate void ExperienceUpdateEventHandler(
+        float currentExperience,
+        float xpToNextLevel,
+        int currentLevel,
+        int skillPoints
+    );
+    [Signal]
+    public delegate void LevelUpEventHandler(int currentLevel);
+    [Signal]
+    public delegate void CurrentZoneChangedEventHandler(string currentZone);
+    [Signal]
+    public delegate void EngineChangedEventHandler(EngineData EngineData);
+
+    public static PlayerEventBus Instance { get; private set; }
+
+    public override void _Ready()
+    {
+        Instance = this;
+    }
+
+
+    public void EmitShoot(float chargePercent)
+    {
+        EmitSignal(SignalName.ShootSignal, chargePercent);
+    }
+
+    public void EmitChargeUpdated(float chargePercent)
+    {
+        EmitSignal(SignalName.ChargeUpdated, chargePercent);
+    }
+
+    // ⚡ Movement
+    public void EmitBoostChanged(float value, bool isCoolingDown)
+    {
+        EmitSignal(SignalName.BoostChanged, value, isCoolingDown);
+    }
+
+    public void EmitSpeedChanged(float speed)
+    {
+        EmitSignal(SignalName.SpeedChanged, speed);
+    }
+
+    public void EmitExperienceUpdate(float currentXp, float xpToNext, int level, int skillPoints)
+    {
+        EmitSignal(SignalName.ExperienceUpdate, currentXp, xpToNext, level, skillPoints);
+    }
+
+    public void EmitLevelUp(int level)
+    {
+        EmitSignal(SignalName.LevelUp, level);
+    }
+
+    public void EmitZoneChanged(string zone)
+    {
+        EmitSignal(SignalName.CurrentZoneChanged, zone);
+    }
+    public void EmitEngineChanged(EngineData EngineData)
+    {
+        EmitSignal(SignalName.EngineChanged, EngineData);
+    }
+}

@@ -53,13 +53,6 @@ public partial class Hunter : BaseEnnemy
     }
 
 
-    // 🔥 Customize bullet
-    protected override void ConfigureBullet(Bullet bullet)
-    {
-        bullet.Speed = 800f;
-        bullet.ImpactDamage = 25f;
-        bullet.DesiredScale = Vector2.One * 0.5f;
-    }
 
     public override void OnTookDamage(float current, float max)
     {

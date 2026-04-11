@@ -15,11 +15,11 @@ public partial class InGameMenu : CanvasLayer
 	public override void _Input(InputEvent @event)
 	{
 		// Toggle full menu (you can change this action name)
-	/*	if (Input.IsActionJustPressed("Menu"))
-		{
-			ToggleMenu();
-		}
-*/
+		/*	if (Input.IsActionJustPressed("Menu"))
+			{
+				ToggleMenu();
+			}
+	*/
 		// Example: open map directly
 		if (Input.IsActionJustPressed("Map"))
 		{

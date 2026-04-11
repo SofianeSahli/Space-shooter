@@ -3,10 +3,24 @@
 [ext_resource type="Script" uid="uid://dlbfvnciyempm" path="res://scripts/Player/Ammos/Bullet.cs" id="1_7wtmo"]
 [ext_resource type="Texture2D" uid="uid://uecvak785j38" path="res://arts/Bullets/Waves/tile000.png" id="1_iq6jx"]
 [ext_resource type="Texture2D" uid="uid://b12osca6lcnp2" path="res://arts/Bullets/Waves/tile001.png" id="2_7wtmo"]
+[ext_resource type="Script" uid="uid://sahnndrvahn0" path="res://scripts/Items/Ammos/AmmoData.cs" id="2_wckyp"]
+[ext_resource type="PackedScene" uid="uid://dgmwnfupaujhx" path="res://Scenes/Character/Ammos/BulletImpact.tscn" id="3_0mqba"]
 [ext_resource type="Texture2D" uid="uid://6p3jheubgt52" path="res://arts/Bullets/Waves/tile002.png" id="3_wckyp"]
 [ext_resource type="Texture2D" uid="uid://bghx08qfuihc6" path="res://arts/Bullets/Waves/tile003.png" id="4_0mqba"]
 [ext_resource type="Texture2D" uid="uid://cpv5j8y5pmo45" path="res://arts/Bullets/Waves/tile004.png" id="5_6mpmg"]
 [ext_resource type="Texture2D" uid="uid://c51mk4cxvb1t4" path="res://arts/Bullets/Waves/tile005.png" id="6_dv6r1"]
+
+[sub_resource type="Resource" id="Resource_0mqba"]
+script = ExtResource("2_wckyp")
+Speed = 950.0
+ImpactScene = ExtResource("3_0mqba")
+ImpactDamage = 70.0
+DesiredScale = Vector2(1, 1)
+Id = "DreadnoughtWave"
+Name = "Dreadnought Wave"
+Icon = ExtResource("1_iq6jx")
+Description = "Dreadnought Wave"
+metadata/_custom_type_script = "uid://sahnndrvahn0"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rvbgt"]
 animations = [{
@@ -68,8 +82,7 @@ scale = Vector2(2, 2)
 collision_layer = 8
 collision_mask = 3
 script = ExtResource("1_7wtmo")
-ImpactDamage = 75.0
-DesiredScale = Vector2(5, 5)
+AmmoStat = SubResource("Resource_0mqba")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1914012950]
 sprite_frames = SubResource("SpriteFrames_rvbgt")

@@ -100,11 +100,7 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
         if (BulletScene == null || Cannon == null || player == null) return;
 
         var shot = BulletScene.Instantiate<Bullet>();
-
-        ConfigureBullet(shot);
-
         Vector2 direction = (player.GlobalPosition - Cannon.GlobalPosition).Normalized();
-
         shot.GlobalPosition = Cannon.GlobalPosition;
         shot.Direction = direction;
         shot.Rotation = direction.Angle() + Mathf.Pi / 2f;
@@ -112,13 +108,7 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
         GetTree().CurrentScene.AddChild(shot);
     }
 
-    // 🔹 Let each enemy customize bullet
-    protected virtual void ConfigureBullet(Bullet bullet)
-    {
-        bullet.Speed = 600f;
-        bullet.ImpactDamage = 10f;
-        bullet.DesiredScale = new Vector2(1, 1);
-    }
+
 
     // 💀 Death logic
     public virtual void OnShouldDie()

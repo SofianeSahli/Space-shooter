@@ -19,12 +19,7 @@ public partial class Dreadnought : BaseEnnemy
 		MinionScene = GD.Load<PackedScene>("res://Scenes/Ennemies/Hunter.tscn");
 		ShootRange = 700;
 	}
-	protected override void ConfigureBullet(Bullet bullet)
-	{
-		bullet.Speed = 600f;
-		bullet.ImpactDamage = 80f;
-		bullet.DesiredScale = new Vector2(5, 5);
-	}
+
 	protected override void UpdateMovement(float dt)
 	{
 		Vector2 toPlayer = player.GlobalPosition - GlobalPosition;

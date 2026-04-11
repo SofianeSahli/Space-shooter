@@ -1,12 +1,34 @@
 [gd_scene format=3 uid="uid://bkfa7u4pn173w"]
 
 [ext_resource type="Script" uid="uid://wtjuxwrj64v7" path="res://scripts/General/Map.cs" id="1_7lws2"]
-[ext_resource type="Texture2D" uid="uid://bdayuymcqrcmn" path="res://arts/Backgrounds/Blue Nebula 1 - 1024x1024.png" id="1_k3vwj"]
 [ext_resource type="Script" uid="uid://cdv361ox3yuaj" path="res://scripts/General/HUD/InGameMenu/InGameMenu.cs" id="1_vjrnc"]
 [ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="2_xx4bp"]
+[ext_resource type="Texture2D" uid="uid://djemjvs7satbd" path="res://arts/Menus/Icons/treasure-map.png" id="3_u56nn"]
 [ext_resource type="Texture2D" uid="uid://b3o6x2uqts4ya" path="res://arts/MainShip/Main Ship - Base - Slight damage.png" id="3_yijh4"]
+[ext_resource type="Shader" uid="uid://b1yex3uhci2j0" path="res://Shaders/Parallax.gdshader" id="4_hq7ig"]
+[ext_resource type="Texture2D" uid="uid://dn52cu5avu7g8" path="res://arts/Menus/Icons/rocket.png" id="4_k3scr"]
+[ext_resource type="Texture2D" uid="uid://df64mbqs0nj34" path="res://arts/Menus/Icons/labor.png" id="5_qca0p"]
+[ext_resource type="Texture2D" uid="uid://brjrp01hnp4cc" path="res://Sans titre.png" id="5_tghox"]
 [ext_resource type="Texture2D" uid="uid://cgygqqyd4k4qu" path="res://arts/MainShip/Engine/BaseEngine/Main Ship - Engines - Base Engine.png" id="6_m01qh"]
+[ext_resource type="Texture2D" uid="uid://bpv4cwpn82x10" path="res://arts/Backgrounds/Animated/tile000.png" id="6_tghox"]
 [ext_resource type="Texture2D" uid="uid://c5utk07iirl0v" path="res://arts/Bullets/bullet_red.png" id="7_qu4x6"]
+[ext_resource type="Script" uid="uid://bkudnom3a21nr" path="res://scripts/General/HUD/InGameMenu/CharacterPage/EngineOverview.cs" id="8_ri1hm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u56nn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tghox"]
+border_width_bottom = 1
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 20
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ri1hm"]
+shader = ExtResource("4_hq7ig")
+shader_parameter/top_color = Color(0.1, 0.2, 0.5, 1)
+shader_parameter/bottom_color = Color(0, 0, 0.1, 1)
+shader_parameter/time = 0.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m01qh"]
 bg_color = Color(0.29411766, 0.69803923, 0.34509805, 0.3019608)
@@ -42,9 +64,14 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_u56nn")
 tab_alignment = 1
 current_tab = 2
+all_tabs_in_front = true
 tabs_rearrange_group = 3
+tab_0/icon = ExtResource("3_u56nn")
+tab_1/icon = ExtResource("4_k3scr")
+tab_2/icon = ExtResource("5_qca0p")
 
 [node name="Map" type="Control" parent="Control/TabContainer" unique_id=1319051349]
 visible = false
@@ -54,7 +81,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 metadata/_tab_index = 0
 
-[node name="MapContainer" type="MarginContainer" parent="Control/TabContainer/Map" unique_id=1822495186]
+[node name="PanelContainer" type="PanelContainer" parent="Control/TabContainer/Map" unique_id=1888462990]
 clip_contents = true
 layout_mode = 1
 anchors_preset = 15
@@ -62,21 +89,31 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
+theme_override_styles/panel = SubResource("StyleBoxFlat_tghox")
+
+[node name="MapContainer" type="MarginContainer" parent="Control/TabContainer/Map/PanelContainer" unique_id=1822495186]
+clip_contents = true
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
 script = ExtResource("1_7lws2")
 metadata/_edit_use_anchors_ = true
 
-[node name="MapTexture" type="TextureRect" parent="Control/TabContainer/Map/MapContainer" unique_id=992841760]
+[node name="MapTexture" type="TextureRect" parent="Control/TabContainer/Map/PanelContainer/MapContainer" unique_id=992841760]
+material = SubResource("ShaderMaterial_ri1hm")
 clip_contents = true
 layout_mode = 2
-texture = ExtResource("1_k3vwj")
+texture = ExtResource("5_tghox")
 expand_mode = 2
 
-[node name="PlayerIcon" type="Sprite2D" parent="Control/TabContainer/Map/MapContainer" unique_id=370067601]
-scale = Vector2(0.3, 0.3)
+[node name="Sprite2D" type="Sprite2D" parent="Control/TabContainer/Map/PanelContainer/MapContainer" unique_id=798595833]
+position = Vector2(637, 346)
+scale = Vector2(1.890625, 1.7444445)
+texture = ExtResource("6_tghox")
+
+[node name="PlayerIcon" type="Sprite2D" parent="Control/TabContainer/Map/PanelContainer/MapContainer" unique_id=370067601]
 texture = ExtResource("3_yijh4")
 
 [node name="SkillTrees" type="Control" parent="Control/TabContainer" unique_id=441360889]
@@ -165,6 +202,7 @@ theme_override_constants/separation = 17
 clip_contents = true
 layout_mode = 2
 alignment = 1
+script = ExtResource("8_ri1hm")
 
 [node name="Label" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/EnginePicture" unique_id=1715066147]
 layout_mode = 2

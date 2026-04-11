@@ -5,12 +5,6 @@ public partial class Controls : Node2D
 {
 	private PlayerObject Player;
 
-	[Signal] public delegate void ShootSignalEventHandler(float ChargePercent);
-	[Signal] public delegate void ChargeUpdatedEventHandler(float chargePercent);
-	[Signal] public delegate void BoostChangedEventHandler(float value, bool isCoolingDown);
-
-	[Signal]
-	public delegate void SpeedChangedEventHandler(float Spped);
 	private float currentCharge = 0f;
 	private float maxChargeTime = 2f;
 	private bool isCharging = false;
@@ -33,17 +27,21 @@ public partial class Controls : Node2D
 		{
 			IsDying = true;
 		};
-
-	GD.Print(engine.Stats.BoostMultiplier);
+		// 👇 delay emission
+		CallDeferred(nameof(EmitEngineReady));
 	}
 
+	private void EmitEngineReady()
+	{
+		PlayerEventBus.Instance.EmitEngineChanged(engine.Stats);
+	}
 	private void ReleaseAttack()
 	{
 		if (!isCharging) return;
 
 		isCharging = false;
 		float chargePercent = currentCharge / maxChargeTime;
-		EmitSignal(SignalName.ShootSignal, chargePercent);
+		PlayerEventBus.Instance.EmitShoot(chargePercent);
 		currentCharge = 0f;
 	}
 
@@ -58,7 +56,7 @@ public partial class Controls : Node2D
 		PhysicsHandling(dt);
 		float speedRatio = Player.Velocity.Length() / engine.Stats.Speed;
 
-		EmitSignal(SignalName.SpeedChanged, Math.Abs(speedRatio));
+		PlayerEventBus.Instance.EmitSpeedChanged(Math.Abs(speedRatio));
 
 	}
 	// ------------------- CHARGE SYSTEM -------------------
@@ -71,12 +69,13 @@ public partial class Controls : Node2D
 			isCharging = true;
 			currentCharge += (float)delta;
 			float chargePercent = currentCharge / maxChargeTime;
-			EmitSignal(SignalName.ChargeUpdated, chargePercent);
+			PlayerEventBus.Instance.EmitChargeUpdated(chargePercent);
+
 		}
 
 		if (Input.IsActionJustReleased("ui_accept"))
 		{
-			EmitSignal(SignalName.ChargeUpdated, 0f);
+			PlayerEventBus.Instance.EmitChargeUpdated(0f);
 			ReleaseAttack();
 		}
 
@@ -153,7 +152,7 @@ public partial class Controls : Node2D
 		// 🎮 --- 2D Input ---
 		Vector2 input = new Vector2(
 			Input.GetAxis("ui_left", "ui_right"),
-			Input.GetAxis( "ui_down","ui_up")
+			Input.GetAxis("ui_down", "ui_up")
 		);
 
 		if (input.Length() > 1f)
@@ -256,8 +255,7 @@ public partial class Controls : Node2D
 
 		lastBoostValue = newValue;
 		lastCoolingState = isCooling;
-
-		EmitSignal(SignalName.BoostChanged, newValue, isCooling);
+		PlayerEventBus.Instance.EmitBoostChanged(newValue, isCooling);
 	}
 
 }

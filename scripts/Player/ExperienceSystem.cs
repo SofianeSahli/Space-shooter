@@ -7,10 +7,13 @@ public partial class ExperienceSystem : Node2D
     public int CurrentLevel = 1;
     public float XpToNextLevel = 200;
     public int SkillPoint;
-    [Signal]
-    public delegate void ExperienceUpdateEventHandler(float CurrentExperience, float XpToNextLevel, int CurrentLevel, int SkillPoint);
-    [Signal]
-    public delegate void LevelUpEventHandler(float CurrentLevel);
+
+    public override void _Ready()
+    {
+        base._Ready();
+        PlayerEventBus.Instance.EmitExperienceUpdate(CurrentXp, XpToNextLevel, CurrentLevel, SkillPoint);
+
+    }
 
     public void AddExperience(float experience)
     {
@@ -21,14 +24,14 @@ public partial class ExperienceSystem : Node2D
             CurrentXp -= XpToNextLevel;
             CurrentLevel++;
             SkillPoint++;
-            EmitSignal(SignalName.LevelUp, CurrentLevel);
+            PlayerEventBus.Instance.EmitLevelUp(CurrentLevel);
             UpdateXpRequirement();
         }
+        PlayerEventBus.Instance.EmitExperienceUpdate(CurrentXp, XpToNextLevel, CurrentLevel, SkillPoint);
 
-        EmitSignal(SignalName.ExperienceUpdate, CurrentXp, XpToNextLevel, CurrentLevel, SkillPoint);
     }
     private void UpdateXpRequirement()
     {
-        XpToNextLevel = 100 + CurrentLevel * 20; 
+        XpToNextLevel = 100 + CurrentLevel * 20;
     }
 }

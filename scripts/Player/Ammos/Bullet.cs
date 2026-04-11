@@ -3,18 +3,15 @@ using System;
 
 public partial class Bullet : Area2D
 {
-	private PackedScene ImpactScene = GD.Load<PackedScene>("res://Scenes/Bullets/BulletImpact.tscn");
 
-	public float Speed { get; set; }
+
 	[Export]
-	public float ImpactDamage { get; set; }
-	[Export]
-	public Vector2 DesiredScale { get; set; }
+	public AmmoData AmmoStat;
 	public Vector2 Direction { get; set; } = Vector2.Zero;
 	public override void _Ready()
 	{
 		Tween tween = CreateTween();
-		tween.TweenProperty(this, "scale", DesiredScale, 0.5f)
+		tween.TweenProperty(this, "scale", AmmoStat.DesiredScale, 0.5f)
 				 .SetTrans(Tween.TransitionType.Bounce)
 				 .SetEase(Tween.EaseType.Out);
 		BodyEntered += CollisionDetected;
@@ -28,7 +25,7 @@ public partial class Bullet : Area2D
 			moveDir = Direction;
 		else
 			moveDir = -Transform.Y; // fallback (player shooting)
-		Position += moveDir * Speed * (float)delta;
+		Position += moveDir * AmmoStat.Speed * (float)delta;
 	}
 
 
@@ -43,8 +40,8 @@ public partial class Bullet : Area2D
 		if (target == null) return;
 
 		HealthIndicator health = target.GetNode<HealthIndicator>("HealthIndicator");
-		health.ApplyDamage(-ImpactDamage);
-		var impact = ImpactScene.Instantiate<Node2D>();
+		health.ApplyDamage(-AmmoStat.ImpactDamage);
+		var impact = AmmoStat.ImpactScene.Instantiate<Node2D>();
 		GetTree().CurrentScene.AddChild(impact);
 		impact.GlobalPosition = GlobalPosition;
 		QueueFree();
