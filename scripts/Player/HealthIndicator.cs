@@ -31,7 +31,6 @@ public partial class HealthIndicator : Node
     public void ApplyDamage(float amount)
     {
         if (isDead) return;
-
         CurrentHealth += amount;
         CurrentHealth = Mathf.Clamp(CurrentHealth, 0, MaxHealth);
 

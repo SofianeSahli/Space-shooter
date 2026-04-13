@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ChargedAmmoData" format=3 uid="uid://ckolnymkgkpr3"]
+
+[ext_resource type="PackedScene" uid="uid://cygabmyeikdok" path="res://Scenes/Character/Ammos/BulletRed.tscn" id="1_71srt"]
+[ext_resource type="Texture2D" uid="uid://c5utk07iirl0v" path="res://arts/Bullets/bullet_red.png" id="1_kbkd7"]
+[ext_resource type="PackedScene" uid="uid://dgmwnfupaujhx" path="res://Scenes/Character/Ammos/BulletImpact.tscn" id="1_miu31"]
+[ext_resource type="Script" uid="uid://briwwf8whrt5m" path="res://scripts/Resources/Ammos/ChargedAmmoData.cs" id="1_u3sxm"]
+
+[resource]
+script = ExtResource("1_u3sxm")
+MinDamage = 50.0
+MaxDamage = 100.0
+MinSpeed = 700.0
+MaxSpeed = 900.0
+MinScale = 0.4
+MaxScale = 1.5
+ProjectileScene = ExtResource("1_71srt")
+ImpactScene = ExtResource("1_miu31")
+Icon = ExtResource("1_kbkd7")
+metadata/_custom_type_script = "uid://briwwf8whrt5m"

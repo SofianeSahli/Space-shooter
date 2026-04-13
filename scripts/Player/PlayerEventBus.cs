@@ -6,7 +6,6 @@ public partial class PlayerEventBus : Node
 
     [Signal] public delegate void ShootSignalEventHandler(float chargePercent);
     [Signal] public delegate void ChargeUpdatedEventHandler(float chargePercent);
-
     [Signal] public delegate void BoostChangedEventHandler(float value, bool isCoolingDown);
     [Signal] public delegate void SpeedChangedEventHandler(float speed);
 
@@ -23,6 +22,10 @@ public partial class PlayerEventBus : Node
     public delegate void CurrentZoneChangedEventHandler(string currentZone);
     [Signal]
     public delegate void EngineChangedEventHandler(EngineData EngineData);
+    [Signal]
+    public delegate void PrimaryLoadOutChangedEventHandler(AmmoData ammoData);
+    [Signal]
+    public delegate void SecondaryLoadOutChangedEventHandler(AmmoData ammoData);
 
     public static PlayerEventBus Instance { get; private set; }
 
@@ -70,5 +73,13 @@ public partial class PlayerEventBus : Node
     public void EmitEngineChanged(EngineData EngineData)
     {
         EmitSignal(SignalName.EngineChanged, EngineData);
+    }
+    public void EmitPrimaryLoadOutChanged(AmmoData AmmoData)
+    {
+        EmitSignal(SignalName.PrimaryLoadOutChanged, AmmoData);
+    }
+    public void EmitSecondaryLoadOutChanged(AmmoData AmmoData)
+    {
+        EmitSignal(SignalName.SecondaryLoadOutChanged, AmmoData);
     }
 }

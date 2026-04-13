@@ -3,6 +3,8 @@ using System;
 
 public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
 {
+    [Export]
+    public AmmoData PrimaryLoadOut;
     [Export] public float Speed = 1000f;
     [Export] public float Acceleration = 400f;
     [Export] public float DetectionRange = 800f;
@@ -14,7 +16,6 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
 
     protected CharacterBody2D player;
 
-    protected PackedScene BulletScene;
     protected Marker2D Cannon;
 
     protected HealthIndicator HealthManager;
@@ -28,7 +29,6 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
         Cannon = GetNodeOrNull<Marker2D>("Cannon");
         Animator = GetNodeOrNull<AnimatedSprite2D>("Animator");
         Animator.AnimationFinished += OnAnimationFinished;
-
         HealthManager = DamageableHelper.Setup(this, OnShouldDie, OnTookDamage);
 
         var players = GetTree().GetNodesInGroup("PlayerObject");
@@ -97,19 +97,25 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
 
     protected virtual void Shoot()
     {
-        if (BulletScene == null || Cannon == null || player == null) return;
+        if (PrimaryLoadOut == null ||
+            PrimaryLoadOut.ProjectileScene == null ||
+            Cannon == null || player == null)
+            return;
 
-        var shot = BulletScene.Instantiate<Bullet>();
+        var shot = PrimaryLoadOut.ProjectileScene.Instantiate<BaseShot>();
+
         Vector2 direction = (player.GlobalPosition - Cannon.GlobalPosition).Normalized();
         shot.GlobalPosition = Cannon.GlobalPosition;
-        shot.Direction = direction;
+        shot.direction = direction;
         shot.Rotation = direction.Angle() + Mathf.Pi / 2f;
+        // 🔥 THIS IS THE MISSING LINE
+        if (PrimaryLoadOut is InstantAmmoData instant)
+        {
+            shot.Setup(instant);
+        }
 
         GetTree().CurrentScene.AddChild(shot);
     }
-
-
-
     // 💀 Death logic
     public virtual void OnShouldDie()
     {

@@ -3,14 +3,18 @@ using System;
 
 public partial class Canon : Marker2D
 {
-	public PackedScene Laser;
 	private bool CanShoot = true;
-	Timer ShootTimer;
-	Line2D AimingLine;
+
+	private Timer ShootTimer;
+	private Line2D AimingLine;
+
+	[Export]
+	public AmmoData PrimaryLoadOut;
+	[Export]
+	public AmmoData SecondaryLoadOut;
 
 	public override void _Ready()
 	{
-		Laser = GD.Load<PackedScene>("res://Scenes/Character/Ammos/BulletRed.tscn");
 		ShootTimer = GetNode<Timer>("BaseShotTimer");
 		AimingLine = GetNode<Line2D>("AimingLine");
 		AimingLine.Visible = false;
@@ -19,57 +23,129 @@ public partial class Canon : Marker2D
 		{
 			PlayerEventBus.Instance.ShootSignal += OnBaseShoot;
 			PlayerEventBus.Instance.ChargeUpdated += UpdateAimingLine;
+			PlayerEventBus.Instance.PrimaryLoadOutChanged += OnPrimaryLoadOutChanged;
+			PlayerEventBus.Instance.SecondaryLoadOutChanged += OnPrimaryLoadOutChanged;
+			//	PlayerEventBus.Instance.CounterMeasureSystemChanged += OnPrimaryLoadOutChanged;
+			PlayerEventBus.Instance.CallDeferred(
+				nameof(PlayerEventBus.EmitPrimaryLoadOutChanged),
+				PrimaryLoadOut
+			);
 		}
 	}
 
+	// 🔥 Set ammo from outside (Player/Loadout)
+	public void SetAmmo(AmmoData ammo)
+	{
+		PrimaryLoadOut = ammo;
+	}
+
+	private void OnPrimaryLoadOutChanged(AmmoData ammo)
+	{
+		PrimaryLoadOut = ammo;
+	}
+	private void OnSecondaryLoadOutChanged(AmmoData ammo)
+	{
+		SecondaryLoadOut = ammo;
+	}
+
+	// ================================
+	// 🎯 AIMING LINE
+	// ================================
+
 	public void UpdateAimingLine(float chargePercent)
 	{
-		if (chargePercent == 0)
+		if (PrimaryLoadOut is not ChargedAmmoData)
+		{
+			AimingLine.Visible = false;
 			return;
+		}
+
+		if (chargePercent <= 0f)
+		{
+			AimingLine.Visible = false;
+			return;
+		}
+
 		AimingLine.Visible = true;
+
 		Vector2 start = Vector2.Zero;
 		Vector2 direction = Vector2.Up.Rotated(Rotation);
+
 		float length = 600f;
+
 		var space = GetWorld2D().DirectSpaceState;
 		var query = PhysicsRayQueryParameters2D.Create(
 			GlobalPosition,
 			GlobalPosition + direction * length
 		);
-		var result = space.IntersectRay(query);
-		Vector2 end;
 
-		if (result.Count > 0)
-		{
-			end = ToLocal((Vector2)result["position"]);
-		}
-		else
-		{
-			end = direction * length;
-		}
+		var result = space.IntersectRay(query);
+		Vector2 end = result.Count > 0
+			? ToLocal((Vector2)result["position"])
+			: direction * length;
 
 		AimingLine.Points = new Vector2[] { start, end };
 	}
-	public void OnBaseShoot(float chargePercent)
-	{
-		if (!CanShoot) return;
 
-		var projectile = Laser.Instantiate<Bullet>();
-		float damage = Mathf.Lerp(projectile.AmmoStat.MaxDamage, projectile.AmmoStat.MinDamage, chargePercent);
-		float speed = Mathf.Lerp(projectile.AmmoStat.MaxSpeed, projectile.AmmoStat.MinSpeed, chargePercent);
-		float scale = Mathf.Lerp(projectile.AmmoStat.MaxScale, projectile.AmmoStat.MinScale, chargePercent);
-		projectile.AmmoStat.ImpactDamage = damage;
-		projectile.AmmoStat.Speed = speed;
-		projectile.AmmoStat.DesiredScale = Vector2.One * scale;
-		projectile.GlobalPosition = GlobalPosition;
+	// ================================
+	// 🔫 SHOOT ENTRY POINT (EventBus)
+	// ================================
+
+	public void OnBaseShoot(float chargeValue)
+	{
+		if (PrimaryLoadOut == null) return;
+
+		// 🔥 Polymorphism happens HERE
+		PrimaryLoadOut.OnShoot(this, chargeValue);
+
+		AimingLine.Visible = false;
+
+		CanShoot = false;
+		ShootTimer.Start();
+	}
+
+	// ================================
+	// 🔥 CALLED BY AmmoData
+	// ================================
+
+	public void FireCharged(ChargedAmmoData ammo, float chargeTime)
+	{
+		var projectile = ammo.ProjectileScene.Instantiate<ChargedShot>();
+
+		projectile.GlobalPosition = GetParent<PlayerObject>().GlobalPosition;
+		projectile.Rotation = GetParent<PlayerObject>().Rotation;
+		projectile.Setup(ammo, chargeTime);
+		GetTree().CurrentScene.AddChild(projectile);
+	}
+
+	public void FireInstant(InstantAmmoData ammo)
+	{
+		var projectile = ammo.ProjectileScene.Instantiate<Node2D>();
 		projectile.GlobalPosition = GetParent<PlayerObject>().GlobalPosition;
 		projectile.Rotation = GetParent<PlayerObject>().Rotation;
 		GetTree().CurrentScene.AddChild(projectile);
-		AimingLine.Visible = false;
-		ShootTimer.Start();
 	}
+
+	// ================================
+	// 🔄 RESET
+	// ================================
 
 	public void CansShootAgain()
 	{
 		CanShoot = true;
 	}
+
+	public override void _ExitTree()
+	{
+		base._ExitTree();
+
+		if (PlayerEventBus.Instance != null)
+		{
+			PlayerEventBus.Instance.ShootSignal -= OnBaseShoot;
+			PlayerEventBus.Instance.ChargeUpdated -= UpdateAimingLine;
+			PlayerEventBus.Instance.PrimaryLoadOutChanged -= OnPrimaryLoadOutChanged;
+			PlayerEventBus.Instance.SecondaryLoadOutChanged -= OnPrimaryLoadOutChanged;
+		}
+	}
+
 }

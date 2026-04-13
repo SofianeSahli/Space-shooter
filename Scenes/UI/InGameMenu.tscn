@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bpv4cwpn82x10" path="res://arts/Backgrounds/Animated/tile000.png" id="6_tghox"]
 [ext_resource type="Texture2D" uid="uid://c5utk07iirl0v" path="res://arts/Bullets/bullet_red.png" id="7_qu4x6"]
 [ext_resource type="Script" uid="uid://bkudnom3a21nr" path="res://scripts/General/HUD/InGameMenu/CharacterPage/EngineOverview.cs" id="8_ri1hm"]
+[ext_resource type="Script" uid="uid://ba3x7gd2fpuy6" path="res://scripts/General/HUD/InGameMenu/CharacterPage/LoadOutContainer.cs" id="13_k3scr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u56nn"]
 
@@ -213,6 +214,14 @@ text = "Current Engine"
 layout_mode = 2
 text = "Engine Name"
 
+[node name="EngineDescription" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/EnginePicture" unique_id=1699646924]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.6431373)
+theme_override_font_sizes/font_size = 12
+text = "A coo loking engine just enough"
+autowrap_mode = 3
+
 [node name="EngineTexture" type="PanelContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/EnginePicture" unique_id=1233832183]
 clip_contents = true
 custom_minimum_size = Vector2(75, 75)
@@ -378,25 +387,31 @@ layout_mode = 2
 
 [node name="LoadOutContainer" type="VBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut" unique_id=840902413]
 layout_mode = 2
+size_flags_vertical = 3
 alignment = 1
+script = ExtResource("13_k3scr")
+IsPrimaryLoadOut = true
 
 [node name="Label2" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer" unique_id=147815102]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
 text = "Load Out"
 
-[node name="PrimaryLoadOut" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer" unique_id=1889827717]
+[node name="Name" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer" unique_id=1889827717]
 layout_mode = 2
 text = "Primary Load Out"
 
-[node name="EngineTexture2" type="PanelContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer" unique_id=2052074492]
+[node name="Description" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer" unique_id=1787188536]
+layout_mode = 2
+
+[node name="Texture" type="PanelContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer" unique_id=2052074492]
 custom_minimum_size = Vector2(75, 75)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_m01qh")
 
-[node name="TextureRect" type="TextureRect" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/EngineTexture2" unique_id=1598168733]
+[node name="TextureRect" type="TextureRect" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Texture" unique_id=1598168733]
 layout_mode = 2
 texture = ExtResource("7_qu4x6")
 expand_mode = 2
@@ -406,56 +421,305 @@ stretch_mode = 4
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MarginContainer2" type="MarginContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel" unique_id=1586160387]
+[node name="MarginContainer" type="MarginContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel" unique_id=1586160387]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="LoadOutStats" type="VBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer2" unique_id=973099809]
-layout_mode = 2
-
-[node name="SecondaryLoadOut" type="VBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=234430181]
-custom_minimum_size = Vector2(212, 0)
-layout_mode = 2
-
-[node name="LoadOutContainer" type="VBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadOut" unique_id=865825376]
+[node name="LoadOutStats" type="VBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer" unique_id=973099809]
 layout_mode = 2
 alignment = 1
 
-[node name="Label2" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadOut/LoadOutContainer" unique_id=1648912974]
+[node name="Speed" type="HBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer/LoadOutStats" unique_id=1423226619]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer/LoadOutStats/Speed" unique_id=649842045]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
-text = "Load Out"
+theme_override_font_sizes/font_size = 13
+text = "Speed :"
 
-[node name="PrimaryLoadOut" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadOut/LoadOutContainer" unique_id=1716208124]
+[node name="PropValue" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer/LoadOutStats/Speed" unique_id=1492218231]
 layout_mode = 2
-text = "Secondary Load Out"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
 
-[node name="EngineTexture2" type="PanelContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadOut/LoadOutContainer" unique_id=19375490]
+[node name="Damage" type="HBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer/LoadOutStats" unique_id=966767394]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer/LoadOutStats/Damage" unique_id=550807539]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Damage :"
+
+[node name="PropValue" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer/LoadOutStats/Damage" unique_id=862687569]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Scale" type="HBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer/LoadOutStats" unique_id=42360488]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer/LoadOutStats/Scale" unique_id=851365882]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Scale :"
+
+[node name="PropValue" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer/LoadOutStats/Scale" unique_id=1635861199]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Usage" type="HBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer/LoadOutStats" unique_id=1098499273]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer/LoadOutStats/Usage" unique_id=1273695076]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Chargeable"
+
+[node name="PropValue" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/LoadOut/LoadOutContainer/Panel/MarginContainer/LoadOutStats/Usage" unique_id=1155511514]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="SecondaryLoadLout" type="VBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=1570320222]
+custom_minimum_size = Vector2(212, 0)
+layout_mode = 2
+
+[node name="LoadOutContainer" type="VBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout" unique_id=967088166]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label2" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer" unique_id=855978752]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+text = "Secondary Loadout"
+
+[node name="PrimaryLoadOut" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer" unique_id=1342244567]
+layout_mode = 2
+text = "Primary Load Out"
+
+[node name="Description" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer" unique_id=1483228806]
+layout_mode = 2
+
+[node name="EngineTexture2" type="PanelContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer" unique_id=1084852842]
 custom_minimum_size = Vector2(75, 75)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_m01qh")
 
-[node name="TextureRect" type="TextureRect" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadOut/LoadOutContainer/EngineTexture2" unique_id=1081883057]
+[node name="TextureRect" type="TextureRect" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/EngineTexture2" unique_id=461469959]
 layout_mode = 2
 texture = ExtResource("7_qu4x6")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="Panel" type="PanelContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadOut/LoadOutContainer" unique_id=307893436]
+[node name="Panel" type="PanelContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer" unique_id=255607200]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MarginContainer2" type="MarginContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadOut/LoadOutContainer/Panel" unique_id=1809302480]
+[node name="MarginContainer2" type="MarginContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel" unique_id=1141277264]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="LoadOutStats" type="VBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadOut/LoadOutContainer/Panel/MarginContainer2" unique_id=1573840591]
+[node name="LoadOutStats" type="VBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel/MarginContainer2" unique_id=1971642875]
 layout_mode = 2
+alignment = 1
+
+[node name="Speed" type="HBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel/MarginContainer2/LoadOutStats" unique_id=755892652]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel/MarginContainer2/LoadOutStats/Speed" unique_id=1988032494]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Speed :"
+
+[node name="PropValue" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel/MarginContainer2/LoadOutStats/Speed" unique_id=1355947688]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Damage2" type="HBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel/MarginContainer2/LoadOutStats" unique_id=525857726]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel/MarginContainer2/LoadOutStats/Damage2" unique_id=982575284]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Damage :"
+
+[node name="PropValue" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel/MarginContainer2/LoadOutStats/Damage2" unique_id=136294172]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Scale" type="HBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel/MarginContainer2/LoadOutStats" unique_id=1393164190]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel/MarginContainer2/LoadOutStats/Scale" unique_id=1070030212]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Scale :"
+
+[node name="PropValue" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel/MarginContainer2/LoadOutStats/Scale" unique_id=716288400]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Charged" type="HBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel/MarginContainer2/LoadOutStats" unique_id=960670447]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel/MarginContainer2/LoadOutStats/Charged" unique_id=1624678030]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Chargeable :"
+
+[node name="PropValue" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/SecondaryLoadLout/LoadOutContainer/Panel/MarginContainer2/LoadOutStats/Charged" unique_id=489325526]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="VSeparator2" type="VSeparator" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=569757846]
+layout_mode = 2
+
+[node name="CounterMeasures" type="VBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=2025034087]
+custom_minimum_size = Vector2(212, 0)
+layout_mode = 2
+
+[node name="CounterMeasuresLoadout" type="VBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures" unique_id=423815461]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label2" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout" unique_id=677210053]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+text = "Counter Measure"
+
+[node name="PrimaryLoadOut" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout" unique_id=1546197125]
+layout_mode = 2
+text = "Counter Measure Loadout"
+
+[node name="Description" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout" unique_id=822853978]
+layout_mode = 2
+
+[node name="EngineTexture2" type="PanelContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout" unique_id=1706084905]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_m01qh")
+
+[node name="TextureRect" type="TextureRect" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/EngineTexture2" unique_id=2047066634]
+layout_mode = 2
+texture = ExtResource("7_qu4x6")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Panel" type="PanelContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout" unique_id=1896695799]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel" unique_id=1104410367]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="LoadOutStats" type="VBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel/MarginContainer2" unique_id=1629761516]
+layout_mode = 2
+
+[node name="Speed" type="HBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats" unique_id=1600944997]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Speed" unique_id=262841153]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Speed :"
+
+[node name="PropValue" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Speed" unique_id=673162771]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Damage2" type="HBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats" unique_id=2111303976]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Damage2" unique_id=307546809]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Speed :"
+
+[node name="PropValue" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Damage2" unique_id=44213213]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Scale" type="HBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats" unique_id=919487143]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Scale" unique_id=1772356930]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Speed :"
+
+[node name="PropValue" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Scale" unique_id=954892178]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Charged" type="HBoxContainer" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats" unique_id=1803806567]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Charged" unique_id=933519683]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Speed :"
+
+[node name="PropValue" type="Label" parent="Control/TabContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer/CounterMeasures/CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Charged" unique_id=1111944794]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2

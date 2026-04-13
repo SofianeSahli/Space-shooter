@@ -3,15 +3,22 @@ using System;
 
 public partial class EngineOverview : VBoxContainer
 {
-
 	[Export]
 	public EngineData EngineData;
-	Label EngineName, SpeedValue, FrictionValue, BoostMultiplierValue, RotationValue, AccelerationValue, DepletionRateValue, RechargeValue, RechargeRateValue;
+
+	Label EngineName, EngineDescription,
+		SpeedValue, FrictionValue,
+		BoostMultiplierValue, RotationValue, AccelerationValue,
+		DepletionRateValue, RechargeValue, RechargeRateValue;
+
 	TextureRect Icon;
+
 	public override void _Ready()
 	{
 		string CorePath = "EngineDetails/MarginContainer/EngineStats/";
+
 		EngineName = GetNode<Label>("EngineName");
+		EngineDescription = GetNode<Label>("EngineDescription");
 		Icon = GetNode<TextureRect>("EngineTexture/TextureRect");
 		SpeedValue = GetNode<Label>($"{CorePath}/Speed/PropValue");
 		FrictionValue = GetNode<Label>($"{CorePath}/Friction/PropValue");
@@ -21,32 +28,41 @@ public partial class EngineOverview : VBoxContainer
 		BoostMultiplierValue = GetNode<Label>($"{CorePath}/BoostMultiplier/PropValue");
 		RechargeValue = GetNode<Label>($"{CorePath}/RechargeDelay/PropValue");
 		RechargeRateValue = GetNode<Label>($"{CorePath}/RechargeRate/PropValue");
-		PlayerEventBus.Instance.EngineChanged += OnEngineChanged;
 
+		if (PlayerEventBus.Instance != null)
+		{
+			PlayerEventBus.Instance.EngineChanged += OnEngineChanged;
+		}
 	}
 
-
-	public void OnEngineChanged(EngineData EngineData)
+	public void OnEngineChanged(EngineData engineData)
 	{
-		this.EngineData = EngineData;
+		// 🔥 safety (prevents crash if node is freed mid-signal)
+		if (!IsInstanceValid(this)) return;
+		if (!IsInstanceValid(EngineName)) return;
 
-		// 🧾 Basic info
-		EngineName.Text = EngineData.Name;
-		Icon.Texture = EngineData.Icon;
+		this.EngineData = engineData;
 
-		// ⚙️ Stats
-		SpeedValue.Text = EngineData.Speed.ToString("0.##");
-		GD.Print(EngineData.Acceleration);
-		AccelerationValue.Text = EngineData.Acceleration.ToString("0.##");
-		FrictionValue.Text = EngineData.Friction.ToString("0.##");
-		RotationValue.Text = EngineData.RotationSpeed.ToString("0.##");
+		EngineDescription.Text = engineData.Description;
+		EngineName.Text = engineData.Name;
+		Icon.Texture = engineData.Icon;
 
-		// ⚡ Boost
-		BoostMultiplierValue.Text = EngineData.BoostMultiplier.ToString("0.##");
-		DepletionRateValue.Text = EngineData.DepletionRate.ToString("0.##");
+		SpeedValue.Text = engineData.Speed.ToString("0.##");
+		AccelerationValue.Text = engineData.Acceleration.ToString("0.##");
+		FrictionValue.Text = engineData.Friction.ToString("0.##");
+		RotationValue.Text = engineData.RotationSpeed.ToString("0.##");
+		BoostMultiplierValue.Text = engineData.BoostMultiplier.ToString("0.##");
+		DepletionRateValue.Text = engineData.DepletionRate.ToString("0.##");
+		RechargeValue.Text = engineData.RechargeDelay.ToString("0.##");
+		RechargeRateValue.Text = engineData.RechargeRate.ToString("0.##");
+	}
 
-		// 🔋 Recharge
-		RechargeValue.Text = EngineData.RechargeDelay.ToString("0.##");
-		RechargeRateValue.Text = EngineData.RechargeRate.ToString("0.##");
+	public override void _ExitTree()
+	{
+		// 🔥 CRITICAL FIX
+		if (PlayerEventBus.Instance != null)
+		{
+			PlayerEventBus.Instance.EngineChanged -= OnEngineChanged;
+		}
 	}
 }

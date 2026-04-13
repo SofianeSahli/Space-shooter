@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="InstantAmmoData" format=3 uid="uid://dbhcs36bniu8r"]
+
+[ext_resource type="Texture2D" uid="uid://c5utk07iirl0v" path="res://arts/Bullets/bullet_red.png" id="1_2ktul"]
+[ext_resource type="PackedScene" uid="uid://dgmwnfupaujhx" path="res://Scenes/Character/Ammos/BulletImpact.tscn" id="1_4yugi"]
+[ext_resource type="Script" uid="uid://dnq4oq3h7ey12" path="res://scripts/Resources/Ammos/InstantAmmoData.cs" id="1_yh0xb"]
+[ext_resource type="PackedScene" uid="uid://d342uvyduknu" path="res://Scenes/Ennemies/Ammos/BulletRedEnnemies.tscn" id="2_2ktul"]
+
+[resource]
+script = ExtResource("1_yh0xb")
+Damage = 50.0
+Speed = 800.0
+Scale = Vector2(0.5, 0.5)
+ProjectileScene = ExtResource("2_2ktul")
+ImpactScene = ExtResource("1_4yugi")
+Icon = ExtResource("1_2ktul")
+metadata/_custom_type_script = "uid://dnq4oq3h7ey12"

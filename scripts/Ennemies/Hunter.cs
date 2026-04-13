@@ -13,7 +13,7 @@ public partial class Hunter : BaseEnnemy
         base._Ready();
 
         rng.Randomize();
-        BulletScene = GD.Load<PackedScene>("res://Scenes/Ennemies/Ammos/BulletRedEnnemies.tscn");
+        
     }
 
     protected override void UpdateMovement(float dt)
@@ -24,9 +24,7 @@ public partial class Hunter : BaseEnnemy
             return;
         TargetLocked = true;
         Vector2 direction = toPlayer.Normalized();
-
         Rotation = direction.Angle() + Mathf.Pi / 2f;
-
         Vector2 targetVelocity = direction * Speed;
 
         // 🔻 Slow down near player
@@ -44,10 +42,8 @@ public partial class Hunter : BaseEnnemy
             targetVelocity = away * Speed * 0.3f; // soft repel
         }
 
-        // 🔻 Add separation
         Vector2 separation = GetSeparationForce();
         targetVelocity += separation;
-
         Velocity = Velocity.MoveToward(targetVelocity, Acceleration * dt);
         MoveAndSlide();
     }
@@ -56,7 +52,6 @@ public partial class Hunter : BaseEnnemy
 
     public override void OnTookDamage(float current, float max)
     {
-        // throw new NotImplementedException();
     }
 
 }

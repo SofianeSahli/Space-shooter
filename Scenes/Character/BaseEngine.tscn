@@ -14,6 +14,7 @@ RotationSpeed = 2.0
 Id = "BaseEngine"
 Name = "Base Engine"
 Icon = ExtResource("1_kly74")
+Description = "Base engine just nice enough to roll out. Nothing too fancy"
 metadata/_custom_type_script = "uid://d10iglnkdck5e"
 
 [sub_resource type="Gradient" id="Gradient_y3d1d"]

@@ -4,44 +4,42 @@ using System;
 public partial class Controls : Node2D
 {
 	private PlayerObject Player;
-
+	private Engine engine;
 	private float currentCharge = 0f;
 	private float maxChargeTime = 2f;
 	private bool isCharging = false;
-
 	public bool IsDying { get; set; } = false;
-	private Engine engine;
-
 	private float lastBoostValue = -1f;
 	private bool lastCoolingState = false;
-
 
 	public override void _Ready()
 	{
 		Player = GetParent<PlayerObject>();
 
 		engine = Player.GetNode<Marker2D>("EngineMarker")
-					   .FindChild("*", true, false) as Engine;
+					   .GetChild<Engine>(0); // 🔥 safer than FindChild
 
 		Player.GetNode<HealthIndicator>("HealthIndicator").Died += () =>
 		{
 			IsDying = true;
 		};
-		// 👇 delay emission
 		CallDeferred(nameof(EmitEngineReady));
 	}
 
 	private void EmitEngineReady()
 	{
+		if (PlayerEventBus.Instance == null) return;
+
 		PlayerEventBus.Instance.EmitEngineChanged(engine.Stats);
 	}
+
 	private void ReleaseAttack()
 	{
 		if (!isCharging) return;
 
 		isCharging = false;
 		float chargePercent = currentCharge / maxChargeTime;
-		PlayerEventBus.Instance.EmitShoot(chargePercent);
+		PlayerEventBus.Instance?.EmitShoot(chargePercent);
 		currentCharge = 0f;
 	}
 
@@ -55,45 +53,46 @@ public partial class Controls : Node2D
 		HandleBoost(dt);
 		PhysicsHandling(dt);
 		float speedRatio = Player.Velocity.Length() / engine.Stats.Speed;
-
-		PlayerEventBus.Instance.EmitSpeedChanged(Math.Abs(speedRatio));
-
+		PlayerEventBus.Instance?.EmitSpeedChanged(Mathf.Abs(speedRatio));
 	}
+
 	// ------------------- CHARGE SYSTEM -------------------
 
 	public override void _Process(double delta)
 	{
 		if (Player == null || IsDying) return;
+
 		if (Input.IsActionPressed("ui_accept"))
 		{
 			isCharging = true;
 			currentCharge += (float)delta;
-			float chargePercent = currentCharge / maxChargeTime;
-			PlayerEventBus.Instance.EmitChargeUpdated(chargePercent);
 
+			float chargePercent = currentCharge / maxChargeTime;
+
+			PlayerEventBus.Instance?.EmitChargeUpdated(chargePercent);
 		}
 
 		if (Input.IsActionJustReleased("ui_accept"))
 		{
-			PlayerEventBus.Instance.EmitChargeUpdated(0f);
+			PlayerEventBus.Instance?.EmitChargeUpdated(0f);
 			ReleaseAttack();
 		}
-
 	}
-	// ------------------- BOOST SYSTEM (HOLD BASED) -------------------
+
+	// ------------------- BOOST SYSTEM -------------------
 
 	private void HandleBoost(float dt)
 	{
 		bool boostHeld = Input.IsActionPressed("Boost");
 
-		// Cooldown takes priority
 		if (engine.Stats.CooldownTimer > 0)
 		{
 			engine.Stats.CooldownTimer -= dt;
 			engine.Stats.IsBoosting = false;
+			BoostNotifier();
 			return;
 		}
-		// 🔥 While boosting
+
 		if (boostHeld && engine.Stats.BoostEnergy > 0f)
 		{
 			engine.Stats.IsBoosting = true;
@@ -117,24 +116,22 @@ public partial class Controls : Node2D
 			}
 			else
 			{
-				if (engine.Stats.BoostEnergy < engine.Stats.MaxBoostEnergy)
-				{
-					engine.Stats.BoostEnergy += engine.Stats.RechargeRate * dt;
-					engine.Stats.BoostEnergy = Mathf.Min(
-						engine.Stats.BoostEnergy,
-						engine.Stats.MaxBoostEnergy
-					);
-				}
+				engine.Stats.BoostEnergy = Mathf.Min(
+					engine.Stats.BoostEnergy + engine.Stats.RechargeRate * dt,
+					engine.Stats.MaxBoostEnergy
+				);
 			}
 		}
 
 		BoostNotifier();
 	}
+
 	// ------------------- MOVEMENT -------------------
 
 	private void PhysicsHandling(float dt)
 	{
 		Vector2 velocity = Player.Velocity;
+
 		Vector2 mousePos = GetGlobalMousePosition();
 		Vector2 toMouse = mousePos - Player.GlobalPosition;
 
@@ -149,7 +146,6 @@ public partial class Controls : Node2D
 			);
 		}
 
-		// 🎮 --- 2D Input ---
 		Vector2 input = new Vector2(
 			Input.GetAxis("ui_left", "ui_right"),
 			Input.GetAxis("ui_down", "ui_up")
@@ -162,100 +158,72 @@ public partial class Controls : Node2D
 
 		if (input != Vector2.Zero)
 		{
-			float currentSpeed = engine.Stats.Speed;
-			float currentAcceleration = engine.Stats.Acceleration;
-			float speedFactor = 1f;
-
-			if (input.Y < 0 || Mathf.Abs(input.X) > 0)
-				speedFactor = 0.33f;
-
-			currentSpeed *= speedFactor;
+			float speed = engine.Stats.Speed;
+			float accel = engine.Stats.Acceleration;
+			float speedFactor = (input.Y < 0 || Mathf.Abs(input.X) > 0) ? 0.33f : 1f;
+			speed *= speedFactor;
 			maxSpeed *= speedFactor;
+
 			if (engine.Stats.IsBoosting)
 			{
 				engine.UpdateAnimation(EngineData.BOOST_ANIMATION);
 
-				currentSpeed *= engine.Stats.BoostMultiplier;
+				speed *= engine.Stats.BoostMultiplier;
 				maxSpeed *= engine.Stats.BoostMultiplier;
-				currentAcceleration *= engine.Stats.BoostAccelerationModifier;
+				accel *= engine.Stats.BoostAccelerationModifier;
 			}
 			else
 			{
 				engine.UpdateAnimation(EngineData.MOVING_ANIMATION);
 			}
+
 			Vector2 forward = -Player.Transform.Y;
 			Vector2 right = Player.Transform.X;
-
-			Vector2 moveDir =
-				forward * input.Y +
-				right * input.X;
-
-			if (engine.Stats.IsBoosting && input.Y > 0)
-			{
-				velocity += forward * 200f;
-			}
-
-			velocity = velocity.MoveToward(
-				moveDir * currentSpeed,
-				currentAcceleration * dt
-			);
+			Vector2 moveDir = forward * input.Y + right * input.X;
+			velocity = velocity.MoveToward(moveDir * speed, accel * dt);
 		}
 		else
 		{
-			velocity = velocity.MoveToward(
-				Vector2.Zero,
-				engine.Stats.Friction * dt
-			);
+			velocity = velocity.MoveToward(Vector2.Zero, engine.Stats.Friction * dt);
 		}
 
-		velocity = velocity.LimitLength(maxSpeed);
-		Player.Velocity = velocity;
-		engine?.ChangeAnimation(velocity);
+		Player.Velocity = velocity.LimitLength(maxSpeed);
+		engine?.ChangeAnimation(Player.Velocity);
 		Player.MoveAndSlide();
 		ClampPlayerToBounds();
 	}
+
 	// ------------------- BOOST UI -------------------
+
+	private void BoostNotifier()
+	{
+		float value = engine.Stats.BoostEnergy / engine.Stats.MaxBoostEnergy;
+		bool cooling = engine.Stats.CooldownTimer > 0;
+		if (Mathf.IsEqualApprox(value, lastBoostValue) && cooling == lastCoolingState)
+			return;
+		lastBoostValue = value;
+		lastCoolingState = cooling;
+		PlayerEventBus.Instance?.EmitBoostChanged(value, cooling);
+	}
 
 	private void ClampPlayerToBounds()
 	{
 		Vector2 pos = Player.GlobalPosition;
-
 		var bounds = GameManager.Instance.WorldBounds;
-
 		float padding = 50f;
-
 		float minX = bounds.Position.X + padding;
 		float maxX = bounds.Position.X + bounds.Size.X - padding;
 		float minY = bounds.Position.Y + padding;
 		float maxY = bounds.Position.Y + bounds.Size.Y - padding;
-
 		pos.X = Mathf.Clamp(pos.X, minX, maxX);
 		pos.Y = Mathf.Clamp(pos.Y, minY, maxY);
 
-		// Stop velocity when hitting edges
 		if (pos.X <= minX || pos.X >= maxX)
-		{
-			Player.Velocity = new Vector2(Player.Velocity.X, 0);
-
-		}
-		if (pos.Y <= minY || pos.Y >= maxY)
-		{
 			Player.Velocity = new Vector2(0, Player.Velocity.Y);
 
-		}
+		if (pos.Y <= minY || pos.Y >= maxY)
+			Player.Velocity = new Vector2(Player.Velocity.X, 0);
 
 		Player.GlobalPosition = pos;
 	}
-	private void BoostNotifier()
-	{
-		float newValue = engine.Stats.BoostEnergy / engine.Stats.MaxBoostEnergy;
-		bool isCooling = engine.Stats.CooldownTimer > 0;
-		if (Mathf.IsEqualApprox(newValue, lastBoostValue) && isCooling == lastCoolingState)
-			return;
-
-		lastBoostValue = newValue;
-		lastCoolingState = isCooling;
-		PlayerEventBus.Instance.EmitBoostChanged(newValue, isCooling);
-	}
-
 }

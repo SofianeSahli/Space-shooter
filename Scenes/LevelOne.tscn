@@ -3,13 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://cp374h8dax5f7" path="res://Scenes/Character/PlayerObject.tscn" id="1_pkd3b"]
 [ext_resource type="Texture2D" uid="uid://dbu4wbtko5sy7" path="res://arts/Transparent.png" id="3_86mp4"]
 [ext_resource type="FontFile" uid="uid://c0onw1j6fwv65" path="res://arts/Fonts/Codex-yYVPV.ttf" id="4_ufbp1"]
-[ext_resource type="PackedScene" uid="uid://2rfelqlpgw7n" path="res://Scenes/Ennemies/Hunter.tscn" id="7_86mp4"]
 [ext_resource type="PackedScene" uid="uid://crtmbuvoshbul" path="res://Scenes/EventsArea/MetorsFallsArea.tscn" id="7_cvavm"]
 [ext_resource type="Script" uid="uid://dtuucmvie338f" path="res://scripts/Player/PlayerCamera.cs" id="7_vhmom"]
 [ext_resource type="PackedScene" uid="uid://bkfa7u4pn173w" path="res://Scenes/UI/InGameMenu.tscn" id="8_86mp4"]
 [ext_resource type="PackedScene" uid="uid://bqhx50sd653iu" path="res://Scenes/UI/Hud.tscn" id="8_vhmom"]
 [ext_resource type="PackedScene" uid="uid://dgpgbmfb4sjcw" path="res://Scenes/Parallax.tscn" id="9_86mp4"]
-[ext_resource type="PackedScene" uid="uid://h3vffka84v34" path="res://Scenes/Ennemies/Dreadnought/Dreadnought.tscn" id="10_ufbp1"]
+[ext_resource type="PackedScene" uid="uid://2rfelqlpgw7n" path="res://Scenes/Ennemies/Hunter.tscn" id="9_ufbp1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fcarx"]
 content_margin_left = 4.0
@@ -95,7 +94,7 @@ corner_radius_bottom_right = 150
 corner_radius_bottom_left = 150
 corner_detail = 5
 
-[sub_resource type="Theme" id="Theme_ufbp1"]
+[sub_resource type="Theme" id="Theme_0ieg5"]
 resource_local_to_scene = true
 default_font = ExtResource("4_ufbp1")
 Button/colors/font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
@@ -146,7 +145,7 @@ color = Color(0.37100083, 0.501479, 0.25678688, 1)
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1342020954]
 
 [node name="Control" parent="HudLayer" unique_id=1141076350 instance=ExtResource("8_vhmom")]
-theme = SubResource("Theme_ufbp1")
+theme = SubResource("Theme_0ieg5")
 
 [node name="PlayerObject" parent="." unique_id=833827351 instance=ExtResource("1_pkd3b")]
 position = Vector2(1589, 2443)
@@ -169,17 +168,5 @@ position = Vector2(439, -811)
 visible = false
 follow_viewport_enabled = false
 
-[node name="HunterObject" parent="." unique_id=861522211 instance=ExtResource("7_86mp4")]
-position = Vector2(467, 1043)
-
-[node name="HunterObject3" parent="." unique_id=1740594765 instance=ExtResource("7_86mp4")]
-position = Vector2(538, 1134)
-
-[node name="HunterObject4" parent="." unique_id=1629210109 instance=ExtResource("7_86mp4")]
-position = Vector2(312, 1117)
-
-[node name="HunterObject2" parent="." unique_id=851907875 instance=ExtResource("7_86mp4")]
-position = Vector2(810, 1043)
-
-[node name="Dreadnought" parent="." unique_id=1566359011 instance=ExtResource("10_ufbp1")]
-position = Vector2(777, 927.99994)
+[node name="HunterObject" parent="." unique_id=861522211 instance=ExtResource("9_ufbp1")]
+position = Vector2(1219, 999)

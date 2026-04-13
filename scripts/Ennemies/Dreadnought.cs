@@ -47,9 +47,7 @@ public partial class Dreadnought : BaseEnnemy
 	public override void _PhysicsProcess(double delta)
 	{
 		base._PhysicsProcess(delta);
-
 		if (IsDying) return;
-		BulletScene = GD.Load<PackedScene>("res://Scenes/Ennemies/Ammos/Waves.tscn");
 		float dt = (float)delta;
 		spawnTimer -= dt;
 
