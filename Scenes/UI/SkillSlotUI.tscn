@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://crcpfvua84o64"]
+
+[ext_resource type="Script" uid="uid://kwatdlxb3j2" path="res://scripts/General/HUD/InGameMenu/SkillSlot.cs" id="1_gsy7k"]
+[ext_resource type="Shader" uid="uid://w2mbll66y7xb" path="res://Shaders/SkillSlotUIOverlay.gdshader" id="3_g0s2l"]
+[ext_resource type="Texture2D" uid="uid://6nhe63lvs7o3" path="res://Blank 47x46.png" id="4_881ar"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0s2l"]
+bg_color = Color(0.6745098, 0.6745098, 0.6745098, 0.06666667)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_detail = 19
+shadow_size = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g0s2l"]
+shader = ExtResource("3_g0s2l")
+shader_parameter/fill = 1.0
+shader_parameter/tint_color = Color(0, 0, 0, 0.6)
+
+[node name="SkillSlotUI" type="PanelContainer" unique_id=695534857]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 8.0
+offset_right = 8.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0s2l")
+script = ExtResource("1_gsy7k")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=224307861]
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="CoolDownOverlay" type="TextureRect" parent="." unique_id=1969991815]
+material = SubResource("ShaderMaterial_g0s2l")
+layout_mode = 2
+texture = ExtResource("4_881ar")
+
+[node name="CooldownLabel" type="Label" parent="." unique_id=280361089]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 10
+text = "21:22"

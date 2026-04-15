@@ -1,0 +1,196 @@
+[gd_scene format=3 uid="uid://g6tat4ojgubc"]
+
+[ext_resource type="Script" uid="uid://bkudnom3a21nr" path="res://scripts/General/HUD/InGameMenu/CharacterPage/EngineOverview.cs" id="1_4twdf"]
+[ext_resource type="Texture2D" uid="uid://cgygqqyd4k4qu" path="res://arts/MainShip/Engine/BaseEngine/Main Ship - Engines - Base Engine.png" id="2_j837r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m01qh"]
+bg_color = Color(0.29411766, 0.69803923, 0.34509805, 0.3019608)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 11
+shadow_color = Color(0.972549, 0.972549, 0.972549, 0.42745098)
+shadow_size = 1
+shadow_offset = Vector2(0.5, 0.5)
+
+[node name="EnginePicture" type="VBoxContainer" unique_id=1866111358]
+clip_contents = true
+custom_minimum_size = Vector2(250, 250)
+alignment = 1
+script = ExtResource("1_4twdf")
+
+[node name="Label" type="Label" parent="." unique_id=397042281]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.49019608)
+theme_override_font_sizes/font_size = 14
+text = "Current Engine"
+
+[node name="EngineName" type="Label" parent="." unique_id=1190509439]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7058824)
+text = "Engine Name"
+
+[node name="EngineDescription" type="Label" parent="." unique_id=1613715380]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "A coo loking engine just enough"
+autowrap_mode = 3
+
+[node name="EngineTexture" type="PanelContainer" parent="." unique_id=1221466847]
+clip_contents = true
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_m01qh")
+
+[node name="TextureRect" type="TextureRect" parent="EngineTexture" unique_id=447630459]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_j837r")
+stretch_mode = 4
+
+[node name="EngineDetails" type="PanelContainer" parent="." unique_id=1306760371]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="EngineDetails" unique_id=510846361]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="EngineStats" type="VBoxContainer" parent="EngineDetails/MarginContainer" unique_id=943166911]
+layout_mode = 2
+
+[node name="Speed" type="HBoxContainer" parent="EngineDetails/MarginContainer/EngineStats" unique_id=176884071]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="EngineDetails/MarginContainer/EngineStats/Speed" unique_id=1051469991]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Speed :"
+
+[node name="PropValue" type="Label" parent="EngineDetails/MarginContainer/EngineStats/Speed" unique_id=1569310548]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Friction" type="HBoxContainer" parent="EngineDetails/MarginContainer/EngineStats" unique_id=434497710]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="EngineDetails/MarginContainer/EngineStats/Friction" unique_id=693746755]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Friction :"
+
+[node name="PropValue" type="Label" parent="EngineDetails/MarginContainer/EngineStats/Friction" unique_id=26879616]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "0.5 m/s"
+horizontal_alignment = 2
+
+[node name="Rotation" type="HBoxContainer" parent="EngineDetails/MarginContainer/EngineStats" unique_id=262616085]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="EngineDetails/MarginContainer/EngineStats/Rotation" unique_id=735920248]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Rotation Speed :"
+
+[node name="PropValue" type="Label" parent="EngineDetails/MarginContainer/EngineStats/Rotation" unique_id=137797424]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "2.0 rad/s"
+horizontal_alignment = 2
+
+[node name="Acceleration" type="HBoxContainer" parent="EngineDetails/MarginContainer/EngineStats" unique_id=2054396860]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="EngineDetails/MarginContainer/EngineStats/Acceleration" unique_id=2092311617]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Acceleration :"
+
+[node name="PropValue" type="Label" parent="EngineDetails/MarginContainer/EngineStats/Acceleration" unique_id=1666662449]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "2.0 m/s²"
+horizontal_alignment = 2
+
+[node name="BoostMultiplier" type="HBoxContainer" parent="EngineDetails/MarginContainer/EngineStats" unique_id=32252248]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="EngineDetails/MarginContainer/EngineStats/BoostMultiplier" unique_id=1882376610]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Boost Multiplier :"
+
+[node name="PropValue" type="Label" parent="EngineDetails/MarginContainer/EngineStats/BoostMultiplier" unique_id=1077673936]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "2.0"
+horizontal_alignment = 2
+
+[node name="RechargeDelay" type="HBoxContainer" parent="EngineDetails/MarginContainer/EngineStats" unique_id=283311860]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="EngineDetails/MarginContainer/EngineStats/RechargeDelay" unique_id=1473369674]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "RechargeDelay :"
+
+[node name="PropValue" type="Label" parent="EngineDetails/MarginContainer/EngineStats/RechargeDelay" unique_id=546889489]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "0.5 s"
+horizontal_alignment = 2
+
+[node name="DepletionRate" type="HBoxContainer" parent="EngineDetails/MarginContainer/EngineStats" unique_id=1432852199]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="EngineDetails/MarginContainer/EngineStats/DepletionRate" unique_id=1115267276]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Depletion Rate :"
+
+[node name="PropValue" type="Label" parent="EngineDetails/MarginContainer/EngineStats/DepletionRate" unique_id=1834512831]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "1 s"
+horizontal_alignment = 2
+
+[node name="RechargeRate" type="HBoxContainer" parent="EngineDetails/MarginContainer/EngineStats" unique_id=1483459576]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="EngineDetails/MarginContainer/EngineStats/RechargeRate" unique_id=915279666]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Recharge Rate :"
+
+[node name="PropValue" type="Label" parent="EngineDetails/MarginContainer/EngineStats/RechargeRate" unique_id=804829139]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "1 s"
+horizontal_alignment = 2

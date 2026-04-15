@@ -26,6 +26,8 @@ public partial class PlayerEventBus : Node
     public delegate void PrimaryLoadOutChangedEventHandler(AmmoData ammoData);
     [Signal]
     public delegate void SecondaryLoadOutChangedEventHandler(AmmoData ammoData);
+    [Signal]
+    public delegate void CounterMeasureDataChangedEventHandler(CounterMeasureData[] counterMeasureDatas);
 
     public static PlayerEventBus Instance { get; private set; }
 
@@ -82,4 +84,9 @@ public partial class PlayerEventBus : Node
     {
         EmitSignal(SignalName.SecondaryLoadOutChanged, AmmoData);
     }
+    public void EmitCounterMeasureDataChanged(CounterMeasureData[] CounterMeasureDatas)
+    {
+        EmitSignal(SignalName.CounterMeasureDataChanged, CounterMeasureDatas);
+    }
+
 }

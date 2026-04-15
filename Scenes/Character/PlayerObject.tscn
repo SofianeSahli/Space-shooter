@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://houaq16lpuo5" path="res://scripts/Player/Mouvement/Controls.cs" id="1_dnrfy"]
 [ext_resource type="Script" uid="uid://dquvyi5om50ux" path="res://scripts/Player/PlayerObject.cs" id="1_tfryp"]
+[ext_resource type="Shader" uid="uid://bhelwmigdpaop" path="res://Shaders/Player/BlinkShader.gdshader" id="1_y4tio"]
 [ext_resource type="Texture2D" uid="uid://m2sieljthp7a" path="res://arts/MainShip/Main Ship - Base - Damaged.png" id="2_7jct2"]
 [ext_resource type="Texture2D" uid="uid://cyfpi8xfp2raf" path="res://arts/MainShip/Main Ship - Base - Full health.png" id="3_8b8mw"]
 [ext_resource type="Texture2D" uid="uid://b3o6x2uqts4ya" path="res://arts/MainShip/Main Ship - Base - Slight damage.png" id="3_dnrfy"]
@@ -33,6 +34,16 @@
 [ext_resource type="Texture2D" uid="uid://do57tyr41tqhv" path="res://arts/Explosion/20_explosion.png" id="29_l87ni"]
 [ext_resource type="Texture2D" uid="uid://dwhbq0rhry3s4" path="res://arts/Explosion/21_explosion.png" id="30_eldix"]
 [ext_resource type="PackedScene" uid="uid://c3fawqy6cerwd" path="res://Scenes/Character/ExperienceSystem.tscn" id="33_alcsi"]
+[ext_resource type="Script" uid="uid://cv4sa8f4jgofi" path="res://scripts/Player/CounterMeasure/AbilitySystem.cs" id="34_j205e"]
+[ext_resource type="Resource" uid="uid://cefcmyi42vpcl" path="res://ObjectsSets/CounterMeasure/BlinkCounterMeasure.tres" id="35_p8vg2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y4tio"]
+shader = ExtResource("1_y4tio")
+shader_parameter/reveal = 1.0
+shader_parameter/direction = 0.0
+shader_parameter/distortion_strength = 0.02
+shader_parameter/glow_strength = 0.6
+shader_parameter/glow_color = Color(0.3, 0.8, 1, 1)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4lkub"]
 animations = [{
@@ -118,6 +129,7 @@ VeryDamaged = ExtResource("4_aafbm")
 FullHealth = ExtResource("3_8b8mw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=980764683]
+material = SubResource("ShaderMaterial_y4tio")
 position = Vector2(-0.57471263, 1.7241373)
 texture = ExtResource("3_8b8mw")
 
@@ -159,5 +171,9 @@ frame = 21
 frame_progress = 1.0
 
 [node name="ExperienceSystem" parent="." unique_id=1153985384 instance=ExtResource("33_alcsi")]
+
+[node name="AbilitySystem" type="Node2D" parent="." unique_id=638740731]
+script = ExtResource("34_j205e")
+CounterMeasures = Array[Object]([ExtResource("35_p8vg2"), ExtResource("35_p8vg2"), null, null])
 
 [connection signal="timeout" from="Canon/BaseShotTimer" to="Canon" method="CansShootAgain"]

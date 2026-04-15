@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c633r5p5aylhw"
-path="res://.godot/imported/Starry background  - Layer 02 - Stars.png-d4a8c1ed1ac7bc936b7d39cc34fff8f3.ctex"
+uid="uid://bc4lvum6knmrn"
+path="res://.godot/imported/Blink.png-ddf83395be5adf3acf048c539f72e812.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arts/MainShip/Starry background  - Layer 02 - Stars.png"
-dest_files=["res://.godot/imported/Starry background  - Layer 02 - Stars.png-d4a8c1ed1ac7bc936b7d39cc34fff8f3.ctex"]
+source_file="res://arts/MainShip/Blink.png"
+dest_files=["res://.godot/imported/Blink.png-ddf83395be5adf3acf048c539f72e812.ctex"]
 
 [params]
 

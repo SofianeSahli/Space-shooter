@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://cgufh0t2im07q"]
+
+[ext_resource type="Script" uid="uid://ba3x7gd2fpuy6" path="res://scripts/General/HUD/InGameMenu/CharacterPage/LoadOutContainer.cs" id="1_hs5dl"]
+[ext_resource type="Texture2D" uid="uid://c5utk07iirl0v" path="res://arts/Bullets/bullet_red.png" id="1_uv4wx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m01qh"]
+bg_color = Color(0.29411766, 0.69803923, 0.34509805, 0.3019608)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 11
+shadow_color = Color(0.972549, 0.972549, 0.972549, 0.42745098)
+shadow_size = 1
+shadow_offset = Vector2(0.5, 0.5)
+
+[node name="LoadOutContainer" type="VBoxContainer" unique_id=406135050]
+custom_minimum_size = Vector2(250, 250)
+offset_right = 212.0
+offset_bottom = 268.0
+size_flags_vertical = 3
+alignment = 1
+script = ExtResource("1_hs5dl")
+
+[node name="Label2" type="Label" parent="." unique_id=1147749421]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.49019608)
+theme_override_font_sizes/font_size = 14
+text = "Secondary Loadout"
+
+[node name="Name" type="Label" parent="." unique_id=1012382961]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7058824)
+text = "Primary Load Out"
+
+[node name="Description" type="Label" parent="." unique_id=72406111]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 12
+text = "Overheat the canon to shoot a bigger, faster and stronger shot"
+autowrap_mode = 3
+
+[node name="Texture" type="PanelContainer" parent="." unique_id=1938180631]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_m01qh")
+
+[node name="TextureRect" type="TextureRect" parent="Texture" unique_id=1467330321]
+layout_mode = 2
+texture = ExtResource("1_uv4wx")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=346555476]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1657695966]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="LoadOutStats" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=1131889276]
+layout_mode = 2
+alignment = 1
+
+[node name="Speed" type="HBoxContainer" parent="Panel/MarginContainer/LoadOutStats" unique_id=515763000]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Panel/MarginContainer/LoadOutStats/Speed" unique_id=498168584]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Speed :"
+
+[node name="PropValue" type="Label" parent="Panel/MarginContainer/LoadOutStats/Speed" unique_id=851883915]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Damage" type="HBoxContainer" parent="Panel/MarginContainer/LoadOutStats" unique_id=1667065878]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Panel/MarginContainer/LoadOutStats/Damage" unique_id=1969452589]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Damage :"
+
+[node name="PropValue" type="Label" parent="Panel/MarginContainer/LoadOutStats/Damage" unique_id=1561284665]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Scale" type="HBoxContainer" parent="Panel/MarginContainer/LoadOutStats" unique_id=929978299]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Panel/MarginContainer/LoadOutStats/Scale" unique_id=286617443]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Scale :"
+
+[node name="PropValue" type="Label" parent="Panel/MarginContainer/LoadOutStats/Scale" unique_id=256153807]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Charged" type="HBoxContainer" parent="Panel/MarginContainer/LoadOutStats" unique_id=1728351054]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Panel/MarginContainer/LoadOutStats/Charged" unique_id=1858025512]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Chargeable :"
+
+[node name="PropValue" type="Label" parent="Panel/MarginContainer/LoadOutStats/Charged" unique_id=1658929072]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Usage" type="HBoxContainer" parent="Panel/MarginContainer/LoadOutStats" unique_id=1059186525]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="Panel/MarginContainer/LoadOutStats/Usage" unique_id=1786164180]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Chargeable :"
+
+[node name="PropValue" type="Label" parent="Panel/MarginContainer/LoadOutStats/Usage" unique_id=618070993]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2

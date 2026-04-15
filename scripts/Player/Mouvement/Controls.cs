@@ -11,7 +11,9 @@ public partial class Controls : Node2D
 	public bool IsDying { get; set; } = false;
 	private float lastBoostValue = -1f;
 	private bool lastCoolingState = false;
-
+	private AbilitySystem AbilitySystem;
+	private string[] AbilityActions;
+	[Export] int AbilityCount = 4;
 	public override void _Ready()
 	{
 		Player = GetParent<PlayerObject>();
@@ -23,9 +25,42 @@ public partial class Controls : Node2D
 		{
 			IsDying = true;
 		};
+		AbilitySystem = Player.GetNode<AbilitySystem>("AbilitySystem");
+		AbilityActions = new string[AbilityCount];
+
+		for (int i = 0; i < AbilityCount; i++)
+			AbilityActions[i] = $"Ability_{i + 1}";
 		CallDeferred(nameof(EmitEngineReady));
 	}
+	// ------------------- CHARGE SYSTEM -------------------
 
+	public override void _Process(double delta)
+	{
+		if (Player == null || IsDying) return;
+
+		if (Input.IsActionPressed("ui_accept"))
+		{
+			isCharging = true;
+			currentCharge += (float)delta;
+
+			float chargePercent = currentCharge / maxChargeTime;
+
+			PlayerEventBus.Instance?.EmitChargeUpdated(chargePercent);
+		}
+
+		if (Input.IsActionJustReleased("ui_accept"))
+		{
+			PlayerEventBus.Instance?.EmitChargeUpdated(0f);
+			ReleaseAttack();
+		}
+		for (int i = 0; i < AbilityCount; i++)
+		{
+			if (Input.IsActionJustPressed(AbilityActions[i]))
+			{
+				AbilitySystem.Use(i);
+			}
+		}
+	}
 	private void EmitEngineReady()
 	{
 		if (PlayerEventBus.Instance == null) return;
@@ -56,28 +91,7 @@ public partial class Controls : Node2D
 		PlayerEventBus.Instance?.EmitSpeedChanged(Mathf.Abs(speedRatio));
 	}
 
-	// ------------------- CHARGE SYSTEM -------------------
 
-	public override void _Process(double delta)
-	{
-		if (Player == null || IsDying) return;
-
-		if (Input.IsActionPressed("ui_accept"))
-		{
-			isCharging = true;
-			currentCharge += (float)delta;
-
-			float chargePercent = currentCharge / maxChargeTime;
-
-			PlayerEventBus.Instance?.EmitChargeUpdated(chargePercent);
-		}
-
-		if (Input.IsActionJustReleased("ui_accept"))
-		{
-			PlayerEventBus.Instance?.EmitChargeUpdated(0f);
-			ReleaseAttack();
-		}
-	}
 
 	// ------------------- BOOST SYSTEM -------------------
 

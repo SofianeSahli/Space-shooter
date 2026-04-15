@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpl2c0lfvs8c7"
-path="res://.godot/imported/Starry background  - Layer 03 - Stars.png-1624b76aa5a5731dfde5d1556e5da136.ctex"
+uid="uid://6nhe63lvs7o3"
+path="res://.godot/imported/Blank 47x46.png-d23b644ca36d390e3e853a73f4997beb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arts/MainShip/Starry background  - Layer 03 - Stars.png"
-dest_files=["res://.godot/imported/Starry background  - Layer 03 - Stars.png-1624b76aa5a5731dfde5d1556e5da136.ctex"]
+source_file="res://Blank 47x46.png"
+dest_files=["res://.godot/imported/Blank 47x46.png-d23b644ca36d390e3e853a73f4997beb.ctex"]
 
 [params]
 

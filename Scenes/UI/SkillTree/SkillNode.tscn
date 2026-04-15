@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://rq8omg7x3cj5"]
+
+[ext_resource type="Texture2D" uid="uid://bnsc0rfk0sost" path="res://arts/MainShip/conveyance.png" id="1_r2j2l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b7hrg"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+
+[node name="Panel" type="PanelContainer" unique_id=1496331655]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_b7hrg")
+
+[node name="Button" type="Button" parent="." unique_id=25857834]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="Button" unique_id=248905254]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18359044, 0.18359047, 0.18359038, 0.3254902)
+
+[node name="TextureRect" type="TextureRect" parent="Button" unique_id=819731323]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_r2j2l")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Button" unique_id=1953453956]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Text"
+horizontal_alignment = 1

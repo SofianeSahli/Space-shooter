@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://c7iauihwibul"]
+
+[ext_resource type="Script" uid="uid://cpojtdix3qr16" path="res://scripts/General/HUD/InGameMenu/CharacterPage/CounterMeasuresLoadOut.cs" id="1_rxxlh"]
+[ext_resource type="Texture2D" uid="uid://c5utk07iirl0v" path="res://arts/Bullets/bullet_red.png" id="1_suaun"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m01qh"]
+bg_color = Color(0.29411766, 0.69803923, 0.34509805, 0.3019608)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 11
+shadow_color = Color(0.972549, 0.972549, 0.972549, 0.42745098)
+shadow_size = 1
+shadow_offset = Vector2(0.5, 0.5)
+
+[node name="CounterMeasures" type="VBoxContainer" unique_id=330232118 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "CooldownLabel", "Icon")]
+custom_minimum_size = Vector2(212, 0)
+script = ExtResource("1_rxxlh")
+NameLabel = NodePath("CounterMeasuresLoadout/Name")
+DescriptionLabel = NodePath("CounterMeasuresLoadout/Description")
+CooldownLabel = NodePath("CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Cooldown/PropValue")
+Icon = NodePath("CounterMeasuresLoadout/EngineTexture2/TextureRect")
+
+[node name="CounterMeasuresLoadout" type="VBoxContainer" parent="." unique_id=439317218]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label2" type="Label" parent="CounterMeasuresLoadout" unique_id=873653482]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.49019608)
+theme_override_font_sizes/font_size = 14
+text = "Counter Measure"
+
+[node name="Name" type="Label" parent="CounterMeasuresLoadout" unique_id=1043078350]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7058824)
+text = "Counter Measure Loadout"
+
+[node name="Description" type="Label" parent="CounterMeasuresLoadout" unique_id=1568448593]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "dzadazdazdazd"
+
+[node name="EngineTexture2" type="PanelContainer" parent="CounterMeasuresLoadout" unique_id=833219090]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_m01qh")
+
+[node name="TextureRect" type="TextureRect" parent="CounterMeasuresLoadout/EngineTexture2" unique_id=483211268]
+layout_mode = 2
+texture = ExtResource("1_suaun")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Panel" type="PanelContainer" parent="CounterMeasuresLoadout" unique_id=2045203791]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="CounterMeasuresLoadout/Panel" unique_id=569722210]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="LoadOutStats" type="VBoxContainer" parent="CounterMeasuresLoadout/Panel/MarginContainer2" unique_id=976451712]
+layout_mode = 2
+
+[node name="Cooldown" type="HBoxContainer" parent="CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats" unique_id=1695344158]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Cooldown" unique_id=573619812]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Speed :"
+
+[node name="PropValue" type="Label" parent="CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Cooldown" unique_id=102621048]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Damage" type="HBoxContainer" parent="CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats" unique_id=767290933]
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Damage" unique_id=1134806953]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Speed :"
+
+[node name="PropValue" type="Label" parent="CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Damage" unique_id=436532268]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
