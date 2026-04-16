@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SkillDatabase" format=3 uid="uid://gwtrckq76alg"]
+
+[ext_resource type="Script" uid="uid://cu1slro2e7uuf" path="res://scripts/Resources/Skills/SkillDatabase.cs" id="1_sgy7p"]
+
+[resource]
+script = ExtResource("1_sgy7p")
+AllSkills = Array[Object]([])
+metadata/_custom_type_script = "uid://cu1slro2e7uuf"

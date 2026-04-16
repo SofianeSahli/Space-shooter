@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://cnmjyib6eh7bs"]
+
+[ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="1_3clw4"]
+[ext_resource type="Resource" uid="uid://cefcmyi42vpcl" path="res://ObjectsSets/CounterMeasure/BlinkCounterMeasure.tres" id="1_8nvqe"]
+
+[resource]
+script = ExtResource("1_3clw4")
+Requirements = null
+Ability = ExtResource("1_8nvqe")
+Modifiers = null
+metadata/_custom_type_script = "uid://dfpt11c70hvfx"

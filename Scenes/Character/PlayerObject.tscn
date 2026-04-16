@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://c3fawqy6cerwd" path="res://Scenes/Character/ExperienceSystem.tscn" id="33_alcsi"]
 [ext_resource type="Script" uid="uid://cv4sa8f4jgofi" path="res://scripts/Player/CounterMeasure/AbilitySystem.cs" id="34_j205e"]
 [ext_resource type="Resource" uid="uid://cefcmyi42vpcl" path="res://ObjectsSets/CounterMeasure/BlinkCounterMeasure.tres" id="35_p8vg2"]
+[ext_resource type="Script" uid="uid://dv7n1um5wjuob" path="res://scripts/Player/SkillTreeManager.cs" id="37_bq608"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y4tio"]
 shader = ExtResource("1_y4tio")
@@ -175,5 +176,8 @@ frame_progress = 1.0
 [node name="AbilitySystem" type="Node2D" parent="." unique_id=638740731]
 script = ExtResource("34_j205e")
 CounterMeasures = Array[Object]([ExtResource("35_p8vg2"), ExtResource("35_p8vg2"), null, null])
+
+[node name="SkillTreeManager" type="Node2D" parent="." unique_id=867998861]
+script = ExtResource("37_bq608")
 
 [connection signal="timeout" from="Canon/BaseShotTimer" to="Canon" method="CansShootAgain"]

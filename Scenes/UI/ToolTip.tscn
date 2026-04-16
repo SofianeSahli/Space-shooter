@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b647txpyelpiv"]
+
+[ext_resource type="Script" uid="uid://cuba6ysyggnnu" path="res://scripts/General/HUD/InGameMenu/ToolTip.cs" id="1_eh5dg"]
+
+[node name="Control" type="Control" unique_id=1247738345 node_paths=PackedStringArray("text")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eh5dg")
+text = NodePath("PanelContainer/Label")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1448196414]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=1862268647]
+layout_mode = 2
