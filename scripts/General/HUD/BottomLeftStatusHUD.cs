@@ -7,7 +7,8 @@ public partial class BottomLeftStatusHUD : Control
 	private HSlider ChargeBar;
 	private HSlider BoostSlider;
 	private HSlider ExperienceSlider;
-
+	[Export]
+	private Label HealthLabel;
 	private float targetBoostValue = 100f;
 	private float targetCharge = 0f;
 
@@ -52,7 +53,6 @@ public partial class BottomLeftStatusHUD : Control
 	public override void _Process(double delta)
 	{
 		float dt = (float)delta;
-
 		if (ChargeBar != null)
 		{
 			ChargeBar.Value = Mathf.Lerp(
@@ -80,6 +80,7 @@ public partial class BottomLeftStatusHUD : Control
 
 		HealthBar.MaxValue = max;
 		HealthBar.Value = current;
+		HealthLabel.Text = $"{current} / {max}";
 	}
 
 	private void OnChargeUpdated(float chargePercent)

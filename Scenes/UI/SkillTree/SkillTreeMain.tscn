@@ -2,9 +2,24 @@
 
 [ext_resource type="PackedScene" uid="uid://rq8omg7x3cj5" path="res://Scenes/UI/SkillTree/SkillNode.tscn" id="1_g6b2x"]
 [ext_resource type="Script" uid="uid://bertbauuynf7o" path="res://scripts/General/HUD/InGameMenu/SkillTree/SkillTreeUI.cs" id="2_4lr2p"]
+[ext_resource type="Resource" uid="uid://cn0lhhp6wlf1w" path="res://ObjectsSets/Skills/SkillNode/HealthIncrease_1.tres" id="2_b7jce"]
+[ext_resource type="Script" uid="uid://cnd2mwjwghsi2" path="res://scripts/Resources/Skills/SkillButtonBinding.cs" id="3_l1545"]
 [ext_resource type="PackedScene" uid="uid://b647txpyelpiv" path="res://Scenes/UI/ToolTip.tscn" id="3_ni603"]
+[ext_resource type="Resource" uid="uid://dbtg63wu7segq" path="res://ObjectsSets/Skills/SkillNode/HealthIncrease_2.tres" id="4_77wfq"]
 
-[node name="SkillTree" type="Control" unique_id=1577632638 node_paths=PackedStringArray("Camera2D", "ToolTip")]
+[sub_resource type="Resource" id="Resource_b7jce"]
+script = ExtResource("3_l1545")
+ButtonPath = NodePath("SkillsContainer/HealthIncrease1")
+SkillNodeData = ExtResource("2_b7jce")
+metadata/_custom_type_script = "uid://cnd2mwjwghsi2"
+
+[sub_resource type="Resource" id="Resource_l1545"]
+script = ExtResource("3_l1545")
+ButtonPath = NodePath("SkillsContainer/HealthIncrease2")
+SkillNodeData = ExtResource("4_77wfq")
+metadata/_custom_type_script = "uid://cnd2mwjwghsi2"
+
+[node name="SkillTree" type="Control" unique_id=1577632638]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,32 +28,37 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-script = ExtResource("2_4lr2p")
-Camera2D = NodePath("SubViewportContainer/SubViewport/NodeLayer/Camera2D")
-ToolTip = NodePath("ToolTip")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1801219455]
-layout_mode = 0
-offset_left = -1738.0
-offset_top = -1643.0
-offset_right = 2025.0
-offset_bottom = 1452.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=134957240]
 handle_input_locally = false
-size = Vector2i(3763, 3095)
+size = Vector2i(1280, 720)
 render_target_update_mode = 4
 
-[node name="NodeLayer" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=419270200]
+[node name="NodeLayer" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=419270200 node_paths=PackedStringArray("Camera2D", "LinesRoot", "ToolTip")]
+position = Vector2(910, 328)
+script = ExtResource("2_4lr2p")
+Camera2D = NodePath("Camera2D")
+LinesRoot = NodePath("Line2D")
+SkillButtons = Array[Object]([SubResource("Resource_b7jce"), SubResource("Resource_l1545")])
+ToolTip = NodePath("../../../ToolTip")
 
 [node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport/NodeLayer" unique_id=864375318]
-position = Vector2(1813, 1878)
+position = Vector2(-282, 45)
+
+[node name="Line2D" type="Line2D" parent="SubViewportContainer/SubViewport/NodeLayer" unique_id=709829047]
 
 [node name="SkillsContainer" type="Node2D" parent="SubViewportContainer/SubViewport/NodeLayer" unique_id=1569985112]
-position = Vector2(2193, 1643)
 
 [node name="Button" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=25857834 instance=ExtResource("1_g6b2x")]
 anchors_preset = 8
@@ -50,8 +70,6 @@ offset_left = 158.0
 offset_top = -113.0
 offset_right = 286.0
 offset_bottom = 15.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="Button2" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=2100685575 instance=ExtResource("1_g6b2x")]
 anchors_preset = 8
@@ -63,21 +81,17 @@ offset_left = 113.0
 offset_top = 146.0
 offset_right = 241.0
 offset_bottom = 274.0
-grow_horizontal = 2
-grow_vertical = 2
 
-[node name="Button3" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=151780168 instance=ExtResource("1_g6b2x")]
+[node name="HealthIncrease2" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=151780168 instance=ExtResource("1_g6b2x")]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -679.0
-offset_top = -45.0
-offset_right = -551.0
-offset_bottom = 83.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = -703.0
+offset_top = 165.0
+offset_right = -575.0
+offset_bottom = 293.0
 
 [node name="Button4" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1352497211 instance=ExtResource("1_g6b2x")]
 anchors_preset = 8
@@ -89,8 +103,6 @@ offset_left = 55.0
 offset_top = 17.0
 offset_right = 183.0
 offset_bottom = 145.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="Button5" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1646211617 instance=ExtResource("1_g6b2x")]
 anchors_preset = 8
@@ -102,8 +114,6 @@ offset_left = -46.0
 offset_top = -294.0
 offset_right = 82.0
 offset_bottom = -166.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="Button6" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1464014395 instance=ExtResource("1_g6b2x")]
 anchors_preset = 8
@@ -115,8 +125,6 @@ offset_left = -310.0
 offset_top = -33.0
 offset_right = -182.0
 offset_bottom = 95.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="Button7" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1043484669 instance=ExtResource("1_g6b2x")]
 anchors_preset = 8
@@ -128,8 +136,6 @@ offset_left = 160.0
 offset_top = -291.0
 offset_right = 288.0
 offset_bottom = -163.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="Button8" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1280005142 instance=ExtResource("1_g6b2x")]
 anchors_preset = 8
@@ -141,8 +147,6 @@ offset_left = -816.0
 offset_top = -244.0
 offset_right = -688.0
 offset_bottom = -116.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="Button9" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1339880268 instance=ExtResource("1_g6b2x")]
 anchors_preset = 8
@@ -154,8 +158,6 @@ offset_left = 300.0
 offset_top = 83.0
 offset_right = 428.0
 offset_bottom = 211.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="Button10" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1910617799 instance=ExtResource("1_g6b2x")]
 anchors_preset = 8
@@ -167,21 +169,17 @@ offset_left = 331.0
 offset_top = -123.0
 offset_right = 459.0
 offset_bottom = 5.0
-grow_horizontal = 2
-grow_vertical = 2
 
-[node name="Button11" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=2067446555 instance=ExtResource("1_g6b2x")]
+[node name="HealthIncrease1" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=2067446555 instance=ExtResource("1_g6b2x")]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -313.0
-offset_top = 176.0
-offset_right = -185.0
-offset_bottom = 304.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = -475.0
+offset_top = 165.0
+offset_right = -347.0
+offset_bottom = 293.0
 
 [node name="Button12" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=10137397 instance=ExtResource("1_g6b2x")]
 anchors_preset = 8
@@ -193,8 +191,6 @@ offset_left = -929.0
 offset_top = -53.0
 offset_right = -801.0
 offset_bottom = 75.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="ToolTip" parent="." unique_id=1247738345 instance=ExtResource("3_ni603")]
 visible = false

@@ -3,5 +3,5 @@ using Godot;
 public partial class SkillButtonBinding : Resource
 {
     [Export] public NodePath ButtonPath;
-    [Export] public SkillsData Skill;
+    [Export] public SkillNodeData SkillNodeData;
 }

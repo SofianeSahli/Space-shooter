@@ -20,4 +20,6 @@ public partial class ChargedAmmoData : AmmoData
 	{
 	   canon.FireCharged(this, chargeTime);
 	}
+
+
 }

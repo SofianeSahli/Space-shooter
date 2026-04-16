@@ -15,7 +15,7 @@ public partial class SkillDatabase : Resource
         foreach (var skill in AllSkills)
         {
             if (skill == null) continue;
-            skills[skill.Id] = skill;
+            skills[skill.Id] = (SkillsData)skill.Duplicate(true);
         }
     }
 

@@ -1,63 +1,80 @@
 [gd_scene format=3 uid="uid://rq8omg7x3cj5"]
 
-[ext_resource type="PackedScene" uid="uid://b647txpyelpiv" path="res://Scenes/UI/ToolTip.tscn" id="2_k1cip"]
 [ext_resource type="Script" uid="uid://dcrbag6b7108f" path="res://scripts/General/HUD/InGameMenu/SkillTree/SkillNode.cs" id="2_lwdne"]
 [ext_resource type="Texture2D" uid="uid://2npkwd2bi0rj" path="res://icon.svg" id="3_k1cip"]
 [ext_resource type="Texture2D" uid="uid://bvg0a8ib68o72" path="res://arts/Icons/information.png" id="4_ewsjm"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1cip"]
+bg_color = Color(0.2784314, 0.73333335, 0.6431373, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ewsjm"]
-bg_color = Color(1, 1, 1, 0.6862745)
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
-[node name="SkillNode" type="PanelContainer" unique_id=2100685575 node_paths=PackedStringArray("Button", "Label")]
-offset_left = 3.0
-offset_top = 3.0
-offset_right = 1277.0
-offset_bottom = 717.0
-size_flags_horizontal = 3
-size_flags_vertical = 3
+[node name="SkillNode" type="PanelContainer" unique_id=2100685575 node_paths=PackedStringArray("HoverablePanel", "Button", "Label")]
+clip_contents = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_styles/panel = SubResource("StyleBoxFlat_k1cip")
 script = ExtResource("2_lwdne")
-Button = NodePath("Button")
-Label = NodePath("PanelContainer/HBoxContainer/Name")
-ToolTip = ExtResource("2_k1cip")
+HoverablePanel = NodePath("VBoxContainer/PanelContainer")
+Button = NodePath("VBoxContainer/Button")
+Label = NodePath("VBoxContainer/PanelContainer/HBoxContainer/Name")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=248905254]
-visible = false
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1899178817]
 layout_mode = 2
-color = Color(0.18359044, 0.18359047, 0.18359038, 0.3254902)
+alignment = 2
 
-[node name="Button" type="TextureButton" parent="." unique_id=655872712]
+[node name="Button" type="TextureButton" parent="VBoxContainer" unique_id=655872712]
 layout_mode = 2
 texture_normal = ExtResource("3_k1cip")
 stretch_mode = 3
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=641810433]
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=641810433]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_styles/panel = SubResource("StyleBoxFlat_ewsjm")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=894540348]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=894540348]
 layout_mode = 2
 alignment = 1
 
-[node name="Name" type="Label" parent="PanelContainer/HBoxContainer" unique_id=1953453956]
+[node name="Name" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1953453956]
+custom_minimum_size = Vector2(150, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 13
 text = "Text"
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer" unique_id=913953139]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=913953139]
 layout_mode = 2
 theme_override_constants/margin_left = 2
 theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer/MarginContainer" unique_id=12212063]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/PanelContainer/HBoxContainer/MarginContainer" unique_id=12212063]
 modulate = Color(0.37011695, 0.50113845, 0.55718577, 1)
 self_modulate = Color(0.7612274, 0.48957056, 0.0823231, 1)
 layout_mode = 2
 size_flags_horizontal = 8
+size_flags_vertical = 4
 texture = ExtResource("4_ewsjm")
-expand_mode = 2
 stretch_mode = 4

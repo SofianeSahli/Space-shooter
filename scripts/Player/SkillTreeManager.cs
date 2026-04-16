@@ -5,56 +5,78 @@ public partial class SkillTreeManager : Node2D
 {
     [Export] private SkillDatabase SkillDatabase;
 
-    private HashSet<string> unlocked = new();
+    [Export] private PlayerStats PlayerStats;
+    private HashSet<SkillNodeData> UnlockedNodes = new();
 
     public override void _Ready()
     {
-        // ensure database is ready
+
         SkillDatabase?.Build();
     }
 
-    public bool IsUnlocked(string id)
+
+    public bool IsUnlocked(SkillNodeData skill)
     {
-        return unlocked.Contains(id);
+        return skill != null && UnlockedNodes.Contains(skill);
     }
 
-    public bool IsUnlocked(SkillsData skill)
+    public bool CanUnlock(SkillNodeData node)
     {
-        return skill != null && unlocked.Contains(skill.Id);
-    }
-
-    public bool CanUnlock(SkillsData skill)
-    {
-        if (skill == null)
+        if (node == null)
             return false;
 
-        if (unlocked.Contains(skill.Id))
+        if (UnlockedNodes.Contains(node))
             return false;
 
-        if (skill.Requirements != null)
+        foreach (var req in node.Requirements)
         {
-            foreach (var req in skill.Requirements)
-            {
-                if (req == null)
-                    continue;
+            if (req == null)
+                continue;
 
-                if (!unlocked.Contains(req.Id))
-                    return false;
-            }
+            if (!UnlockedNodes.Contains(req))
+                return false;
         }
 
         return true;
     }
-
-    public bool Unlock(SkillsData skill)
+    public bool Unlock(SkillNodeData SkillNodeData)
     {
-        if (!CanUnlock(skill))
+        if (!CanUnlock(SkillNodeData))
             return false;
 
-        unlocked.Add(skill.Id);
-
-        GD.Print("Unlocked: " + skill.Name);
-
+        UnlockedNodes.Add(SkillNodeData);
+        ApplySkill(SkillNodeData.Skill);
         return true;
+    }
+
+
+    private void ApplySkill(SkillsData skill)
+    {
+        if (skill.Type == SkillType.Passive && skill.Modifiers != null)
+        {
+            foreach (var mod in skill.Modifiers)
+            {
+                ApplyModifier(mod);
+            }
+        }
+    }
+
+    private void ApplyModifier(StatModifier mod)
+    {
+        switch (mod.Stat)
+        {
+            case StatType.MaxHealth:
+                PlayerStats.MaxHealth += mod.Value;
+                PlayerEventBus.Instance.EmitMaxHealthChanged(PlayerStats.MaxHealth);
+                break;
+
+            case StatType.Speed:
+                PlayerStats.Speed += mod.Value;
+                break;
+
+            case StatType.RotationSpeed:
+                PlayerStats.RotationSpeed += mod.Value;
+                break;
+        }
     }
 }

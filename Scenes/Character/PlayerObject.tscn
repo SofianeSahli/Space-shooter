@@ -9,10 +9,14 @@
 [ext_resource type="Texture2D" uid="uid://cd371uijunpka" path="res://arts/MainShip/Main Ship - Base - Very damaged.png" id="4_aafbm"]
 [ext_resource type="Script" uid="uid://ccaxlw671gxte" path="res://scripts/Player/HealthIndicator.cs" id="5_0cra0"]
 [ext_resource type="Script" uid="uid://p8fvvexievw0" path="res://scripts/Player/Ammos/Canon.cs" id="6_alcsi"]
+[ext_resource type="Script" uid="uid://fnwvgru5l7da" path="res://scripts/Player/PlayerStats.cs" id="6_xpn8v"]
 [ext_resource type="PackedScene" uid="uid://cilqcxylo3v85" path="res://Scenes/Character/BaseEngine.tscn" id="7_5a1qa"]
-[ext_resource type="Resource" uid="uid://ckolnymkgkpr3" path="res://ObjectsSets/Ammos/ChargedShot.tres" id="7_alcsi"]
+[ext_resource type="Texture2D" uid="uid://c5utk07iirl0v" path="res://arts/Bullets/bullet_red.png" id="8_62hhr"]
 [ext_resource type="Texture2D" uid="uid://2djlg7g3aa0v" path="res://arts/Explosion/00_explosion.png" id="9_7t5y5"]
+[ext_resource type="PackedScene" uid="uid://dgmwnfupaujhx" path="res://Scenes/Character/Ammos/BulletImpact.tscn" id="9_fbssk"]
+[ext_resource type="PackedScene" uid="uid://cygabmyeikdok" path="res://Scenes/Character/Ammos/BulletRed.tscn" id="10_k6xa4"]
 [ext_resource type="Texture2D" uid="uid://brf41oss34b5a" path="res://arts/Explosion/01_explosion.png" id="10_omxeo"]
+[ext_resource type="Script" uid="uid://briwwf8whrt5m" path="res://scripts/Resources/Ammos/ChargedAmmoData.cs" id="11_3vj3c"]
 [ext_resource type="Texture2D" uid="uid://bdebxmidhixod" path="res://arts/Explosion/02_explosion.png" id="11_5a1qa"]
 [ext_resource type="Texture2D" uid="uid://du160m1y5idjs" path="res://arts/Explosion/03_explosion.png" id="12_alcsi"]
 [ext_resource type="Texture2D" uid="uid://cajykxmfedivj" path="res://arts/Explosion/04_explosion.png" id="13_j205e"]
@@ -37,6 +41,8 @@
 [ext_resource type="Script" uid="uid://cv4sa8f4jgofi" path="res://scripts/Player/CounterMeasure/AbilitySystem.cs" id="34_j205e"]
 [ext_resource type="Resource" uid="uid://cefcmyi42vpcl" path="res://ObjectsSets/CounterMeasure/BlinkCounterMeasure.tres" id="35_p8vg2"]
 [ext_resource type="Script" uid="uid://dv7n1um5wjuob" path="res://scripts/Player/SkillTreeManager.cs" id="37_bq608"]
+[ext_resource type="Script" uid="uid://0oqh35y2mfxe" path="res://scripts/Player/Mouvement/PlayerMotor.cs" id="39_7rj64"]
+[ext_resource type="Resource" uid="uid://gwtrckq76alg" path="res://ObjectsSets/Skills/SkillsDatabase.tres" id="41_fbssk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y4tio"]
 shader = ExtResource("1_y4tio")
@@ -45,6 +51,22 @@ shader_parameter/direction = 0.0
 shader_parameter/distortion_strength = 0.02
 shader_parameter/glow_strength = 0.6
 shader_parameter/glow_color = Color(0.3, 0.8, 1, 1)
+
+[sub_resource type="Resource" id="Resource_a81bd"]
+script = ExtResource("11_3vj3c")
+MinDamage = 50.0
+MaxDamage = 100.0
+MinSpeed = 700.0
+MaxSpeed = 900.0
+MinScale = 0.4
+MaxScale = 1.5
+ProjectileScene = ExtResource("10_k6xa4")
+ImpactScene = ExtResource("9_fbssk")
+Id = "ChargedBaseShot"
+Name = "Malla Shot blast"
+Icon = ExtResource("8_62hhr")
+Description = "Overheat the canon to shoot a bigger, faster and stronger shot"
+metadata/_custom_type_script = "uid://briwwf8whrt5m"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4lkub"]
 animations = [{
@@ -134,10 +156,11 @@ material = SubResource("ShaderMaterial_y4tio")
 position = Vector2(-0.57471263, 1.7241373)
 texture = ExtResource("3_8b8mw")
 
-[node name="Canon" type="Marker2D" parent="." unique_id=1491459631]
+[node name="Canon" type="Marker2D" parent="." unique_id=1491459631 node_paths=PackedStringArray("PlayerStats")]
 position = Vector2(0, -13.793103)
 script = ExtResource("6_alcsi")
-PrimaryLoadOut = ExtResource("7_alcsi")
+PrimaryLoadOut = SubResource("Resource_a81bd")
+PlayerStats = NodePath("../PlayerStats")
 
 [node name="BaseShotTimer" type="Timer" parent="Canon" unique_id=1677743442]
 wait_time = 0.2
@@ -157,12 +180,15 @@ position = Vector2(-0.57471263, 10.91954)
 
 [node name="BaseEngine" parent="EngineMarker" unique_id=1234698946 instance=ExtResource("7_5a1qa")]
 
-[node name="ControlNode" type="Node2D" parent="." unique_id=1570221039]
+[node name="ControlNode" type="Node2D" parent="." unique_id=1570221039 node_paths=PackedStringArray("AbilitySystem", "PlayerStats", "PlayerMotor", "healthIndicator")]
 script = ExtResource("1_dnrfy")
+AbilitySystem = NodePath("../AbilitySystem")
+PlayerStats = NodePath("../PlayerStats")
+PlayerMotor = NodePath("../Motors")
+healthIndicator = NodePath("../HealthIndicator")
 
 [node name="HealthIndicator" type="Node2D" parent="." unique_id=494965518]
 script = ExtResource("5_0cra0")
-MaxHealth = 150.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=25205993]
 visible = false
@@ -177,7 +203,15 @@ frame_progress = 1.0
 script = ExtResource("34_j205e")
 CounterMeasures = Array[Object]([ExtResource("35_p8vg2"), ExtResource("35_p8vg2"), null, null])
 
-[node name="SkillTreeManager" type="Node2D" parent="." unique_id=867998861]
+[node name="SkillTreeManager" type="Node2D" parent="." unique_id=867998861 node_paths=PackedStringArray("PlayerStats")]
 script = ExtResource("37_bq608")
+SkillDatabase = ExtResource("41_fbssk")
+PlayerStats = NodePath("../PlayerStats")
+
+[node name="Motors" type="Node2D" parent="." unique_id=434270830]
+script = ExtResource("39_7rj64")
+
+[node name="PlayerStats" type="Node2D" parent="." unique_id=1409053334]
+script = ExtResource("6_xpn8v")
 
 [connection signal="timeout" from="Canon/BaseShotTimer" to="Canon" method="CansShootAgain"]

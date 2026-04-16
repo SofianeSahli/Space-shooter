@@ -1,6 +1,6 @@
 using Godot;
 [GlobalClass]
-public partial class StatModifier : BaseItemData
+public partial class StatModifier : Resource
 {
     [Export] public StatType Stat;
     [Export] public ModifierType Type;

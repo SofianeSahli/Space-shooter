@@ -5,26 +5,26 @@ public partial class BaseShot : Area2D
 	protected float speed;
 	protected float damage;
 	public Vector2 direction;
-	InstantAmmoData ammoData;
+	public AmmoData ammoData;
 
-    public override void _Ready()
-    {
-        base._Ready();
-		BodyEntered += OnBodyEntered;
-    }
-	public virtual void Setup(InstantAmmoData data)
+	public override void _Ready()
 	{
-		ammoData = data;
-		damage = data.Damage;
-		speed = data.Speed;
-		Scale = data.Scale;
-		direction = Vector2.Up.Rotated(Rotation);
-
+		BodyEntered += OnBodyEntered;
 	}
+
 	public override void _Process(double delta)
 	{
 		GlobalPosition += direction * speed * (float)delta;
 	}
+
+	public virtual void Setup(InstantAmmoData ammo, float finalDamage = 0)
+	{
+		ammoData = ammo;
+		speed = ammo.Speed;
+		damage = finalDamage == 0 ?  ammo.Damage : finalDamage ;
+		direction = Vector2.Up.Rotated(Rotation);
+	}
+
 	protected virtual void OnBodyEntered(Node body)
 	{
 		Node target = body;
@@ -32,7 +32,6 @@ public partial class BaseShot : Area2D
 		while (target != null &&
 			   target.GetNodeOrNull<HealthIndicator>("HealthIndicator") == null)
 		{
-
 			target = target.GetParent();
 		}
 
@@ -42,7 +41,8 @@ public partial class BaseShot : Area2D
 			return;
 		}
 
-		HealthIndicator health = target.GetNode<HealthIndicator>("HealthIndicator");
+		var health = target.GetNode<HealthIndicator>("HealthIndicator");
+
 		health.ApplyDamage(-damage);
 
 		if (ammoData?.ImpactScene != null)

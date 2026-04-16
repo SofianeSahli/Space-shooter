@@ -59,5 +59,12 @@ public partial class HealthIndicator : Node
         EmitSignal(SignalName.Damaged, CurrentHealth, MaxHealth);
     }
 
+    public void MaxHealthUpdated(float MaxHealth)
+    {
+        this.MaxHealth = MaxHealth;
+        EmitSignal(SignalName.Damaged, CurrentHealth, MaxHealth);
+
+    }
+    
     public bool IsDead() => isDead;
 }

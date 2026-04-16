@@ -1,16 +1,15 @@
 [gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://biiu3gtdnb64f"]
 
 [ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="1_emmq4"]
-[ext_resource type="Texture2D" uid="uid://bnsc0rfk0sost" path="res://arts/MainShip/conveyance.png" id="1_iy6aa"]
-[ext_resource type="Resource" uid="uid://b3k3ll0pnysru" path="res://ObjectsSets/StatsModifers/HealthIncreasePassive.tres" id="1_lfro1"]
+[ext_resource type="Texture2D" uid="uid://dhwk3kkerqv3t" path="res://arts/Icons/cardiogram.png" id="1_iy6aa"]
+[ext_resource type="Resource" uid="uid://c8mqc71m7ikvu" path="res://ObjectsSets/Skills/StatModifiers/HealthIncrease.tres" id="2_iy6aa"]
 
 [resource]
 script = ExtResource("1_emmq4")
 Type = 1
-Requirements = null
-Modifiers = Array[Object]([ExtResource("1_lfro1")])
+Modifiers = Array[Object]([ExtResource("2_iy6aa")])
 Id = "HealthUpgrade"
 Name = "Health Upgrade"
 Icon = ExtResource("1_iy6aa")
-Description = "Jump forward"
+Description = "Increase maximum health by 10"
 metadata/_custom_type_script = "uid://dfpt11c70hvfx"

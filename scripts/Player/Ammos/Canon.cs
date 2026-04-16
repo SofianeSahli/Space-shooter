@@ -12,7 +12,8 @@ public partial class Canon : Marker2D
 	public AmmoData PrimaryLoadOut;
 	[Export]
 	public AmmoData SecondaryLoadOut;
-
+	[Export]
+	private PlayerStats PlayerStats;
 	public override void _Ready()
 	{
 		ShootTimer = GetNode<Timer>("BaseShotTimer");
@@ -112,20 +113,42 @@ public partial class Canon : Marker2D
 	{
 		var projectile = ammo.ProjectileScene.Instantiate<ChargedShot>();
 
-		projectile.GlobalPosition = GetParent<PlayerObject>().GlobalPosition;
-		projectile.Rotation = GetParent<PlayerObject>().Rotation;
-		projectile.Setup(ammo, chargeTime);
+		var player = GetParent<PlayerObject>();
+
+		projectile.GlobalPosition = player.GlobalPosition;
+		projectile.Rotation = player.Rotation;
+
+		float t = Mathf.Clamp(chargeTime / ammo.MaxChargeTime, 0f, 1f);
+
+		float baseDamage = Mathf.Lerp(ammo.MinDamage, ammo.MaxDamage, t);
+
+		float finalDamage =
+			baseDamage * PlayerStats.DamageMultiplier +
+			PlayerStats.FlatDamageBonus;
+
+
+		// OPTIONAL: if you want fully correct architecture
+		projectile.Setup(ammo, chargeTime, finalDamage);
+
 		GetTree().CurrentScene.AddChild(projectile);
 	}
-
 	public void FireInstant(InstantAmmoData ammo)
 	{
-		var projectile = ammo.ProjectileScene.Instantiate<Node2D>();
-		projectile.GlobalPosition = GetParent<PlayerObject>().GlobalPosition;
-		projectile.Rotation = GetParent<PlayerObject>().Rotation;
+		var projectile = ammo.ProjectileScene.Instantiate<BaseShot>();
+
+		var player = GetParent<PlayerObject>();
+
+		projectile.GlobalPosition = player.GlobalPosition;
+		projectile.Rotation = player.Rotation;
+
+		float finalDamage =
+			ammo.Damage * PlayerStats.DamageMultiplier +
+			PlayerStats.FlatDamageBonus;
+
+		projectile.Setup(ammo, finalDamage);
+
 		GetTree().CurrentScene.AddChild(projectile);
 	}
-
 	// ================================
 	// 🔄 RESET
 	// ================================

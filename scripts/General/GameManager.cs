@@ -32,7 +32,6 @@ public partial class GameManager : Node
 	{
 		if (!Scenes.ContainsKey(ScenePath))
 		{
-			GD.PrintErr($"Scene '{ScenePath}' not found in Scenes dictionary!");
 			return;
 		}
 		if (ScenePath == "GameOver")

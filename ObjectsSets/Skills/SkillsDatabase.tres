@@ -1,8 +1,9 @@
 [gd_resource type="Resource" script_class="SkillDatabase" format=3 uid="uid://gwtrckq76alg"]
 
 [ext_resource type="Script" uid="uid://cu1slro2e7uuf" path="res://scripts/Resources/Skills/SkillDatabase.cs" id="1_sgy7p"]
+[ext_resource type="Resource" uid="uid://biiu3gtdnb64f" path="res://ObjectsSets/Skills/Passives/HealthModifier.tres" id="1_taedr"]
 
 [resource]
 script = ExtResource("1_sgy7p")
-AllSkills = Array[Object]([])
+AllSkills = Array[Object]([ExtResource("1_taedr")])
 metadata/_custom_type_script = "uid://cu1slro2e7uuf"

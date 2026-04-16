@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://g6tat4ojgubc" path="res://Scenes/UI/CharacterViewMenu/EngineOverView.tscn" id="1_iu3rn"]
 [ext_resource type="PackedScene" uid="uid://cgufh0t2im07q" path="res://Scenes/UI/CharacterViewMenu/LoadOut.tscn" id="2_2ksa0"]
 [ext_resource type="PackedScene" uid="uid://c7iauihwibul" path="res://Scenes/UI/CharacterViewMenu/CounterMeasures.tscn" id="3_8rgmj"]
-[ext_resource type="PackedScene" uid="uid://cnwl43ae6yjnc" path="res://Scenes/UI/CharacterViewMenu/PlayerStats.tscn" id="4_8rgmj"]
+[ext_resource type="PackedScene" uid="uid://cnwl43ae6yjnc" path="res://Scenes/UI/CharacterViewMenu/PlayerStatsView.tscn" id="4_8rgmj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2ksa0"]
 shader = ExtResource("1_8rgmj")

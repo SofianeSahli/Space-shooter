@@ -108,7 +108,6 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
         shot.GlobalPosition = Cannon.GlobalPosition;
         shot.direction = direction;
         shot.Rotation = direction.Angle() + Mathf.Pi / 2f;
-        // 🔥 THIS IS THE MISSING LINE
         if (PrimaryLoadOut is InstantAmmoData instant)
         {
             shot.Setup(instant);

@@ -1,18 +1,17 @@
 using Godot;
 using System;
 [GlobalClass]
-public  partial class SkillsData : BaseItemData
+public partial class SkillsData : BaseItemData
 {
 
     [Export] public SkillType Type;
-    [Export] public SkillsData[] Requirements;
+
 
     [ExportGroup("Active")]
     [Export] public CounterMeasureData Ability;
 
     [ExportGroup("Passive")]
-    [Export] public StatModifier[] Modifiers;
-
+    [Export] public Godot.Collections.Array<StatModifier> Modifiers;
 }
 
 
@@ -33,6 +32,6 @@ public enum SkillType
 }
 public enum ModifierType
 {
-    Flat,       
-    Percent    
+    Flat,
+    Percent
 }
