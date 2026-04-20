@@ -1,23 +1,52 @@
 [gd_scene format=3 uid="uid://bkfa7u4pn173w"]
 
-[ext_resource type="Script" uid="uid://wtjuxwrj64v7" path="res://scripts/General/Map.cs" id="1_7lws2"]
 [ext_resource type="Script" uid="uid://cdv361ox3yuaj" path="res://scripts/General/HUD/InGameMenu/InGameMenu.cs" id="1_vjrnc"]
 [ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="2_xx4bp"]
 [ext_resource type="Texture2D" uid="uid://djemjvs7satbd" path="res://arts/Menus/Icons/treasure-map.png" id="3_u56nn"]
-[ext_resource type="Texture2D" uid="uid://b3o6x2uqts4ya" path="res://arts/MainShip/Main Ship - Base - Slight damage.png" id="3_yijh4"]
-[ext_resource type="Texture2D" uid="uid://crormwj6fbhjv" path="res://arts/Rectangle 1.png" id="4_tghox"]
-[ext_resource type="Texture2D" uid="uid://bpv4cwpn82x10" path="res://arts/Backgrounds/Animated/tile000.png" id="6_tghox"]
+[ext_resource type="Texture2D" uid="uid://df64mbqs0nj34" path="res://arts/Menus/Icons/labor.png" id="4_7l3fx"]
+[ext_resource type="Texture2D" uid="uid://dn52cu5avu7g8" path="res://arts/Menus/Icons/rocket.png" id="4_ri1hm"]
+[ext_resource type="PackedScene" uid="uid://da1uvkd2m4w5" path="res://Scenes/UI/MapScene.tscn" id="7_hq7ig"]
 [ext_resource type="PackedScene" uid="uid://b8afcv588furv" path="res://Scenes/UI/SkillTree/SkillTreeMain.tscn" id="10_7l3fx"]
 [ext_resource type="PackedScene" uid="uid://b6yofbw1pdm73" path="res://Scenes/UI/CharacterViewMenu/MainCharacterView.tscn" id="10_ri1hm"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u56nn"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7l3fx"]
+bg_color = Color(0.21476728, 0.51244426, 0.5134301, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.101960786, 0.07058824, 0.07058824, 1)
+shadow_size = 12
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ri1hm"]
-texture = ExtResource("4_tghox")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_koxoh"]
+bg_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.101960786, 0.07058824, 0.07058824, 1)
+shadow_size = 3
 
-[node name="InGameMenu" type="CanvasLayer" unique_id=266350271]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hq7ig"]
+bg_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+shadow_color = Color(0.101960786, 0.07058824, 0.07058824, 1)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tghox"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_size = 2
+
+[node name="InGameMenu" type="CanvasLayer" unique_id=266350271 node_paths=PackedStringArray("MenuActions", "MenuContents")]
 follow_viewport_enabled = true
 script = ExtResource("1_vjrnc")
+MenuActions = [NodePath("Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/MapContainerAction"), NodePath("Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/StatsContainerAction"), NodePath("Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/SkillTreeContinerAction"), NodePath("Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/ExitContainerAction")]
+MenuContents = [NodePath("Control/VBoxContainer/Control/MapContainer"), NodePath("Control/VBoxContainer/Control/SkillTree"), NodePath("Control/VBoxContainer/Control/CharacetrOverViewContainer")]
+HoveredStyle = SubResource("StyleBoxFlat_7l3fx")
+NormalStyle = SubResource("StyleBoxFlat_koxoh")
 
 [node name="Control" type="Control" parent="." unique_id=203254843]
 layout_direction = 2
@@ -27,76 +56,153 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme = ExtResource("2_xx4bp")
 
-[node name="TabContainer" type="TabContainer" parent="Control" unique_id=1932643305]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=935205516]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
+pivot_offset = Vector2(0, 680)
+
+[node name="MenuSideBar" type="PanelContainer" parent="Control/VBoxContainer" unique_id=1914821157]
+z_index = 15
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hq7ig")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/MenuSideBar" unique_id=779350230]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="MenuActions" type="HBoxContainer" parent="Control/VBoxContainer/MenuSideBar/MarginContainer" unique_id=1132159764]
+z_index = 16
+layout_mode = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="MapContainerAction" type="PanelContainer" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions" unique_id=1750030736]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_tghox")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/MapContainerAction" unique_id=992066464]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Map" type="TextureButton" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/MapContainerAction/MarginContainer" unique_id=1351967739]
+z_index = 16
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture_normal = ExtResource("3_u56nn")
+
+[node name="StatsContainerAction" type="PanelContainer" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions" unique_id=1984629574]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_tghox")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/StatsContainerAction" unique_id=195022383]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Stats" type="TextureButton" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/StatsContainerAction/MarginContainer" unique_id=1026840036]
+z_index = 16
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture_normal = ExtResource("4_7l3fx")
+
+[node name="SkillTreeContinerAction" type="PanelContainer" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions" unique_id=531719640]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_tghox")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/SkillTreeContinerAction" unique_id=264603084]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="SkillTree" type="TextureButton" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/SkillTreeContinerAction/MarginContainer" unique_id=1625688363]
+z_index = 16
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture_normal = ExtResource("4_ri1hm")
+
+[node name="ExitContainerAction" type="PanelContainer" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions" unique_id=84755006]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_tghox")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/ExitContainerAction" unique_id=213071618]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Exit" type="TextureButton" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/ExitContainerAction/MarginContainer" unique_id=1336229464]
+z_index = 16
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture_normal = ExtResource("3_u56nn")
+
+[node name="Control" type="Control" parent="Control/VBoxContainer" unique_id=2056881783]
+layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_u56nn")
-tab_alignment = 1
-current_tab = 0
-all_tabs_in_front = true
-tabs_rearrange_group = 3
-tab_0/icon = ExtResource("3_u56nn")
 
-[node name="Map" type="Control" parent="Control/TabContainer" unique_id=1319051349]
-clip_contents = true
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="SkillTree" type="PanelContainer" parent="Control/VBoxContainer/Control" unique_id=265141421]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 596.0
 size_flags_vertical = 3
-metadata/_tab_index = 0
 
-[node name="PanelContainer" type="PanelContainer" parent="Control/TabContainer/Map" unique_id=1888462990]
-clip_contents = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_ri1hm")
-
-[node name="MapContainer" type="MarginContainer" parent="Control/TabContainer/Map/PanelContainer" unique_id=1822495186]
-clip_contents = true
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-script = ExtResource("1_7lws2")
-metadata/_edit_use_anchors_ = true
-
-[node name="MapTexture" type="TextureRect" parent="Control/TabContainer/Map/PanelContainer/MapContainer" unique_id=992841760]
-clip_contents = true
-layout_mode = 2
-texture = ExtResource("4_tghox")
-expand_mode = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Control/TabContainer/Map/PanelContainer/MapContainer" unique_id=798595833]
-visible = false
-position = Vector2(957.5, 519)
-scale = Vector2(2.8921874, 2.7555554)
-texture = ExtResource("6_tghox")
-
-[node name="PlayerIcon" type="Sprite2D" parent="Control/TabContainer/Map/PanelContainer/MapContainer" unique_id=370067601]
-texture = ExtResource("3_yijh4")
-
-[node name="CharacterOverview" parent="Control/TabContainer" unique_id=1961987553 instance=ExtResource("10_ri1hm")]
-visible = false
+[node name="SkillTree" parent="Control/VBoxContainer/Control/SkillTree" unique_id=1974736939 instance=ExtResource("10_7l3fx")]
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="Control/TabContainer" unique_id=265141421]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 2
+[node name="MapContainer" type="PanelContainer" parent="Control/VBoxContainer/Control" unique_id=1467004678]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 596.0
+size_flags_vertical = 3
 
-[node name="SkillTree" parent="Control/TabContainer/PanelContainer" unique_id=1974736939 instance=ExtResource("10_7l3fx")]
+[node name="MapContainer" parent="Control/VBoxContainer/Control/MapContainer" unique_id=915262933 instance=ExtResource("7_hq7ig")]
 layout_mode = 2
-metadata/_tab_index = 1
+
+[node name="CharacetrOverViewContainer" type="PanelContainer" parent="Control/VBoxContainer/Control" unique_id=601757835]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 596.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CharacterOverview" parent="Control/VBoxContainer/Control/CharacetrOverViewContainer" unique_id=1961987553 instance=ExtResource("10_ri1hm")]
+layout_mode = 2
+size_flags_horizontal = 3

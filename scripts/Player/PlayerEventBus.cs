@@ -30,6 +30,8 @@ public partial class PlayerEventBus : Node
     public delegate void CounterMeasureDataChangedEventHandler(SkillsData[] counterMeasureDatas);
     [Signal]
     public delegate void MaxHealthChangedEventHandler(float MaxHealth);
+    [Signal]
+    public delegate void PlayerStatsChangedEventHandler();
     public static PlayerEventBus Instance { get; private set; }
 
     public override void _Ready()
@@ -93,5 +95,9 @@ public partial class PlayerEventBus : Node
     {
         EmitSignal(SignalName.MaxHealthChanged, MaxHealth);
     }
-
+    
+    public void EmitPlayerStatsChanged()
+    {
+        EmitSignal(SignalName.PlayerStatsChanged);
+    }
 }

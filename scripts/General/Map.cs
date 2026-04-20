@@ -3,17 +3,17 @@ using System;
 
 public partial class Map : MarginContainer
 {
-
+	[Export]
 	Vector2 MapSize;
+
 	PlayerObject Player;
+	[Export]
 	Sprite2D PlayerIcon;
 	Rect2 WorldBound;
 	public override void _Ready()
 	{
 		ProcessMode = ProcessModeEnum.Always;
-		PlayerIcon = GetNode<Sprite2D>("PlayerIcon");
 		var players = GetTree().GetNodesInGroup("PlayerObject");
-		MapSize = GetParent<Control>().Size;
 		if (players.Count > 0)
 		{
 			Player = (players[0] as PlayerObject);
@@ -94,11 +94,11 @@ public partial class Map : MarginContainer
 		PlayerIcon.Position = mapPos - PlayerIcon.Texture.GetSize() / 2;
 		PlayerIcon.Rotation = Player.Rotation;
 	}
-/*
-	private void ToggleMap()
-	{
-		GetParent().GetParent<CanvasLayer>().Visible = !GetParent().GetParent<CanvasLayer>().Visible;
-		GetTree().Paused = GetParent().GetParent<CanvasLayer>().Visible;
-	}
-*/
+	/*
+		private void ToggleMap()
+		{
+			GetParent().GetParent<CanvasLayer>().Visible = !GetParent().GetParent<CanvasLayer>().Visible;
+			GetTree().Paused = GetParent().GetParent<CanvasLayer>().Visible;
+		}
+	*/
 }

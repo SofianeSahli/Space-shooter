@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://da1uvkd2m4w5"]
+
+[ext_resource type="Script" uid="uid://wtjuxwrj64v7" path="res://scripts/General/Map.cs" id="1_kpsnt"]
+[ext_resource type="Texture2D" uid="uid://crormwj6fbhjv" path="res://arts/Rectangle 1.png" id="2_1sssd"]
+[ext_resource type="Texture2D" uid="uid://bpv4cwpn82x10" path="res://arts/Backgrounds/Animated/tile000.png" id="2_aub5j"]
+[ext_resource type="Texture2D" uid="uid://b3o6x2uqts4ya" path="res://arts/MainShip/Main Ship - Base - Slight damage.png" id="3_1sssd"]
+
+[node name="Control" type="Control" unique_id=1501953385]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MapContainer" type="MarginContainer" parent="." unique_id=915262933 node_paths=PackedStringArray("PlayerIcon")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_kpsnt")
+MapSize = Vector2(1280, 720)
+PlayerIcon = NodePath("PlayerIcon")
+
+[node name="MapTexture" type="TextureRect" parent="MapContainer" unique_id=452730635]
+clip_contents = true
+layout_mode = 2
+texture = ExtResource("2_1sssd")
+expand_mode = 2
+stretch_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="MapContainer" unique_id=946680261]
+position = Vector2(641, 306.5)
+scale = Vector2(1.996875, 1.6916667)
+texture = ExtResource("2_aub5j")
+
+[node name="PlayerIcon" type="Sprite2D" parent="MapContainer" unique_id=607760408]
+position = Vector2(713, 352)
+texture = ExtResource("3_1sssd")

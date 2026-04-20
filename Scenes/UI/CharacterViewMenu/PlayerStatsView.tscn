@@ -1,12 +1,19 @@
 [gd_scene format=3 uid="uid://cnwl43ae6yjnc"]
 
-[node name="PanelContainer" type="VBoxContainer" unique_id=652119442]
+[ext_resource type="Script" uid="uid://m20m6o82fjyr" path="res://scripts/General/HUD/InGameMenu/CharacterPage/PlayerStatsView.cs" id="1_li3ci"]
+
+[node name="PlayerStatOverview" type="VBoxContainer" unique_id=652119442 node_paths=PackedStringArray("Health", "Speed", "Acceleration", "Armor")]
 offset_top = 24.0
 offset_right = 1280.0
 offset_bottom = 365.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
+script = ExtResource("1_li3ci")
+Health = NodePath("PanelContainer/MarginContainer/PlayerStats/Health/ValueProp")
+Speed = NodePath("PanelContainer/MarginContainer/PlayerStats/Speed/ValueProp")
+Acceleration = NodePath("PanelContainer/MarginContainer/PlayerStats/Acceleration/ValueProp")
+Armor = NodePath("PanelContainer/MarginContainer/PlayerStats/Armor/ValueProp")
 
 [node name="Label2" type="Label" parent="." unique_id=1630450808]
 layout_mode = 2
@@ -50,7 +57,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
 theme_override_font_sizes/font_size = 13
-text = "Health : "
+text = "Armor : "
 
 [node name="ValueProp" type="Label" parent="PanelContainer/MarginContainer/PlayerStats/Armor" unique_id=469668129]
 layout_mode = 2
@@ -64,9 +71,23 @@ layout_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
 theme_override_font_sizes/font_size = 13
-text = "Health : "
+text = "Max Spped : "
 
 [node name="ValueProp" type="Label" parent="PanelContainer/MarginContainer/PlayerStats/Speed" unique_id=1518067349]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "50HP"
+
+[node name="Acceleration" type="HBoxContainer" parent="PanelContainer/MarginContainer/PlayerStats" unique_id=569030556]
+layout_mode = 2
+
+[node name="LabelProp" type="Label" parent="PanelContainer/MarginContainer/PlayerStats/Acceleration" unique_id=551522478]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Acceleration : "
+
+[node name="ValueProp" type="Label" parent="PanelContainer/MarginContainer/PlayerStats/Acceleration" unique_id=1969939835]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "50HP"

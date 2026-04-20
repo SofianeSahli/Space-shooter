@@ -29,8 +29,6 @@ public partial class SkillNode : PanelContainer
     public void Init(SkillNodeData SkillNodeData, SkillTreeManager manager, SkillTreeUI treeUI, ToolTip toolTip)
     {
         Tooltip = toolTip;
-        GD.Print(Tooltip);
-
         this.SkillNodeData = SkillNodeData;
         tree = manager;
         ui = treeUI;

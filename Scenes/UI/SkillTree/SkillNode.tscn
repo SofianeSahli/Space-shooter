@@ -32,7 +32,7 @@ texture = ExtResource("7_r3oh5")
 [node name="SkillNode" type="PanelContainer" unique_id=2100685575 node_paths=PackedStringArray("HoverablePanel", "Button", "Label")]
 z_index = 2
 clip_contents = true
-custom_minimum_size = Vector2(64, 64)
+custom_minimum_size = Vector2(32, 32)
 anchors_preset = -1
 anchor_left = 0.43984374
 anchor_top = 0.4027778
@@ -61,7 +61,7 @@ layout_mode = 2
 size_flags_vertical = 4
 
 [node name="Button" type="TextureButton" parent="MarginContainer" unique_id=655872712]
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4

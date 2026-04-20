@@ -23,8 +23,8 @@ public partial class PlayerStats : Node
     public float RechargeDelay;
     public float BoostAccelerationModifier;
     public float MaxHealth = 100f;
-    public float FlatDamageBonus =0f;
-    public float DamageMultiplier =1f;
+    public float FlatDamageBonus = 0f;
+    public float DamageMultiplier = 1f;
     public void Initialize(EngineData data)
     {
         EngineData = data;
@@ -45,6 +45,7 @@ public partial class PlayerStats : Node
         RechargeRate = EngineData.RechargeRate;
         DepletionRate = EngineData.DepletionRate;
         RechargeDelay = EngineData.RechargeDelay;
+        PlayerEventBus.Instance.EmitPlayerStatsChanged();
     }
 
     public void UpdateBoost(float dt, bool boostHeld)
