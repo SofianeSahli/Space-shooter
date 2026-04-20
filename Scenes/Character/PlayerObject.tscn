@@ -39,9 +39,9 @@
 [ext_resource type="Texture2D" uid="uid://dwhbq0rhry3s4" path="res://arts/Explosion/21_explosion.png" id="30_eldix"]
 [ext_resource type="PackedScene" uid="uid://c3fawqy6cerwd" path="res://Scenes/Character/ExperienceSystem.tscn" id="33_alcsi"]
 [ext_resource type="Script" uid="uid://cv4sa8f4jgofi" path="res://scripts/Player/CounterMeasure/AbilitySystem.cs" id="34_j205e"]
-[ext_resource type="Resource" uid="uid://cefcmyi42vpcl" path="res://ObjectsSets/CounterMeasure/BlinkCounterMeasure.tres" id="35_p8vg2"]
 [ext_resource type="Script" uid="uid://dv7n1um5wjuob" path="res://scripts/Player/SkillTreeManager.cs" id="37_bq608"]
 [ext_resource type="Script" uid="uid://0oqh35y2mfxe" path="res://scripts/Player/Mouvement/PlayerMotor.cs" id="39_7rj64"]
+[ext_resource type="Resource" uid="uid://cnmjyib6eh7bs" path="res://ObjectsSets/Skills/Actives/BlinkCounterMeasureSkill.tres" id="39_fbssk"]
 [ext_resource type="Resource" uid="uid://gwtrckq76alg" path="res://ObjectsSets/Skills/SkillsDatabase.tres" id="41_fbssk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y4tio"]
@@ -201,7 +201,7 @@ frame_progress = 1.0
 
 [node name="AbilitySystem" type="Node2D" parent="." unique_id=638740731]
 script = ExtResource("34_j205e")
-CounterMeasures = Array[Object]([ExtResource("35_p8vg2"), ExtResource("35_p8vg2"), null, null])
+CounterMeasures = Array[Object]([ExtResource("39_fbssk"), null, null, null])
 
 [node name="SkillTreeManager" type="Node2D" parent="." unique_id=867998861 node_paths=PackedStringArray("PlayerStats")]
 script = ExtResource("37_bq608")

@@ -1,24 +1,21 @@
 [gd_scene format=3 uid="uid://b6yofbw1pdm73"]
 
-[ext_resource type="Shader" uid="uid://ji2ayjoxaeu" path="res://Scenes/UI/CharacterViewMenu/MainCharacterView.gdshader" id="1_8rgmj"]
+[ext_resource type="Texture2D" uid="uid://crormwj6fbhjv" path="res://arts/Rectangle 1.png" id="1_8rgmj"]
 [ext_resource type="PackedScene" uid="uid://g6tat4ojgubc" path="res://Scenes/UI/CharacterViewMenu/EngineOverView.tscn" id="1_iu3rn"]
 [ext_resource type="PackedScene" uid="uid://cgufh0t2im07q" path="res://Scenes/UI/CharacterViewMenu/LoadOut.tscn" id="2_2ksa0"]
 [ext_resource type="PackedScene" uid="uid://c7iauihwibul" path="res://Scenes/UI/CharacterViewMenu/CounterMeasures.tscn" id="3_8rgmj"]
 [ext_resource type="PackedScene" uid="uid://cnwl43ae6yjnc" path="res://Scenes/UI/CharacterViewMenu/PlayerStatsView.tscn" id="4_8rgmj"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2ksa0"]
-shader = ExtResource("1_8rgmj")
-shader_parameter/speed = 0.5
-shader_parameter/intensity = 0.03
-shader_parameter/color = Vector3(0.3, 0.5, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7f5u0"]
+texture = ExtResource("1_8rgmj")
 
 [node name="CharacterOverview" type="PanelContainer" unique_id=497690480]
-material = SubResource("ShaderMaterial_2ksa0")
 clip_contents = true
 offset_right = 1071.0
 offset_bottom = 460.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_7f5u0")
 metadata/_tab_index = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1162553983]

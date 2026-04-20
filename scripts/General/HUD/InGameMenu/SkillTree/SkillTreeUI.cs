@@ -16,7 +16,9 @@ public partial class SkillTreeUI : Node2D
 
 	private Dictionary<SkillNodeData, SkillNode> buttons = new();
 	private List<Line2D> lines = new();
-
+	public static readonly Color Locked = new Color("#ff0000");
+	public static readonly Color Available = new Color("#ffd966");
+	public static readonly Color Unlocked = new Color("#00ff4d");
 	public override void _Ready()
 	{
 		Camera2D.MakeCurrent();
@@ -58,8 +60,6 @@ public partial class SkillTreeUI : Node2D
 					new Vector2(0.5f, 0.5f),
 					new Vector2(2f, 2f)
 				);
-
-				// Keep zoom centered on mouse
 				Vector2 mouseAfter = Camera2D.GetGlobalMousePosition();
 				Camera2D.Position += (mouseBefore - mouseAfter);
 			}
@@ -113,10 +113,9 @@ public partial class SkillTreeUI : Node2D
 					continue;
 
 				var line = new Line2D();
-				line.Width = 4;
-				line.DefaultColor = Colors.Blue;
-				line.ZIndex = -1;
-
+				line.Width = 2;
+				line.DefaultColor = Locked;
+				line.ZIndex = 1;
 				LinesRoot.AddChild(line);
 				lines.Add(line);
 			}
@@ -145,26 +144,33 @@ public partial class SkillTreeUI : Node2D
 
 				var fromNode = buttons[req];
 				var line = lines[index];
-				Vector2 from = LinesRoot.ToLocal(fromNode.GlobalPosition + fromNode.Size / 2f);
-				Vector2 to = LinesRoot.ToLocal(toNode.GlobalPosition + toNode.Size / 2f);
+				Vector2 fromCenter = fromNode.GlobalPosition + fromNode.Size / 2f;
+				Vector2 toCenter = toNode.GlobalPosition + toNode.Size / 2f;
+				Vector2 dir = (toCenter - fromCenter).Normalized();
+				float fromRadius = Mathf.Min(fromNode.Size.X, fromNode.Size.Y) / 2f;
+				float toRadius = Mathf.Min(toNode.Size.X, toNode.Size.Y) / 2f;
+				Vector2 from = fromCenter + dir * fromRadius;
+				Vector2 to = toCenter - dir * toRadius;
+				from = LinesRoot.ToLocal(from);
+				to = LinesRoot.ToLocal(to);
 				line.Points = new Vector2[] { from, to };
-				line.DefaultColor = GetLineColor(req);
+				line.DefaultColor = GetLineColor(nodeData);
 				index++;
 			}
 		}
 	}
 	Color GetLineColor(SkillNodeData state)
 	{
-		GD.Print(state.Skill.Id, state.IsUnlocked);
-		if (!state.IsUnlocked)
-			return Colors.Red;
-
 		if (state.IsUnlocked)
-			return Colors.Green;
-
-		return Colors.Gray;
+		{
+			return Unlocked;
+		}
+		else if (tree.CanUnlock(state))
+		{
+			return Available;
+		}
+		return Locked;
 	}
-
 	public void RefreshAll()
 	{
 		foreach (var btn in buttons.Values)

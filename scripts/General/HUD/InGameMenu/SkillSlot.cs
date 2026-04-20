@@ -34,26 +34,26 @@ public partial class SkillSlot : PanelContainer
         UpdateUI((float)delta);
     }
 
-    public void SetSkill(CounterMeasureState skill)
+    public void SetSkill(CounterMeasureState State)
     {
-        if (Skill == skill)
+        if (Skill == State)
             return; 
-        if (skill == null)
+        if (State == null)
             return;
 
         if (previousSkill != null)
-            previousSkill.CounterMeasureData.StillOnCooldown -= TriggerCooldownBlink;
+            previousSkill.SkillsData.Ability.StillOnCooldown -= TriggerCooldownBlink;
 
-        Skill = skill;
-        previousSkill = skill;
-        Icon.Texture = skill.CounterMeasureData.Icon;
+        Skill = State;
+        previousSkill = State;
+        Icon.Texture = State.SkillsData.Icon;
 
-        Skill.CounterMeasureData.StillOnCooldown += TriggerCooldownBlink;
+        Skill.SkillsData.Ability.StillOnCooldown += TriggerCooldownBlink;
     }
 
     private void UpdateUI(float delta)
     {
-        float cooldown = Skill.CounterMeasureData.Cooldown;
+        float cooldown = Skill.SkillsData.Ability.Cooldown;
         float ratio = cooldown > 0f ? Skill.CooldownRemaining / cooldown : 0f;
 
         // 🔥 update shader
@@ -128,6 +128,6 @@ public partial class SkillSlot : PanelContainer
 
         // 🔥 clean unsubscribe
         if (Skill != null)
-            Skill.CounterMeasureData.StillOnCooldown -= TriggerCooldownBlink;
+            Skill.SkillsData.Ability.StillOnCooldown -= TriggerCooldownBlink;
     }
 }

@@ -2,14 +2,14 @@ using Godot;
 using System;
 public class CounterMeasureState
 {
-    public CounterMeasureData CounterMeasureData;
+    public SkillsData SkillsData;
     public float CooldownRemaining;
     [Signal]
     public delegate void StillOnCooldownEventHandler();
 
-    public CounterMeasureState(CounterMeasureData data)
+    public CounterMeasureState(SkillsData data)
     {
-        CounterMeasureData = data;
+        SkillsData = data;
     }
 
     public bool IsReady => CooldownRemaining <= 0f;
@@ -22,12 +22,12 @@ public class CounterMeasureState
 
     public void Trigger()
     {
-        CooldownRemaining = CounterMeasureData.Cooldown;
+        CooldownRemaining = SkillsData.Ability.Cooldown;
     }
 
     public float GetRatio()
     {
-        if (CounterMeasureData == null || CounterMeasureData.Cooldown <= 0f) return 0f;
-        return Mathf.Clamp(CooldownRemaining / CounterMeasureData.Cooldown, 0f, 1f);
+        if (SkillsData == null || SkillsData.Ability == null || SkillsData.Ability.Cooldown <= 0f) return 0f;
+        return Mathf.Clamp(CooldownRemaining / SkillsData.Ability.Cooldown, 0f, 1f);
     }
 }

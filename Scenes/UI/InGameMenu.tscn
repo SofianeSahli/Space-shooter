@@ -5,27 +5,15 @@
 [ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="2_xx4bp"]
 [ext_resource type="Texture2D" uid="uid://djemjvs7satbd" path="res://arts/Menus/Icons/treasure-map.png" id="3_u56nn"]
 [ext_resource type="Texture2D" uid="uid://b3o6x2uqts4ya" path="res://arts/MainShip/Main Ship - Base - Slight damage.png" id="3_yijh4"]
-[ext_resource type="Shader" uid="uid://b1yex3uhci2j0" path="res://Shaders/Parallax.gdshader" id="4_hq7ig"]
-[ext_resource type="Texture2D" uid="uid://brjrp01hnp4cc" path="res://Sans titre.png" id="5_tghox"]
+[ext_resource type="Texture2D" uid="uid://crormwj6fbhjv" path="res://arts/Rectangle 1.png" id="4_tghox"]
 [ext_resource type="Texture2D" uid="uid://bpv4cwpn82x10" path="res://arts/Backgrounds/Animated/tile000.png" id="6_tghox"]
 [ext_resource type="PackedScene" uid="uid://b8afcv588furv" path="res://Scenes/UI/SkillTree/SkillTreeMain.tscn" id="10_7l3fx"]
 [ext_resource type="PackedScene" uid="uid://b6yofbw1pdm73" path="res://Scenes/UI/CharacterViewMenu/MainCharacterView.tscn" id="10_ri1hm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u56nn"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tghox"]
-border_width_bottom = 1
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-corner_detail = 20
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ri1hm"]
-shader = ExtResource("4_hq7ig")
-shader_parameter/top_color = Color(0.1, 0.2, 0.5, 1)
-shader_parameter/bottom_color = Color(0, 0, 0.1, 1)
-shader_parameter/time = 0.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ri1hm"]
+texture = ExtResource("4_tghox")
 
 [node name="InGameMenu" type="CanvasLayer" unique_id=266350271]
 follow_viewport_enabled = true
@@ -52,13 +40,12 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_u56nn")
 tab_alignment = 1
-current_tab = 2
+current_tab = 0
 all_tabs_in_front = true
 tabs_rearrange_group = 3
 tab_0/icon = ExtResource("3_u56nn")
 
 [node name="Map" type="Control" parent="Control/TabContainer" unique_id=1319051349]
-visible = false
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -73,7 +60,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_tghox")
+theme_override_styles/panel = SubResource("StyleBoxTexture_ri1hm")
 
 [node name="MapContainer" type="MarginContainer" parent="Control/TabContainer/Map/PanelContainer" unique_id=1822495186]
 clip_contents = true
@@ -86,15 +73,15 @@ script = ExtResource("1_7lws2")
 metadata/_edit_use_anchors_ = true
 
 [node name="MapTexture" type="TextureRect" parent="Control/TabContainer/Map/PanelContainer/MapContainer" unique_id=992841760]
-material = SubResource("ShaderMaterial_ri1hm")
 clip_contents = true
 layout_mode = 2
-texture = ExtResource("5_tghox")
+texture = ExtResource("4_tghox")
 expand_mode = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Control/TabContainer/Map/PanelContainer/MapContainer" unique_id=798595833]
-position = Vector2(637, 346)
-scale = Vector2(1.890625, 1.7444445)
+visible = false
+position = Vector2(957.5, 519)
+scale = Vector2(2.8921874, 2.7555554)
 texture = ExtResource("6_tghox")
 
 [node name="PlayerIcon" type="Sprite2D" parent="Control/TabContainer/Map/PanelContainer/MapContainer" unique_id=370067601]
@@ -106,6 +93,7 @@ layout_mode = 2
 metadata/_tab_index = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="Control/TabContainer" unique_id=265141421]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 

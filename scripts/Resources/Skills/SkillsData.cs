@@ -17,6 +17,7 @@ public partial class SkillsData : BaseItemData
 
 public enum StatType
 {
+    Acceleration,
     Speed,
     MaxHealth,
     RotationSpeed,

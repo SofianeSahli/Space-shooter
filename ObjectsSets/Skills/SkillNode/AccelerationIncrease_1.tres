@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillNodeData" format=3 uid="uid://cyrj7wa2hy7tw"]
+
+[ext_resource type="Script" uid="uid://dcpyucy7jdida" path="res://scripts/Resources/Skills/SkillNodeData.cs" id="1_gjmhe"]
+[ext_resource type="Resource" uid="uid://m176kufafqec" path="res://ObjectsSets/Skills/Passives/AccelerationIncreasePassive.tres" id="1_qsjw3"]
+[ext_resource type="Resource" uid="uid://cn0lhhp6wlf1w" path="res://ObjectsSets/Skills/SkillNode/HealthIncrease_1.tres" id="1_x0buo"]
+
+[resource]
+script = ExtResource("1_gjmhe")
+Skill = ExtResource("1_qsjw3")
+Requirements = Array[Object]([ExtResource("1_x0buo")])
+metadata/_custom_type_script = "uid://dcpyucy7jdida"

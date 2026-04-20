@@ -1,20 +1,20 @@
 using Godot;
 using System;
 
-public partial class ToolTip : Control
+public partial class ToolTip : PanelContainer
 {
 
 	[Export]
 	Label text ; 
-    public void ShowTooltip(string text, Vector2 position)
-    {
-        Visible = true;
-        GlobalPosition = position;
-        GetNode<Label>("Label").Text = text;
-    }
+	public void ShowTooltip(string text, Vector2 position)
+	{
+		Visible = true;
+		GlobalPosition = position;
 
-    public void HideTooltip()
-    {
-        Visible = false;
-    }
+	}
+
+	public void HideTooltip()
+	{
+		Visible = false;
+	}
 }

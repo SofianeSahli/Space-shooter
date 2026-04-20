@@ -1,7 +1,7 @@
 using Godot;
 using System;
 [GlobalClass]
-public abstract partial class CounterMeasureData : BaseItemData
+public abstract partial class CounterMeasureData : Resource
 {
 
     [Export] public float Cooldown = 5f;

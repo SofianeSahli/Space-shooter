@@ -2,23 +2,30 @@
 
 [ext_resource type="Script" uid="uid://cuba6ysyggnnu" path="res://scripts/General/HUD/InGameMenu/ToolTip.cs" id="1_eh5dg"]
 
-[node name="Control" type="Control" unique_id=1247738345 node_paths=PackedStringArray("text")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eh5dg"]
+bg_color = Color(0.7877592, 0.78775924, 0.787759, 1)
+shadow_size = 8
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1448196414]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 188.0
+offset_bottom = 39.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eh5dg")
 script = ExtResource("1_eh5dg")
-text = NodePath("PanelContainer/Label")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1448196414]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="PanelContainer" unique_id=1862268647]
+[node name="Control" type="MarginContainer" parent="." unique_id=101012826]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Label" type="Label" parent="Control" unique_id=1862268647]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "dazdazdazdzadzadzad"

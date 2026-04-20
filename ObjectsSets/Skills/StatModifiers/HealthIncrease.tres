@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_fwaf7")
-Stat = 1
+Stat = 2
 Value = 25.0
 metadata/_custom_type_script = "uid://ce2mo2lb6ijwe"

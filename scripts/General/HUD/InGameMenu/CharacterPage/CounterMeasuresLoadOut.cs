@@ -7,7 +7,7 @@ public partial class CounterMeasuresLoadOut : VBoxContainer
 	[Export]
 	Label NameLabel, DescriptionLabel, CooldownLabel;
 	[Export] TextureRect Icon;
-	CounterMeasureData CounterMeasureData;
+	SkillsData CounterMeasureData;
 	[Export]
 	int Index;
 	public override void _Ready()
@@ -15,7 +15,7 @@ public partial class CounterMeasuresLoadOut : VBoxContainer
 		PlayerEventBus.Instance.CounterMeasureDataChanged += OnCouterMeasureChanged;
 	}
 
-	private void OnCouterMeasureChanged(CounterMeasureData[] CounterMeasureData)
+	private void OnCouterMeasureChanged(SkillsData[] CounterMeasureData)
 	{
 		if (CounterMeasureData == null)
 			return;
@@ -37,7 +37,7 @@ public partial class CounterMeasuresLoadOut : VBoxContainer
 		if (CounterMeasureData == null) return;
 		NameLabel.Text = CounterMeasureData.Name;
 		DescriptionLabel.Text = CounterMeasureData.Description;
-		CooldownLabel.Text = CounterMeasureData.Cooldown.ToString() + "s";
+		CooldownLabel.Text = CounterMeasureData.Ability.Cooldown.ToString() + "s";
 		Icon.Texture = CounterMeasureData.Icon;
 	}
 

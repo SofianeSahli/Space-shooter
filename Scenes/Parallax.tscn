@@ -66,12 +66,11 @@ scale = Vector2(5000, 5000)
 texture = ExtResource("2_nam1v")
 
 [node name="Parallax2D2" type="Parallax2D" parent="." unique_id=973471652]
-scroll_scale = Vector2(5, 5)
-repeat_size = Vector2(1280, 720)
+repeat_size = Vector2(1920, 1080)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Parallax2D2" unique_id=584250408]
-position = Vector2(641, 364)
-scale = Vector2(2.0046875, 2.0125)
+position = Vector2(970.33875, 546.1875)
+scale = Vector2(3.0176914, 3.0322914)
 sprite_frames = SubResource("SpriteFrames_r42fk")
 autoplay = "default"
 frame_progress = 0.0147454785

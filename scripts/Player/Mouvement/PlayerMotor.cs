@@ -20,7 +20,6 @@ public partial class PlayerMotor : Node2D
     public void TickMovement(Vector2 input, bool isBoosting, float dt)
     {
         Vector2 velocity = Player.Velocity;
-
         Vector2 mousePos = GetGlobalMousePosition();
         Vector2 toMouse = mousePos - Player.GlobalPosition;
 
@@ -28,7 +27,6 @@ public partial class PlayerMotor : Node2D
         if (toMouse.Length() > 5f)
         {
             float targetRotation = toMouse.Angle() + Mathf.Pi / 2f;
-
             Player.Rotation = Mathf.LerpAngle(
                 Player.Rotation,
                 targetRotation,
@@ -40,25 +38,20 @@ public partial class PlayerMotor : Node2D
         if (input.Length() > 1f)
             input = input.Normalized();
 
-        float maxSpeed = stats.Speed;
+        float currentMaxSpeed = stats.Speed;
+        float effectiveAcceleration = stats.Acceleration;
+        float effectiveFriction = stats.Friction;
 
         if (input != Vector2.Zero)
         {
-            float speed = stats.Speed;
-            float accel = stats.Acceleration;
-
             float speedFactor = (input.Y < 0 || Mathf.Abs(input.X) > 0) ? 0.33f : 1f;
-
-            speed *= speedFactor;
-            maxSpeed *= speedFactor;
+            currentMaxSpeed = stats.Speed * speedFactor;
 
             if (isBoosting)
             {
                 engine.UpdateAnimation(EngineData.BOOST_ANIMATION);
-
-                speed *= stats.BoostMultiplier;
-                maxSpeed *= stats.BoostMultiplier;
-                accel *= stats.BoostAccelerationModifier;
+                currentMaxSpeed *= stats.BoostMultiplier;
+                effectiveAcceleration *= stats.BoostAccelerationModifier;
             }
             else
             {
@@ -68,20 +61,30 @@ public partial class PlayerMotor : Node2D
             Vector2 forward = -Player.Transform.Y;
             Vector2 right = Player.Transform.X;
             Vector2 moveDir = forward * input.Y + right * input.X;
+            Vector2 targetVelocity = moveDir * currentMaxSpeed;
 
-            velocity = velocity.MoveToward(moveDir * speed, accel * dt);
+            // Calculate acceleration force (units/sec²)
+            Vector2 accelerationForce = moveDir * effectiveAcceleration;
+
+            float alignment = velocity.Normalized().Dot(targetVelocity.Normalized());
+            if (velocity.Length() < currentMaxSpeed || alignment > 0)
+            {
+                velocity += accelerationForce * dt;
+            }
         }
-        else
+
+        // Apply friction (deceleration in units/sec²)
+        if (velocity.Length() > 0)
         {
-            velocity = velocity.MoveToward(Vector2.Zero, stats.Friction * dt);
+            float frictionDecel = Mathf.Min(effectiveFriction * dt, velocity.Length());
+            velocity = velocity.MoveToward(Vector2.Zero, frictionDecel);
         }
 
-        Player.Velocity = velocity.LimitLength(maxSpeed);
+        // Clamp to max speed
+        Player.Velocity = velocity.LimitLength(currentMaxSpeed);
 
         engine?.ChangeAnimation(Player.Velocity);
-
         Player.MoveAndSlide();
-
         ClampPlayerToBounds();
     }
 

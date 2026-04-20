@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="StatModifier" format=3 uid="uid://ccypwf0g41d2l"]
+
+[ext_resource type="Script" uid="uid://ce2mo2lb6ijwe" path="res://scripts/Resources/Skills/StatModifier.cs" id="1_to65u"]
+
+[resource]
+script = ExtResource("1_to65u")
+Value = 200000000.0
+metadata/_custom_type_script = "uid://ce2mo2lb6ijwe"

@@ -4,11 +4,11 @@ using System.Collections.Generic;
 
 public partial class AbilitySystem : Node2D
 {
-    [Export] public CounterMeasureData[] CounterMeasures;
+    [Export] public SkillsData[] CounterMeasures;
 
     public CounterMeasureState[] States { get; private set; }
 
-    private Dictionary<CounterMeasureData, CounterMeasureState> stateMap = new();
+    private Dictionary<SkillsData, CounterMeasureState> stateMap = new();
 
     private PlayerObject player;
 
@@ -61,11 +61,11 @@ public partial class AbilitySystem : Node2D
 
         if (!state.IsReady)
         {
-            state.CounterMeasureData.EmitStillOnCooldown();
+            state.SkillsData.Ability.EmitStillOnCooldown();
             return;
         }
 
-        state.CounterMeasureData.Activate(player);
+        state.SkillsData.Ability.Activate(player);
         state.Trigger();
     }
 }

@@ -63,10 +63,12 @@ public partial class SkillTreeManager : Node2D
 
     private void ApplyModifier(StatModifier mod)
     {
+        GD.Print(mod.Stat);
         switch (mod.Stat)
         {
             case StatType.MaxHealth:
                 PlayerStats.MaxHealth += mod.Value;
+                GD.Print(PlayerStats.MaxHealth);
                 PlayerEventBus.Instance.EmitMaxHealthChanged(PlayerStats.MaxHealth);
                 break;
 
@@ -74,8 +76,8 @@ public partial class SkillTreeManager : Node2D
                 PlayerStats.Speed += mod.Value;
                 break;
 
-            case StatType.RotationSpeed:
-                PlayerStats.RotationSpeed += mod.Value;
+            case StatType.Acceleration:
+                PlayerStats.Acceleration += mod.Value;
                 break;
         }
     }
