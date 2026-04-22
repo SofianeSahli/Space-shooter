@@ -16,29 +16,82 @@ public partial class AbilitySystem : Node2D
     {
         player = GetParent<PlayerObject>();
 
-        if (CounterMeasures == null || CounterMeasures.Length == 0)
+        if (CounterMeasures != null && CounterMeasures.Length > 0)
+        {
+            States = new CounterMeasureState[CounterMeasures.Length];
+
+            for (int i = 0; i < CounterMeasures.Length; i++)
+            {
+                var data = CounterMeasures[i];
+
+                if (data == null) continue;
+
+                if (!stateMap.TryGetValue(data, out var state))
+                {
+                    state = new CounterMeasureState(data);
+                    stateMap[data] = state;
+                }
+
+                States[i] = state;
+            }
+        }
+    }
+
+    public void SetCounterMeasure(int index, SkillsData newData)
+    {
+        if (CounterMeasures == null)
             return;
 
-        States = new CounterMeasureState[CounterMeasures.Length];
+        if (States == null || States.Length != CounterMeasures.Length)
+            States = new CounterMeasureState[CounterMeasures.Length];
+
+        if (index < 0 || index >= CounterMeasures.Length)
+            return;
+
+        var currentData = CounterMeasures[index];
+        int existingIndex = -1;
 
         for (int i = 0; i < CounterMeasures.Length; i++)
         {
-            var data = CounterMeasures[i];
-
-            if (data == null)
-                continue;
-
-            // 🔥 SHARE STATE BY DATA
-            if (!stateMap.TryGetValue(data, out var state))
+            if (i != index && CounterMeasures[i] == newData)
             {
-                state = new CounterMeasureState(data);
-                stateMap[data] = state;
+                existingIndex = i;
+                break;
             }
-
-            States[i] = state;
         }
 
-        PlayerEventBus.Instance.EmitCounterMeasureDataChanged(CounterMeasures);
+        if (existingIndex != -1)
+        {
+            CounterMeasures[existingIndex] = currentData;
+            CounterMeasures[index] = newData;
+            var temp = States[index];
+            States[index] = States[existingIndex];
+            States[existingIndex] = temp;
+        }
+        else
+        {
+            if (currentData != newData)
+            {
+                CounterMeasures[index] = newData;
+
+                if (newData != null)
+                {
+                    if (!stateMap.TryGetValue(newData, out var state))
+                    {
+                        state = new CounterMeasureState(newData);
+                        stateMap[newData] = state;
+                    }
+
+                    States[index] = state;
+                }
+                else
+                {
+                    States[index] = null;
+                }
+            }
+        }
+
+        PlayerEventBus.Instance.EmitCounterMeasureDataChanged();
     }
 
     public override void _Process(double delta)

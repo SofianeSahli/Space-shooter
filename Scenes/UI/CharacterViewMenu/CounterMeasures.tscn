@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c7iauihwibul"]
 
 [ext_resource type="Script" uid="uid://cpojtdix3qr16" path="res://scripts/General/HUD/InGameMenu/CharacterPage/CounterMeasuresLoadOut.cs" id="1_rxxlh"]
-[ext_resource type="Texture2D" uid="uid://c5utk07iirl0v" path="res://arts/Bullets/bullet_red.png" id="1_suaun"]
+[ext_resource type="Texture2D" uid="uid://4il378u8u4fr" path="res://arts/Menus/Icons/none.png" id="2_rxxlh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m01qh"]
 bg_color = Color(0.29411766, 0.69803923, 0.34509805, 0.3019608)
@@ -16,15 +16,18 @@ shadow_offset = Vector2(0.5, 0.5)
 
 [node name="CounterMeasures" type="VBoxContainer" unique_id=330232118 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "CooldownLabel", "Icon")]
 custom_minimum_size = Vector2(212, 0)
+mouse_filter = 0
 script = ExtResource("1_rxxlh")
 NameLabel = NodePath("CounterMeasuresLoadout/Name")
 DescriptionLabel = NodePath("CounterMeasuresLoadout/Description")
 CooldownLabel = NodePath("CounterMeasuresLoadout/Panel/MarginContainer2/LoadOutStats/Cooldown/PropValue")
+DefaultIcon = ExtResource("2_rxxlh")
 Icon = NodePath("CounterMeasuresLoadout/EngineTexture2/TextureRect")
 
 [node name="CounterMeasuresLoadout" type="VBoxContainer" parent="." unique_id=439317218]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 alignment = 1
 
 [node name="Label2" type="Label" parent="CounterMeasuresLoadout" unique_id=873653482]
@@ -48,12 +51,15 @@ custom_minimum_size = Vector2(75, 75)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 1
+mouse_default_cursor_shape = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_m01qh")
 
 [node name="TextureRect" type="TextureRect" parent="CounterMeasuresLoadout/EngineTexture2" unique_id=483211268]
 layout_mode = 2
-texture = ExtResource("1_suaun")
-expand_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_rxxlh")
+expand_mode = 1
 stretch_mode = 4
 
 [node name="Panel" type="PanelContainer" parent="CounterMeasuresLoadout" unique_id=2045203791]

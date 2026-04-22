@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://crcpfvua84o64"]
 
 [ext_resource type="Script" uid="uid://kwatdlxb3j2" path="res://scripts/General/HUD/InGameMenu/SkillSlot.cs" id="1_gsy7k"]
+[ext_resource type="Texture2D" uid="uid://4il378u8u4fr" path="res://arts/Menus/Icons/none.png" id="2_881ar"]
 [ext_resource type="Shader" uid="uid://w2mbll66y7xb" path="res://Shaders/SkillSlotUIOverlay.gdshader" id="3_g0s2l"]
 [ext_resource type="Texture2D" uid="uid://6nhe63lvs7o3" path="res://Blank 47x46.png" id="4_881ar"]
 
@@ -30,9 +31,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_g0s2l")
 script = ExtResource("1_gsy7k")
+defaultIcon = ExtResource("2_881ar")
 
 [node name="Icon" type="TextureRect" parent="." unique_id=224307861]
 layout_mode = 2
+texture = ExtResource("2_881ar")
 expand_mode = 3
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true

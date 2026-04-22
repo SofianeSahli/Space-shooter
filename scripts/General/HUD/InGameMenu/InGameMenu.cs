@@ -238,11 +238,13 @@ public partial class InGameMenu : CanvasLayer
 
 	public void OpenTab(int index)
 	{
+
 		if (index >= 0 && index < MenuActions.Length)
 		{
-			Visible = true;
-			GetTree().Paused = true;
+
 			SelectPanel(MenuActions[index], index);
 		}
+		Visible = !Visible;
+		GetTree().Paused = Visible;
 	}
 }

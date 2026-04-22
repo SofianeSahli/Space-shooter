@@ -144,17 +144,23 @@ public partial class SkillTreeUI : Node2D
 
 				var fromNode = buttons[req];
 				var line = lines[index];
-				Vector2 fromCenter = fromNode.GlobalPosition + fromNode.Size / 2f;
-				Vector2 toCenter = toNode.GlobalPosition + toNode.Size / 2f;
+
+				Vector2 fromCenter = fromNode.GlobalPosition;
+				Vector2 toCenter = toNode.GlobalPosition;
+
 				Vector2 dir = (toCenter - fromCenter).Normalized();
-				float fromRadius = Mathf.Min(fromNode.Size.X, fromNode.Size.Y) / 2f;
-				float toRadius = Mathf.Min(toNode.Size.X, toNode.Size.Y) / 2f;
-				Vector2 from = fromCenter + dir * fromRadius;
-				Vector2 to = toCenter - dir * toRadius;
+
+				float radius = 20f; // 👈 adjust based on your node visual size
+
+				Vector2 from = fromCenter + dir * radius;
+				Vector2 to = toCenter - dir * radius;
+
 				from = LinesRoot.ToLocal(from);
 				to = LinesRoot.ToLocal(to);
+
 				line.Points = new Vector2[] { from, to };
 				line.DefaultColor = GetLineColor(nodeData);
+
 				index++;
 			}
 		}

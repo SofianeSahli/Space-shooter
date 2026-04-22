@@ -6,7 +6,9 @@ public partial class SkillTreeManager : Node2D
     [Export] private SkillDatabase SkillDatabase;
 
     [Export] private PlayerStats PlayerStats;
-    private HashSet<SkillNodeData> UnlockedNodes = new();
+    public HashSet<SkillNodeData> UnlockedNodes { get; private set; } = new();
+    public HashSet<SkillNodeData> UnlockedPassives { get; private set; } = new();
+    public HashSet<SkillNodeData> UnlockedAbilities { get; private set; } = new();
 
     public override void _Ready()
     {
@@ -45,6 +47,13 @@ public partial class SkillTreeManager : Node2D
             return false;
 
         UnlockedNodes.Add(SkillNodeData);
+        if (SkillNodeData.Skill.Type == SkillType.Active)
+        {
+            PlayerEventBus.Instance.EmitAbilityUnlocked(SkillNodeData);
+            UnlockedAbilities.Add(SkillNodeData);
+        }
+        else UnlockedPassives.Add(SkillNodeData);
+
         ApplySkill(SkillNodeData.Skill);
         return true;
     }

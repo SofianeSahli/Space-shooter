@@ -1,14 +1,14 @@
 using Godot;
 
-public partial class SkillNode : PanelContainer
+public partial class SkillNode : Node2D
 {
     public SkillNodeData SkillNodeData;
     private SkillTreeManager tree;
     private SkillTreeUI ui;
     [Export]
-    PanelContainer HoverablePanel;
+    public PanelContainer HoverablePanel;
     [Export]
-    TextureButton Button;
+    TextureRect Button;
     [Export]
     Label Label;
     private ToolTip Tooltip;
@@ -33,17 +33,23 @@ public partial class SkillNode : PanelContainer
         tree = manager;
         ui = treeUI;
         Label.Text = SkillNodeData.Skill.Name;
-        Button.Pressed += Pressed;
-        Button.TextureNormal = SkillNodeData.Skill.Icon;
+        HoverablePanel.GuiInput += Pressed;
+
+        Button.Texture = SkillNodeData.Skill.Icon;
         UpdateState();
-        MouseEntered += OnHoverEnter;
-        MouseExited += OnHoverExit;
+        HoverablePanel.MouseEntered += OnHoverEnter;
+        HoverablePanel.MouseExited += OnHoverExit;
     }
 
-    public void Pressed()
+    public void Pressed(InputEvent @event)
     {
-        SkillNodeData.IsUnlocked = tree.Unlock(SkillNodeData);
-        ui.RefreshAll();
+        if (@event is InputEventMouseButton mb &&
+            mb.Pressed &&
+            mb.ButtonIndex == MouseButton.Left)
+        {
+            SkillNodeData.IsUnlocked = tree.Unlock(SkillNodeData);
+            ui.RefreshAll();
+        }
     }
 
     public void UpdateState()
@@ -66,24 +72,39 @@ public partial class SkillNode : PanelContainer
 
         }
 
-        Button.Disabled = !tree.CanUnlock(SkillNodeData);
-        AddThemeStyleboxOverride("panel", style);
+        //Button.Disabled = !tree.CanUnlock(SkillNodeData);
+        HoverablePanel.AddThemeStyleboxOverride("panel", style);
     }
-
+    public override void _Process(double delta)
+    {
+        if (IsShowingToolTip)
+        {
+            Tooltip.Position = GetGlobalMousePosition();
+        }
+    }
     private void OnHoverEnter()
     {
         if (IsShowingToolTip)
             return;
-        Tooltip.ShowTooltip(
-           "dadza",
-            GetGlobalMousePosition() + new Vector2(12, 12)
-        );
-        IsShowingToolTip = !IsShowingToolTip;
-    }
 
+        Vector2 pos = GetGlobalMousePosition();
+        Vector2 screen = GetViewportRect().Size;
+
+        if (pos.X + Tooltip.Size.X > screen.X)
+            pos.X -= Tooltip.Size.X;
+
+        if (pos.Y + Tooltip.Size.Y > screen.Y)
+            pos.Y -= Tooltip.Size.Y;
+        IsShowingToolTip = true;
+        Tooltip.ShowTooltip(SkillNodeData.Skill.Description, pos);
+
+    }
     private void OnHoverExit()
     {
-        IsShowingToolTip = !IsShowingToolTip;
+        if (!IsShowingToolTip)
+            return;
+
         Tooltip.HideTooltip();
+        IsShowingToolTip = false;
     }
 }

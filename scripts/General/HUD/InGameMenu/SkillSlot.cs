@@ -3,6 +3,8 @@ using Godot;
 public partial class SkillSlot : PanelContainer
 {
     private TextureRect Icon;
+    [Export]
+    private Texture2D defaultIcon;
     private TextureRect CooldownOverlay;
     private Label CooldownLabel;
 
@@ -13,7 +15,7 @@ public partial class SkillSlot : PanelContainer
     // Blink state
     private float blinkTime = 0f;
     private float blinkDuration = 0.6f;
-    private bool isBlinking = false;
+    private bool IsUsingAbility = false;
 
     private CounterMeasureState previousSkill;
 
@@ -37,26 +39,30 @@ public partial class SkillSlot : PanelContainer
     public void SetSkill(CounterMeasureState State)
     {
         if (Skill == State)
-            return; 
-        if (State == null)
             return;
 
+        if (State == null)
+        {
+            Icon.Texture = defaultIcon;
+            Skill.SkillsData.Ability.StillOnCooldown -= TriggerAbilityCooldown;
+            Skill = null; 
+            GD.Print("deativating");
+            return;
+        }
         if (previousSkill != null)
-            previousSkill.SkillsData.Ability.StillOnCooldown -= TriggerCooldownBlink;
+            previousSkill.SkillsData.Ability.StillOnCooldown -= TriggerAbilityCooldown;
 
         Skill = State;
         previousSkill = State;
         Icon.Texture = State.SkillsData.Icon;
 
-        Skill.SkillsData.Ability.StillOnCooldown += TriggerCooldownBlink;
+        Skill.SkillsData.Ability.StillOnCooldown += TriggerAbilityCooldown;
     }
 
     private void UpdateUI(float delta)
     {
         float cooldown = Skill.SkillsData.Ability.Cooldown;
         float ratio = cooldown > 0f ? Skill.CooldownRemaining / cooldown : 0f;
-
-        // 🔥 update shader
         var mat = CooldownOverlay.Material as ShaderMaterial;
         if (mat != null)
         {
@@ -85,37 +91,31 @@ public partial class SkillSlot : PanelContainer
             CooldownLabel.Text = time.ToString("0.0");
     }
 
-    // 🔥 Triggered when pressing while on cooldown
-    public void TriggerCooldownBlink()
+    public void TriggerAbilityCooldown()
     {
         if (Skill == null || Skill.IsReady)
             return;
 
-        isBlinking = true;
+        IsUsingAbility = true;
         blinkTime = 0f;
     }
 
     private void HandleBlink(float delta)
     {
-        if (!isBlinking)
+        if (!IsUsingAbility)
             return;
 
         blinkTime += delta;
-
         float pulse = Mathf.Abs(Mathf.Sin(Time.GetTicksMsec() * 0.02f));
-
-        // 🎮 Scale punch
         float scale = 1f + pulse * 0.15f;
         Scale = new Vector2(scale, scale);
-
-        // 🔴 Red flash
         var style = new StyleBoxFlat();
         style.BgColor = new Color(1f, 0f, 0f, 0.2f * pulse);
         AddThemeStyleboxOverride("panel", style);
 
         if (blinkTime >= blinkDuration)
         {
-            isBlinking = false;
+            IsUsingAbility = false;
 
             Scale = Vector2.One;
             AddThemeStyleboxOverride("panel", defaultStyle);
@@ -125,9 +125,7 @@ public partial class SkillSlot : PanelContainer
     public override void _ExitTree()
     {
         base._ExitTree();
-
-        // 🔥 clean unsubscribe
         if (Skill != null)
-            Skill.SkillsData.Ability.StillOnCooldown -= TriggerCooldownBlink;
+            Skill.SkillsData.Ability.StillOnCooldown -= TriggerAbilityCooldown;
     }
 }

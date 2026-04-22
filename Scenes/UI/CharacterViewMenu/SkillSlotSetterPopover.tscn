@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://swttx70hr2s6"]
+
+[ext_resource type="Script" uid="uid://u0mk0ng1vbfr" path="res://scripts/General/HUD/InGameMenu/SkillSelectionPopover.cs" id="1_qagql"]
+[ext_resource type="PackedScene" uid="uid://c1asud4pu0uwb" path="res://Scenes/UI/CharacterViewMenu/SkillSelectionLine.tscn" id="2_lfpf7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qagql"]
+bg_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 20
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lfpf7"]
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+shadow_offset = Vector2(0, 4)
+
+[node name="PopupPanel" type="PopupPanel" unique_id=2037672367 node_paths=PackedStringArray("list")]
+oversampling_override = 1.0
+size = Vector2i(366, 366)
+visible = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_qagql")
+script = ExtResource("1_qagql")
+list = NodePath("ScrollContainer/Container/MarginContainer2/List")
+SkillItemScene = ExtResource("2_lfpf7")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1299505973]
+custom_minimum_size = Vector2(200, 350)
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 358.0
+offset_bottom = 358.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Container" type="VBoxContainer" parent="ScrollContainer" unique_id=991056736]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Header" type="PanelContainer" parent="ScrollContainer/Container" unique_id=525361256]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lfpf7")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/Container/Header" unique_id=222728202]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="ScrollContainer/Container/Header/MarginContainer" unique_id=847587420]
+layout_mode = 2
+text = "Unlocked skills"
+
+[node name="MarginContainer2" type="MarginContainer" parent="ScrollContainer/Container" unique_id=875048452]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="List" type="VBoxContainer" parent="ScrollContainer/Container/MarginContainer2" unique_id=1876944543]
+custom_minimum_size = Vector2(150, 200)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HBoxContainer" parent="ScrollContainer/Container/MarginContainer2/List" unique_id=788933274 instance=ExtResource("2_lfpf7")]
+layout_mode = 2
+
+[node name="HBoxContainer2" parent="ScrollContainer/Container/MarginContainer2/List" unique_id=1720248089 instance=ExtResource("2_lfpf7")]
+layout_mode = 2

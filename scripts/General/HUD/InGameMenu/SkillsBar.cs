@@ -16,7 +16,8 @@ public partial class SkillsBar : HBoxContainer
             .GetFirstNodeInGroup("PlayerObject")?
             .GetNode<AbilitySystem>("AbilitySystem");
 
-        CallDeferred(nameof(SetupSlots));
+        CallDeferred(nameof(SetupSlots), []);
+        PlayerEventBus.Instance.CounterMeasureLoadOutChanged += SetupSlots;
     }
 
     private void SetupSlots()
@@ -28,10 +29,13 @@ public partial class SkillsBar : HBoxContainer
 
         for (int i = 0; i < count; i++)
         {
-            if (abilitySystem.States[i] == null)
-                continue;
+
 
             slots[i].SetSkill(abilitySystem.States[i]);
         }
+    }
+    private void SetupSlots(SkillsData[] _)
+    {
+        SetupSlots();
     }
 }

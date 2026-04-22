@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://c1asud4pu0uwb"]
+
+[ext_resource type="Script" uid="uid://bgq0wwiuwtvcq" path="res://scripts/General/HUD/InGameMenu/SkillSelectionListItem.cs" id="1_7mky4"]
+[ext_resource type="Texture2D" uid="uid://bnsc0rfk0sost" path="res://arts/MainShip/conveyance.png" id="1_snvie"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mky4"]
+bg_color = Color(0.21568628, 0.5137255, 0.5137255, 1)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l2m68"]
+bg_color = Color(0.21568628, 0.5137255, 0.5137255, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2iqhd"]
+bg_color = Color(1, 0.972549, 0.972549, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+shadow_size = 4
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1720248089 node_paths=PackedStringArray("NameLabel", "Icon", "DescriptionLabel")]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -32.0
+offset_right = -969.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7mky4")
+script = ExtResource("1_7mky4")
+NameLabel = NodePath("VBox/HBoxContainer/MarginContainer/VBoxContainer/Name")
+Icon = NodePath("VBox/HBoxContainer/TextureRect")
+DescriptionLabel = NodePath("VBox/HBoxContainer/MarginContainer/VBoxContainer/Description")
+HoveredStyle = SubResource("StyleBoxFlat_l2m68")
+NormalStyle = SubResource("StyleBoxFlat_2iqhd")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1150883792]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBox" unique_id=788933274]
+layout_mode = 2
+size_flags_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBox/HBoxContainer" unique_id=320993061]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("1_snvie")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBox/HBoxContainer" unique_id=569093041]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBox/HBoxContainer/MarginContainer" unique_id=447098258]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="VBox/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1024451425]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "dadzadaz"
+
+[node name="Description" type="Label" parent="VBox/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1437538630]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 0.47058824)
+text = "This the descrtiption of the skill"
+autowrap_mode = 3

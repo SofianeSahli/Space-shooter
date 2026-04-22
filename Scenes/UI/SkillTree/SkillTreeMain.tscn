@@ -85,51 +85,19 @@ ToolTip = NodePath("../../../ToolTip")
 [node name="SkillsContainer" type="Node2D" parent="SubViewportContainer/SubViewport/NodeLayer" unique_id=1569985112]
 
 [node name="HealthIncrease2" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=151780168 instance=ExtResource("1_g6b2x")]
-offset_left = -504.0
-offset_top = -18.0
-offset_right = -372.0
-offset_bottom = 110.0
-size_flags_horizontal = 3
-size_flags_vertical = 3
 
 [node name="Blink" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=2100685575 instance=ExtResource("1_g6b2x")]
 z_index = 50
-anchors_preset = 15
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -504.0
-offset_top = -198.0
-offset_right = -372.0
-offset_bottom = -70.0
+position = Vector2(-498, -100)
 
 [node name="HealthIncrease1" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=2067446555 instance=ExtResource("1_g6b2x")]
-anchors_preset = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = -104.0
-offset_top = -18.0
-offset_right = 28.0
-offset_bottom = 110.0
-grow_horizontal = 1
-grow_vertical = 1
-size_flags_horizontal = 3
-size_flags_vertical = 3
+position = Vector2(72, -138)
 
 [node name="SpeedFlatModifier" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1733553010 instance=ExtResource("1_g6b2x")]
-offset_left = -693.0
-offset_top = -198.0
-offset_right = -565.0
-offset_bottom = -70.0
+position = Vector2(-269, -189)
 
 [node name="AccelerationIncrease1" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1050785562 instance=ExtResource("1_g6b2x")]
-offset_left = -102.0
-offset_top = -187.0
-offset_right = 26.0
-offset_bottom = -59.0
+position = Vector2(-157, -265)
 
 [node name="Parallax2D" type="Parallax2D" parent="SubViewportContainer/SubViewport/NodeLayer" unique_id=1257760947]
 show_behind_parent = true
@@ -138,6 +106,7 @@ autoscroll = Vector2(1, 1)
 repeat_times = 12
 
 [node name="ColorRect" type="Sprite2D" parent="SubViewportContainer/SubViewport/NodeLayer/Parallax2D" unique_id=1873719087]
+position = Vector2(-0.20203662, 0.42807567)
 texture = ExtResource("6_l1545")
 
 [node name="ToolTip" parent="." unique_id=1247738345 instance=ExtResource("3_ni603")]

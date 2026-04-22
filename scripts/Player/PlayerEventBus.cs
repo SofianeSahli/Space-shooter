@@ -1,6 +1,6 @@
 using Godot;
 using System;
-
+using Godot.Collections;
 public partial class PlayerEventBus : Node
 {
 
@@ -26,14 +26,16 @@ public partial class PlayerEventBus : Node
     public delegate void PrimaryLoadOutChangedEventHandler(AmmoData ammoData);
     [Signal]
     public delegate void SecondaryLoadOutChangedEventHandler(AmmoData ammoData);
-    [Signal]
-    public delegate void CounterMeasureDataChangedEventHandler(SkillsData[] counterMeasureDatas);
+
     [Signal]
     public delegate void MaxHealthChangedEventHandler(float MaxHealth);
     [Signal]
     public delegate void PlayerStatsChangedEventHandler();
+    [Signal]
+    public delegate void AbilityUnlockedEventHandler(SkillNodeData Ability);
     public static PlayerEventBus Instance { get; private set; }
-
+    [Signal]
+    public delegate void CounterMeasureLoadOutChangedEventHandler();
     public override void _Ready()
     {
         Instance = this;
@@ -87,17 +89,22 @@ public partial class PlayerEventBus : Node
     {
         EmitSignal(SignalName.SecondaryLoadOutChanged, AmmoData);
     }
-    public void EmitCounterMeasureDataChanged(SkillsData[] CounterMeasureDatas)
+    public void EmitCounterMeasureDataChanged()
     {
-        EmitSignal(SignalName.CounterMeasureDataChanged, CounterMeasureDatas);
+        EmitSignal(SignalName.CounterMeasureLoadOutChanged);
     }
     public void EmitMaxHealthChanged(float MaxHealth)
     {
         EmitSignal(SignalName.MaxHealthChanged, MaxHealth);
     }
-    
+
     public void EmitPlayerStatsChanged()
     {
         EmitSignal(SignalName.PlayerStatsChanged);
+    }
+    public void EmitAbilityUnlocked(SkillNodeData Ability)
+    {
+        EmitSignal(SignalName.AbilityUnlocked, Ability);
+
     }
 }

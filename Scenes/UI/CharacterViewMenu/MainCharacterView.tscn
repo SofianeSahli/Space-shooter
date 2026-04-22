@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://cgufh0t2im07q" path="res://Scenes/UI/CharacterViewMenu/LoadOut.tscn" id="2_2ksa0"]
 [ext_resource type="PackedScene" uid="uid://c7iauihwibul" path="res://Scenes/UI/CharacterViewMenu/CounterMeasures.tscn" id="3_8rgmj"]
 [ext_resource type="PackedScene" uid="uid://cnwl43ae6yjnc" path="res://Scenes/UI/CharacterViewMenu/PlayerStatsView.tscn" id="4_8rgmj"]
+[ext_resource type="Script" uid="uid://dk84ym6b73lay" path="res://scripts/General/HUD/InGameMenu/CharacterPage/LoadOutContainers.cs" id="5_7f5u0"]
+[ext_resource type="PackedScene" uid="uid://swttx70hr2s6" path="res://Scenes/UI/CharacterViewMenu/SkillSlotSetterPopover.tscn" id="6_nk88h"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7f5u0"]
 texture = ExtResource("1_8rgmj")
@@ -120,27 +122,30 @@ theme_override_constants/separation = 8
 [node name="HSeparator" type="HSeparator" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer" unique_id=884257830]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer" unique_id=1807142142]
+[node name="LoadOutContainers" type="HBoxContainer" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer" unique_id=1807142142 node_paths=PackedStringArray("LoadOutsContainers")]
 layout_mode = 2
+script = ExtResource("5_7f5u0")
+LoadOutsContainers = [NodePath("CounterMeasures"), NodePath("CounterMeasures2"), NodePath("CounterMeasures3"), NodePath("CounterMeasures4")]
+SkillPopover = ExtResource("6_nk88h")
 
-[node name="CounterMeasures" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/HBoxContainer" unique_id=330232118 instance=ExtResource("3_8rgmj")]
+[node name="CounterMeasures" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/LoadOutContainers" unique_id=330232118 instance=ExtResource("3_8rgmj")]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 
-[node name="CounterMeasures2" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/HBoxContainer" unique_id=745680772 instance=ExtResource("3_8rgmj")]
+[node name="CounterMeasures2" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/LoadOutContainers" unique_id=745680772 instance=ExtResource("3_8rgmj")]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 Index = 1
 
-[node name="CounterMeasures3" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/HBoxContainer" unique_id=1385892540 instance=ExtResource("3_8rgmj")]
+[node name="CounterMeasures3" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/LoadOutContainers" unique_id=1385892540 instance=ExtResource("3_8rgmj")]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 Index = 2
 
-[node name="CounterMeasures4" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/HBoxContainer" unique_id=1411883583 instance=ExtResource("3_8rgmj")]
+[node name="CounterMeasures4" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/LoadOutContainers" unique_id=1411883583 instance=ExtResource("3_8rgmj")]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0

@@ -8,6 +8,7 @@ public partial class ToolTip : PanelContainer
 	Label text ; 
 	public void ShowTooltip(string text, Vector2 position)
 	{
+		this.text.Text = text;
 		Visible = true;
 		GlobalPosition = position;
 

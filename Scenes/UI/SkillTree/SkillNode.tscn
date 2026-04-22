@@ -3,80 +3,83 @@
 [ext_resource type="Texture2D" uid="uid://cwyoikhbfm7b6" path="res://arts/Menus/SkillTree/UnlockedPassive.png" id="2_002us"]
 [ext_resource type="Script" uid="uid://dcrbag6b7108f" path="res://scripts/General/HUD/InGameMenu/SkillTree/SkillNode.cs" id="2_lwdne"]
 [ext_resource type="Texture2D" uid="uid://5rmwt3n01qfj" path="res://arts/Menus/SkillTree/UnlockablePassive.png" id="3_ib71e"]
-[ext_resource type="Texture2D" uid="uid://2npkwd2bi0rj" path="res://icon.svg" id="3_k1cip"]
 [ext_resource type="Texture2D" uid="uid://bdpnxq7net6wg" path="res://arts/Menus/SkillTree/LockedPassive.png" id="4_2358s"]
 [ext_resource type="Texture2D" uid="uid://cw2n36lf5i4i8" path="res://arts/Menus/SkillTree/UnlockedAbility.png" id="5_wx0a7"]
+[ext_resource type="Texture2D" uid="uid://bnsc0rfk0sost" path="res://arts/MainShip/conveyance.png" id="6_ib71e"]
 [ext_resource type="Texture2D" uid="uid://dt03pqrdydmj4" path="res://arts/Menus/SkillTree/UnlockableAbility.png" id="6_j663n"]
 [ext_resource type="Texture2D" uid="uid://c3tqxakx06u7p" path="res://arts/Menus/SkillTree/LockedAbility.png" id="7_r3oh5"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_002us"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k1cip"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lwdne"]
 texture = ExtResource("2_002us")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ib71e"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k1cip"]
 texture = ExtResource("3_ib71e")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2358s"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ewsjm"]
 texture = ExtResource("4_2358s")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wqtd4"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ib71e"]
 texture = ExtResource("5_wx0a7")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i3tvf"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2358s"]
 texture = ExtResource("6_j663n")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gxv5q"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wx0a7"]
 texture = ExtResource("7_r3oh5")
 
-[node name="SkillNode" type="PanelContainer" unique_id=2100685575 node_paths=PackedStringArray("HoverablePanel", "Button", "Label")]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_002us"]
+texture = ExtResource("5_wx0a7")
+
+[node name="Node2D" type="Node2D" unique_id=344618298 node_paths=PackedStringArray("HoverablePanel", "Button", "Label")]
+z_index = 3
+script = ExtResource("2_lwdne")
+HoverablePanel = NodePath("SkillNode")
+Button = NodePath("SkillNode/MarginContainer2/HBox/Button")
+Label = NodePath("SkillNode/MarginContainer2/HBox/Name")
+unlockedStyle = SubResource("StyleBoxTexture_lwdne")
+unlockableStyle = SubResource("StyleBoxTexture_k1cip")
+blockedStyle = SubResource("StyleBoxTexture_ewsjm")
+unlockedStyleAbility = SubResource("StyleBoxTexture_ib71e")
+unlockableStyleAbility = SubResource("StyleBoxTexture_2358s")
+blockedStyleAbility = SubResource("StyleBoxTexture_wx0a7")
+
+[node name="SkillNode" type="PanelContainer" parent="." unique_id=2100685575]
 z_index = 2
 clip_contents = true
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(84, 84)
 anchors_preset = -1
-anchor_left = 0.43984374
-anchor_top = 0.4027778
-anchor_right = 0.5601562
-anchor_bottom = 0.5888889
-offset_right = -22.0
-offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxTexture_002us")
-script = ExtResource("2_lwdne")
-HoverablePanel = NodePath(".")
-Button = NodePath("MarginContainer/Button")
-Label = NodePath("MarginContainer/Name")
-unlockedStyle = SubResource("StyleBoxTexture_k1cip")
-unlockableStyle = SubResource("StyleBoxTexture_ib71e")
-blockedStyle = SubResource("StyleBoxTexture_2358s")
-unlockedStyleAbility = SubResource("StyleBoxTexture_wqtd4")
-unlockableStyleAbility = SubResource("StyleBoxTexture_i3tvf")
-blockedStyleAbility = SubResource("StyleBoxTexture_gxv5q")
 
-[node name="MarginContainer" type="VBoxContainer" parent="." unique_id=1006847623]
+[node name="MarginContainer2" type="MarginContainer" parent="SkillNode" unique_id=568241874]
 layout_mode = 2
-size_flags_vertical = 4
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
 
-[node name="Button" type="TextureButton" parent="MarginContainer" unique_id=655872712]
+[node name="HBox" type="VBoxContainer" parent="SkillNode/MarginContainer2" unique_id=1006847623]
+layout_mode = 2
+
+[node name="Button" type="TextureRect" parent="SkillNode/MarginContainer2/HBox" unique_id=607217068]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture_normal = ExtResource("3_k1cip")
-ignore_texture_size = true
+size_flags_vertical = 3
+texture = ExtResource("6_ib71e")
+expand_mode = 2
 stretch_mode = 5
 
-[node name="Name" type="Label" parent="MarginContainer" unique_id=1953453956]
-custom_minimum_size = Vector2(64, 24)
+[node name="Name" type="Label" parent="SkillNode/MarginContainer2/HBox" unique_id=1953453956]
+custom_minimum_size = Vector2(80, 32)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 13
-text = "Text"
+size_flags_vertical = 10
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 7
+text = "Text trés long description de skill "
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+max_lines_visible = 3
