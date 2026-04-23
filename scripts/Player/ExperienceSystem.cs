@@ -12,7 +12,6 @@ public partial class ExperienceSystem : Node2D
     {
         base._Ready();
         PlayerEventBus.Instance.EmitExperienceUpdate(CurrentXp, XpToNextLevel, CurrentLevel, SkillPoint);
-
     }
 
     public void AddExperience(float experience)

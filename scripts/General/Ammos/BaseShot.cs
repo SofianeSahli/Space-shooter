@@ -10,6 +10,8 @@ public partial class BaseShot : Area2D
 	public override void _Ready()
 	{
 		BodyEntered += OnBodyEntered;
+		AreaEntered += OnBodyEntered;
+
 	}
 
 	public override void _Process(double delta)
@@ -21,14 +23,13 @@ public partial class BaseShot : Area2D
 	{
 		ammoData = ammo;
 		speed = ammo.Speed;
-		damage = finalDamage == 0 ?  ammo.Damage : finalDamage ;
+		damage = finalDamage == 0 ? ammo.Damage : finalDamage;
 		direction = Vector2.Up.Rotated(Rotation);
 	}
 
 	protected virtual void OnBodyEntered(Node body)
 	{
 		Node target = body;
-
 		while (target != null &&
 			   target.GetNodeOrNull<HealthIndicator>("HealthIndicator") == null)
 		{
@@ -44,7 +45,7 @@ public partial class BaseShot : Area2D
 		var health = target.GetNode<HealthIndicator>("HealthIndicator");
 
 		health.ApplyDamage(-damage);
-
+		GD.Print(damage);
 		if (ammoData?.ImpactScene != null)
 		{
 			var impact = ammoData.ImpactScene.Instantiate<Node2D>();

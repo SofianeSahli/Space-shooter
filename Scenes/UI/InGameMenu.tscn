@@ -2,15 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cdv361ox3yuaj" path="res://scripts/General/HUD/InGameMenu/InGameMenu.cs" id="1_vjrnc"]
 [ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="2_xx4bp"]
+[ext_resource type="StyleBox" uid="uid://cdb00j2uxnyuw" path="res://Styles/NavButtonsPanelContainer.tres" id="3_tghox"]
 [ext_resource type="Texture2D" uid="uid://djemjvs7satbd" path="res://arts/Menus/Icons/treasure-map.png" id="3_u56nn"]
-[ext_resource type="Texture2D" uid="uid://df64mbqs0nj34" path="res://arts/Menus/Icons/labor.png" id="4_7l3fx"]
+[ext_resource type="Texture2D" uid="uid://bx27xrc2pvwyx" path="res://arts/Menus/Icons/labor.png" id="4_7l3fx"]
 [ext_resource type="Texture2D" uid="uid://dn52cu5avu7g8" path="res://arts/Menus/Icons/rocket.png" id="4_ri1hm"]
 [ext_resource type="PackedScene" uid="uid://da1uvkd2m4w5" path="res://Scenes/UI/MapScene.tscn" id="7_hq7ig"]
 [ext_resource type="PackedScene" uid="uid://b8afcv588furv" path="res://Scenes/UI/SkillTree/SkillTreeMain.tscn" id="10_7l3fx"]
 [ext_resource type="PackedScene" uid="uid://b6yofbw1pdm73" path="res://Scenes/UI/CharacterViewMenu/MainCharacterView.tscn" id="10_ri1hm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7l3fx"]
-bg_color = Color(0.21476728, 0.51244426, 0.5134301, 1)
+bg_color = Color(0.17254902, 0.2901961, 0.4509804, 1)
+border_color = Color(0.23137255, 0.41568628, 0.627451, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
@@ -19,26 +21,23 @@ shadow_color = Color(0.101960786, 0.07058824, 0.07058824, 1)
 shadow_size = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_koxoh"]
-bg_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+bg_color = Color(0.14117648, 0.22745098, 0.36862746, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
-shadow_color = Color(0.101960786, 0.07058824, 0.07058824, 1)
-shadow_size = 3
+shadow_color = Color(0.18431373, 0.30980393, 0.47843137, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hq7ig"]
-bg_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
-shadow_color = Color(0.101960786, 0.07058824, 0.07058824, 1)
-shadow_size = 6
+[sub_resource type="Gradient" id="Gradient_hq7ig"]
+colors = PackedColorArray(0.101960786, 0.18039216, 0.32156864, 1, 0.07450981, 0.12941177, 0.23921569, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tghox"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_size = 2
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tghox"]
+gradient = SubResource("Gradient_hq7ig")
+fill_from = Vector2(0.517094, 0)
+fill_to = Vector2(0.5940171, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ri1hm"]
+texture = SubResource("GradientTexture2D_tghox")
 
 [node name="InGameMenu" type="CanvasLayer" unique_id=266350271 node_paths=PackedStringArray("MenuActions", "MenuContents")]
 follow_viewport_enabled = true
@@ -68,11 +67,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(0, 680)
+theme_override_constants/separation = 0
 
 [node name="MenuSideBar" type="PanelContainer" parent="Control/VBoxContainer" unique_id=1914821157]
 z_index = 15
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_hq7ig")
+theme_override_styles/panel = SubResource("StyleBoxTexture_ri1hm")
 
 [node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/MenuSideBar" unique_id=779350230]
 layout_mode = 2
@@ -89,7 +89,7 @@ alignment = 1
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_tghox")
+theme_override_styles/panel = ExtResource("3_tghox")
 
 [node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/MapContainerAction" unique_id=992066464]
 layout_mode = 2
@@ -100,6 +100,7 @@ theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
 [node name="Map" type="TextureButton" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/MapContainerAction/MarginContainer" unique_id=1351967739]
+modulate = Color(0, 0, 1, 1)
 z_index = 16
 layout_mode = 2
 size_flags_horizontal = 4
@@ -111,7 +112,7 @@ texture_normal = ExtResource("3_u56nn")
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_tghox")
+theme_override_styles/panel = ExtResource("3_tghox")
 
 [node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/StatsContainerAction" unique_id=195022383]
 layout_mode = 2
@@ -133,7 +134,7 @@ texture_normal = ExtResource("4_7l3fx")
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_tghox")
+theme_override_styles/panel = ExtResource("3_tghox")
 
 [node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/SkillTreeContinerAction" unique_id=264603084]
 layout_mode = 2
@@ -155,7 +156,7 @@ texture_normal = ExtResource("4_ri1hm")
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_tghox")
+theme_override_styles/panel = ExtResource("3_tghox")
 
 [node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/MenuSideBar/MarginContainer/MenuActions/ExitContainerAction" unique_id=213071618]
 layout_mode = 2

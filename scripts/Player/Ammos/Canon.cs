@@ -3,7 +3,6 @@ using System;
 
 public partial class Canon : Marker2D
 {
-	private bool CanShoot = true;
 
 	private Timer ShootTimer;
 	private Line2D AimingLine;
@@ -17,6 +16,7 @@ public partial class Canon : Marker2D
 	public override void _Ready()
 	{
 		ShootTimer = GetNode<Timer>("BaseShotTimer");
+		ShootTimer.WaitTime = 0.25f;
 		AimingLine = GetNode<Line2D>("AimingLine");
 		AimingLine.Visible = false;
 
@@ -34,7 +34,6 @@ public partial class Canon : Marker2D
 		}
 	}
 
-	// 🔥 Set ammo from outside (Player/Loadout)
 	public void SetAmmo(AmmoData ammo)
 	{
 		PrimaryLoadOut = ammo;
@@ -94,14 +93,11 @@ public partial class Canon : Marker2D
 
 	public void OnBaseShoot(float chargeValue)
 	{
+		if (!ShootTimer.IsStopped())
+			return;
 		if (PrimaryLoadOut == null) return;
-
-		// 🔥 Polymorphism happens HERE
 		PrimaryLoadOut.OnShoot(this, chargeValue);
-
 		AimingLine.Visible = false;
-
-		CanShoot = false;
 		ShootTimer.Start();
 	}
 
@@ -111,25 +107,18 @@ public partial class Canon : Marker2D
 
 	public void FireCharged(ChargedAmmoData ammo, float chargeTime)
 	{
+		if (!ShootTimer.IsStopped())
+			return;
 		var projectile = ammo.ProjectileScene.Instantiate<ChargedShot>();
-
 		var player = GetParent<PlayerObject>();
-
 		projectile.GlobalPosition = player.GlobalPosition;
 		projectile.Rotation = player.Rotation;
-
 		float t = Mathf.Clamp(chargeTime / ammo.MaxChargeTime, 0f, 1f);
-
 		float baseDamage = Mathf.Lerp(ammo.MinDamage, ammo.MaxDamage, t);
-
 		float finalDamage =
 			baseDamage * PlayerStats.DamageMultiplier +
 			PlayerStats.FlatDamageBonus;
-
-
-		// OPTIONAL: if you want fully correct architecture
 		projectile.Setup(ammo, chargeTime, finalDamage);
-
 		GetTree().CurrentScene.AddChild(projectile);
 	}
 	public void FireInstant(InstantAmmoData ammo)
@@ -148,14 +137,6 @@ public partial class Canon : Marker2D
 		projectile.Setup(ammo, finalDamage);
 
 		GetTree().CurrentScene.AddChild(projectile);
-	}
-	// ================================
-	// 🔄 RESET
-	// ================================
-
-	public void CansShootAgain()
-	{
-		CanShoot = true;
 	}
 
 	public override void _ExitTree()

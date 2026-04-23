@@ -5,13 +5,15 @@ public partial class ToolTip : PanelContainer
 {
 
 	[Export]
-	Label text ; 
-	public void ShowTooltip(string text, Vector2 position)
+	Label Title ; 
+	
+	[Export]
+	Label Body ; 
+	public void ShowTooltip( string text , string body)
 	{
-		this.text.Text = text;
+		Title.Text = text;
+		Body.Text = body;
 		Visible = true;
-		GlobalPosition = position;
-
 	}
 
 	public void HideTooltip()

@@ -11,6 +11,7 @@ public partial class PlayerStats : Node
     public float RechargeDelayTimer;
     public bool IsBoosting;
 
+    public bool CanChargeAttack = false;
     // --- DERIVED STATS ---
     public float Speed;
     public float Acceleration;

@@ -3,25 +3,18 @@ using System;
 
 public partial class BottomLeftStatusHUD : Control
 {
+	[Export]
 	private HSlider HealthBar;
-	private HSlider ChargeBar;
+	[Export]
+
 	private HSlider BoostSlider;
-	private HSlider ExperienceSlider;
 	[Export]
 	private Label HealthLabel;
 	private float targetBoostValue = 100f;
-	private float targetCharge = 0f;
 
-	private Label ExperienceLabel;
 
 	public async override void _Ready()
 	{
-		HealthBar = GetNode<HSlider>("Box/HealthContainer/HealthBar");
-		ChargeBar = GetNode<HSlider>("Box/ChargedShootContainer/CannonCharge");
-		BoostSlider = GetNode<HSlider>("Box/EngineBoostContainer/EngineBoost");
-		ExperienceSlider = GetNode<HSlider>("Box/ExperienceContainer/ExperienceSlider");
-		ExperienceLabel = GetNode<Label>("Box/ExperienceContainer/ExperienceLabel");
-
 		await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 		ConnectToPlayer();
 	}
@@ -44,30 +37,20 @@ public partial class BottomLeftStatusHUD : Control
 		// ✔ EventBus
 		if (PlayerEventBus.Instance != null)
 		{
-			PlayerEventBus.Instance.ChargeUpdated += OnChargeUpdated;
 			PlayerEventBus.Instance.BoostChanged += OnBoostChanged;
-			PlayerEventBus.Instance.ExperienceUpdate += OnExperienceUpdate;
 		}
 	}
 
 	public override void _Process(double delta)
 	{
-		float dt = (float)delta;
-		if (ChargeBar != null)
-		{
-			ChargeBar.Value = Mathf.Lerp(
-				(float)ChargeBar.Value,
-				targetCharge,
-				150f * dt
-			);
-		}
+
 
 		if (BoostSlider != null)
 		{
 			BoostSlider.Value = Mathf.MoveToward(
 				(float)BoostSlider.Value,
 				targetBoostValue,
-				80f * dt
+				80f * delta
 			);
 		}
 	}
@@ -83,10 +66,6 @@ public partial class BottomLeftStatusHUD : Control
 		HealthLabel.Text = $"{current} / {max}";
 	}
 
-	private void OnChargeUpdated(float chargePercent)
-	{
-		targetCharge = chargePercent;
-	}
 
 	private void OnBoostChanged(float value, bool isCoolingDown)
 	{
@@ -98,7 +77,7 @@ public partial class BottomLeftStatusHUD : Control
 			? new Color(1f, 0.5f, 0.5f)
 			: new Color(0.5f, 1f, 1f);
 	}
-
+/*
 	public void OnExperienceUpdate(float CurrentExperience, float XpToNextLevel, int CurrentLevel, int SkillPoint)
 	{
 		if (!IsInstanceValid(ExperienceSlider) || !IsInstanceValid(ExperienceLabel))
@@ -109,7 +88,7 @@ public partial class BottomLeftStatusHUD : Control
 
 		ExperienceLabel.Text = $"Level {CurrentLevel} {CurrentExperience} / {XpToNextLevel}";
 	}
-
+*/
 	// ---------------- CLEANUP ----------------
 
 	public override void _ExitTree()
@@ -128,9 +107,7 @@ public partial class BottomLeftStatusHUD : Control
 		// 🔥 CRITICAL FIX: unsubscribe from EventBus
 		if (PlayerEventBus.Instance != null)
 		{
-			PlayerEventBus.Instance.ChargeUpdated -= OnChargeUpdated;
 			PlayerEventBus.Instance.BoostChanged -= OnBoostChanged;
-			PlayerEventBus.Instance.ExperienceUpdate -= OnExperienceUpdate;
 		}
 	}
 }

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cygabmyeikdok"]
 
-[ext_resource type="Script" path="res://scripts/General/Ammos/ChargedShot.cs" id="1_a6rur"]
+[ext_resource type="Script" uid="uid://b7snjsguehh3c" path="res://scripts/General/Ammos/ChargedShot.cs" id="1_a6rur"]
 [ext_resource type="Texture2D" uid="uid://c5utk07iirl0v" path="res://arts/Bullets/bullet_red.png" id="4_mpf4q"]
 
 [node name="BulletRed" type="Area2D" unique_id=1921236181]

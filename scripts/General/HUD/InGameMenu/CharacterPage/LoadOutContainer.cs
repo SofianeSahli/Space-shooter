@@ -1,35 +1,47 @@
 using Godot;
 using System;
 
-public partial class LoadOutContainer : VBoxContainer
+public partial class LoadOutContainer : PanelContainer
 {
 	[Export]
 	public bool IsPrimaryLoadOut;
 
 	private AmmoData ammoData;
 
-	Label NameLabel, DescriptionLabel, SpeedLabel, DamageLabel, ScaleLabel, UsageLabel;
-	TextureRect Icon;
+	[Export]
+	Label NameLabel, DescriptionLabel, SpeedLabel, DamageLabel, ScaleLabel, UsageLabel, Title;
+	[Export]
+	HoverablePanel ClickableArea;
 
 	public override void _Ready()
 	{
-		string CorePath = "Panel/MarginContainer/LoadOutStats/";
-
-		SpeedLabel = GetNode<Label>($"{CorePath}/Speed/PropValue");
-		DamageLabel = GetNode<Label>($"{CorePath}/Damage/PropValue");
-		ScaleLabel = GetNode<Label>($"{CorePath}/Scale/PropValue");
-		UsageLabel = GetNode<Label>($"{CorePath}/Usage/PropValue");
-		NameLabel = GetNode<Label>("Name");
-		DescriptionLabel = GetNode<Label>("Description");
-		Icon = GetNode<TextureRect>("Texture/TextureRect");
-
 		if (PlayerEventBus.Instance != null)
 		{
 			if (IsPrimaryLoadOut)
+			{
 				PlayerEventBus.Instance.PrimaryLoadOutChanged += LoadOutChanged;
+				Title.Text = "Primary Ammo Loadout";
+			}
 			else
+			{
 				PlayerEventBus.Instance.SecondaryLoadOutChanged += LoadOutChanged;
+				Title.Text = "Secondary Ammo Loadout";
+			}
 		}
+
+		var clickable = ClickableArea as HoverablePanel;
+
+		if (clickable != null)
+		{
+			clickable.Clicked += OnClicked;
+		}
+	}
+	private void OnClicked(HoverablePanel panel)
+	{
+		GD.Print("Clicked loadout panel");
+
+		// 🔥 your logic here
+		// open popup, change ammo, etc.
 	}
 
 	private void LoadOutChanged(AmmoData ammo)
@@ -40,12 +52,9 @@ public partial class LoadOutContainer : VBoxContainer
 
 		if (ammoData == null) return;
 
-		// 🔹 Common fields (BaseItemData)
 		NameLabel.Text = ammoData.Name;
 		DescriptionLabel.Text = ammoData.Description;
-		Icon.Texture = ammoData.Icon;
-
-		// 🔥 TYPE-BASED UI
+		ClickableArea.SetUpIcon(ammoData.Icon);
 		if (ammoData is ChargedAmmoData charged)
 		{
 			DamageLabel.Text = $"{charged.MinDamage:0.#} - {charged.MaxDamage:0.#}";

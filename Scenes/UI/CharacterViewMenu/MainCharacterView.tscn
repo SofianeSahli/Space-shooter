@@ -101,12 +101,10 @@ layout_mode = 2
 
 [node name="PrimaryLoadOut" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=406135050 instance=ExtResource("2_2ksa0")]
 layout_mode = 2
-size_flags_vertical = 2
 IsPrimaryLoadOut = true
 
 [node name="SecondaryLoadLout" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=687354802 instance=ExtResource("2_2ksa0")]
 layout_mode = 2
-size_flags_vertical = 2
 
 [node name="VSeparator2" type="VSeparator" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=580881317]
 layout_mode = 2
@@ -124,6 +122,8 @@ layout_mode = 2
 
 [node name="LoadOutContainers" type="HBoxContainer" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer" unique_id=1807142142 node_paths=PackedStringArray("LoadOutsContainers")]
 layout_mode = 2
+theme_override_constants/separation = 42
+alignment = 1
 script = ExtResource("5_7f5u0")
 LoadOutsContainers = [NodePath("CounterMeasures"), NodePath("CounterMeasures2"), NodePath("CounterMeasures3"), NodePath("CounterMeasures4")]
 SkillPopover = ExtResource("6_nk88h")

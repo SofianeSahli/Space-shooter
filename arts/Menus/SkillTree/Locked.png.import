@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dt03pqrdydmj4"
-path="res://.godot/imported/UnlockableAbility.png-6798197b6f771b036b722d9cf029526f.ctex"
+uid="uid://dj1ojdgtjkm42"
+path="res://.godot/imported/Locked.png-7f701779f2dcd690c1363a109d83db34.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arts/Menus/SkillTree/UnlockableAbility.png"
-dest_files=["res://.godot/imported/UnlockableAbility.png-6798197b6f771b036b722d9cf029526f.ctex"]
+source_file="res://arts/Menus/SkillTree/Locked.png"
+dest_files=["res://.godot/imported/Locked.png-7f701779f2dcd690c1363a109d83db34.ctex"]
 
 [params]
 

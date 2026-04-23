@@ -47,12 +47,19 @@ public partial class Controls : Node2D
 
 		if (Input.IsActionPressed("ui_accept"))
 		{
-			isCharging = true;
-			currentCharge += (float)delta;
-
-			float chargePercent = currentCharge / maxChargeTime;
-
-			PlayerEventBus.Instance?.EmitChargeUpdated(chargePercent);
+			if (PlayerStats.CanChargeAttack)
+			{
+				isCharging = true;
+				currentCharge += (float)delta;
+				float chargePercent = currentCharge / maxChargeTime;
+				PlayerEventBus.Instance?.EmitChargeUpdated(chargePercent);
+			}
+			else
+			{
+				isCharging = true;
+				PlayerEventBus.Instance?.EmitChargeUpdated(0f);
+				ReleaseAttack();
+			}
 		}
 
 		if (Input.IsActionJustReleased("ui_accept"))
@@ -93,17 +100,12 @@ public partial class Controls : Node2D
 		if (Player == null || IsDying) return;
 
 		float dt = (float)delta;
-
 		HandleBoost(dt);
-
 		Vector2 input = new Vector2(
 			Input.GetAxis("ui_left", "ui_right"),
 			Input.GetAxis("ui_down", "ui_up")
 		);
-
-
 		PlayerMotor.TickMovement(input, PlayerStats.IsBoosting, dt);
-
 		float speedRatio = Player.Velocity.Length() / PlayerStats.Speed;
 		PlayerEventBus.Instance?.EmitSpeedChanged(Mathf.Abs(speedRatio));
 	}

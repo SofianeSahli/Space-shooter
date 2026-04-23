@@ -4,7 +4,6 @@ using System;
 public partial class Hud : Control
 {
 	private ColorRect SpeedMeter;
-	private Label ScoreLabel;
 	private Label TimerLabel;
 	private Label AnouncementLabel;
 
@@ -13,12 +12,8 @@ public partial class Hud : Control
 	public override void _Ready()
 	{
 		SpeedMeter = GetNode<ColorRect>("BottomContainer/HBoxContainer/BottomCenterStatus/SpeedMeter");
-		ScoreLabel = GetNode<Label>("MarginContainer/HBoxContainer/ScoreLabel");
 		TimerLabel = GetNode<Label>("MarginContainer/HBoxContainer2/TimerLabel");
 		AnouncementLabel = GetNode<Label>("Anoucement");
-
-		if (GameManager.Instance != null)
-			GameManager.Instance.ScoreChanged += OnScoreUpdated;
 
 		if (PlayerEventBus.Instance != null)
 		{
@@ -39,11 +34,7 @@ public partial class Hud : Control
 			TimerLabel.Text = $"{minutes:00}:{seconds:00}";
 	}
 
-	private void OnScoreUpdated(int score)
-	{
-		if (!IsInstanceValid(ScoreLabel)) return;
-		ScoreLabel.Text = score.ToString();
-	}
+
 
 	public void OnSpeedChanged(float speedRatio)
 	{
@@ -64,13 +55,11 @@ public partial class Hud : Control
 	{
 		// ✔ GameManager cleanup
 		if (GameManager.Instance != null)
-			GameManager.Instance.ScoreChanged -= OnScoreUpdated;
 
-		// 🔥 CRITICAL: EventBus cleanup
-		if (PlayerEventBus.Instance != null)
-		{
-			PlayerEventBus.Instance.CurrentZoneChanged -= OnAnoucementChange;
-			PlayerEventBus.Instance.SpeedChanged -= OnSpeedChanged;
-		}
+			if (PlayerEventBus.Instance != null)
+			{
+				PlayerEventBus.Instance.CurrentZoneChanged -= OnAnoucementChange;
+				PlayerEventBus.Instance.SpeedChanged -= OnSpeedChanged;
+			}
 	}
 }

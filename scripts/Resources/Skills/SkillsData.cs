@@ -23,7 +23,8 @@ public enum StatType
     RotationSpeed,
     Armor,
     Regen,
-    CooldownReduction
+    CooldownReduction,
+    EnableChargedShot 
 }
 
 public enum SkillType

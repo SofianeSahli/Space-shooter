@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cf7jww8gtng3e"]
+
+[ext_resource type="StyleBox" uid="uid://dpkbsry5d2hvf" path="res://Styles/ItemEquipedSpriteContainer.tres" id="1_8mjlr"]
+[ext_resource type="Script" uid="uid://7vpxrsqdwpqg" path="res://scripts/General/Helpers/HoverablePanel.cs" id="2_gbo2h"]
+[ext_resource type="StyleBox" uid="uid://carn3pquqvrfs" path="res://Styles/ItemEquipedSpriteContainerHovered.tres" id="3_gbo2h"]
+[ext_resource type="Texture2D" uid="uid://4il378u8u4fr" path="res://arts/Menus/Icons/none.png" id="4_gbo2h"]
+
+[node name="ClickableArea" type="PanelContainer" unique_id=1409160584 node_paths=PackedStringArray("Icon")]
+custom_minimum_size = Vector2(75, 75)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_styles/panel = ExtResource("1_8mjlr")
+script = ExtResource("2_gbo2h")
+NormalStyle = ExtResource("1_8mjlr")
+HoveredStyle = ExtResource("3_gbo2h")
+Icon = NodePath("TextureRect")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=819030089]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_gbo2h")
+expand_mode = 2
+stretch_mode = 3

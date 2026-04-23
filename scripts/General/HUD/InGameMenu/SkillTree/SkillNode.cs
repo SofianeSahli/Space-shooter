@@ -1,60 +1,62 @@
 using Godot;
+using System;
 
 public partial class SkillNode : Node2D
 {
     public SkillNodeData SkillNodeData;
     private SkillTreeManager tree;
     private SkillTreeUI ui;
-    [Export]
-    public PanelContainer HoverablePanel;
-    [Export]
-    TextureRect Button;
-    [Export]
-    Label Label;
-    private ToolTip Tooltip;
-    [Export]
-    private StyleBoxTexture unlockedStyle;
-    [Export]
-    private StyleBoxTexture unlockableStyle;
-    [Export]
-    private StyleBoxTexture blockedStyle;
 
-    [Export]
-    private StyleBoxTexture unlockedStyleAbility;
-    [Export]
-    private StyleBoxTexture unlockableStyleAbility;
-    [Export]
-    private StyleBoxTexture blockedStyleAbility;
-    private bool IsShowingToolTip = false;
-    public void Init(SkillNodeData SkillNodeData, SkillTreeManager manager, SkillTreeUI treeUI, ToolTip toolTip)
+    [Export] public PanelContainer HoverablePanel;
+    [Export] public TextureRect Icon;
+
+    private ToolTip Tooltip;
+
+    [Export] private StyleBoxTexture unlockedStyle;
+    [Export] private StyleBoxTexture unlockableStyle;
+    [Export] private StyleBoxTexture blockedStyle;
+
+    [Export] private StyleBoxTexture unlockedStyleAbility;
+    [Export] private StyleBoxTexture unlockableStyleAbility;
+    [Export] private StyleBoxTexture blockedStyleAbility;
+
+    private bool isShowingToolTip = false;
+    private Tween tween;
+
+    public void Init(SkillNodeData data, SkillTreeManager manager, SkillTreeUI treeUI, ToolTip toolTip)
     {
-        Tooltip = toolTip;
-        this.SkillNodeData = SkillNodeData;
+        SkillNodeData = data;
         tree = manager;
         ui = treeUI;
-        Label.Text = SkillNodeData.Skill.Name;
-        HoverablePanel.GuiInput += Pressed;
+        Tooltip = toolTip;
 
-        Button.Texture = SkillNodeData.Skill.Icon;
-        UpdateState();
+        Icon.Texture = SkillNodeData.Skill.Icon;
+
+        HoverablePanel.GuiInput += OnGuiInput;
         HoverablePanel.MouseEntered += OnHoverEnter;
         HoverablePanel.MouseExited += OnHoverExit;
+
+        UpdateState();
     }
 
-    public void Pressed(InputEvent @event)
+    private void OnGuiInput(InputEvent @event)
     {
         if (@event is InputEventMouseButton mb &&
             mb.Pressed &&
             mb.ButtonIndex == MouseButton.Left)
         {
-            SkillNodeData.IsUnlocked = tree.Unlock(SkillNodeData);
+            bool unlocked = tree.Unlock(SkillNodeData);
+            SkillNodeData.IsUnlocked = unlocked;
+
             ui.RefreshAll();
+            UpdateState();
         }
     }
 
     public void UpdateState()
     {
-        var style = unlockedStyle;
+        StyleBoxTexture style;
+
         if (tree.IsUnlocked(SkillNodeData))
         {
             Modulate = Colors.White;
@@ -69,42 +71,43 @@ public partial class SkillNode : Node2D
         {
             Modulate = Colors.DarkGray;
             style = SkillNodeData.Skill.Ability != null ? blockedStyleAbility : blockedStyle;
-
         }
 
-        //Button.Disabled = !tree.CanUnlock(SkillNodeData);
         HoverablePanel.AddThemeStyleboxOverride("panel", style);
     }
-    public override void _Process(double delta)
-    {
-        if (IsShowingToolTip)
-        {
-            Tooltip.Position = GetGlobalMousePosition();
-        }
-    }
+
     private void OnHoverEnter()
     {
-        if (IsShowingToolTip)
-            return;
+        if (isShowingToolTip) return;
 
-        Vector2 pos = GetGlobalMousePosition();
-        Vector2 screen = GetViewportRect().Size;
+        isShowingToolTip = true;
+        Tooltip.ShowTooltip(
+            SkillNodeData.Skill.Name,
+            SkillNodeData.Skill.Description
+        );
 
-        if (pos.X + Tooltip.Size.X > screen.X)
-            pos.X -= Tooltip.Size.X;
-
-        if (pos.Y + Tooltip.Size.Y > screen.Y)
-            pos.Y -= Tooltip.Size.Y;
-        IsShowingToolTip = true;
-        Tooltip.ShowTooltip(SkillNodeData.Skill.Description, pos);
-
+        AnimateScale(new Vector2(1.08f, 1.08f));
     }
+
     private void OnHoverExit()
     {
-        if (!IsShowingToolTip)
-            return;
+        if (!isShowingToolTip) return;
 
+        isShowingToolTip = false;
         Tooltip.HideTooltip();
-        IsShowingToolTip = false;
+
+        AnimateScale(Vector2.One);
+    }
+
+    private void AnimateScale(Vector2 targetScale)
+    {
+        if (tween != null && tween.IsRunning())
+            tween.Kill();
+
+        tween = CreateTween();
+        tween.SetEase(Tween.EaseType.Out);
+        tween.SetTrans(Tween.TransitionType.Cubic);
+
+        tween.TweenProperty(this, "scale", targetScale, 0.25f);
     }
 }

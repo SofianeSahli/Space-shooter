@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5rmwt3n01qfj"
-path="res://.godot/imported/UnlockablePassive.png-72143017ae23a7b7e561057f3e872b1f.ctex"
+uid="uid://cl1ohoqi161qa"
+path="res://.godot/imported/UnLockablePassive.png-29c85411f461fb853a70992819a9f9d2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arts/Menus/SkillTree/UnlockablePassive.png"
-dest_files=["res://.godot/imported/UnlockablePassive.png-72143017ae23a7b7e561057f3e872b1f.ctex"]
+source_file="res://arts/Menus/SkillTree/UnLockablePassive.png"
+dest_files=["res://.godot/imported/UnLockablePassive.png-29c85411f461fb853a70992819a9f9d2.ctex"]
 
 [params]
 

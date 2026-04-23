@@ -387,7 +387,6 @@ position = Vector2(1.3333333, 120.00001)
 MaxHealth = 2500.0
 
 [node name="HitBox" type="Area2D" parent="." unique_id=845347213]
-visible = false
 collision_layer = 4
 
 [node name="HitboxCollider" type="CollisionPolygon2D" parent="HitBox" unique_id=1394195030]

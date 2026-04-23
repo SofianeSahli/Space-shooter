@@ -3,12 +3,37 @@
 [ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="1_8vcfy"]
 [ext_resource type="FontFile" uid="uid://bu5ipyv113ec8" path="res://arts/Fonts/CodexItalic-9Ma52.ttf" id="1_chfh5"]
 [ext_resource type="Script" uid="uid://cr5855bc7hy05" path="res://scripts/General/HUD/Hud.cs" id="2_npgtc"]
+[ext_resource type="StyleBox" uid="uid://b30kjx1souf3u" path="res://ObjectsSets/HUDStyles/HealthBars.tres" id="4_45mfi"]
 [ext_resource type="Shader" uid="uid://cbh3qfpytdi7n" path="res://Scenes/UI/Hud.gdshader" id="4_duido"]
 [ext_resource type="Shader" uid="uid://dgbij6ejdmyax" path="res://Shaders/Speed.gdshader" id="4_kdvds"]
 [ext_resource type="Script" uid="uid://d2fdirxuhac2l" path="res://scripts/General/HUD/BottomLeftStatusHUD.cs" id="4_npgtc"]
 [ext_resource type="Script" uid="uid://lbgqogvpfg8c" path="res://scripts/Player/Radar.cs" id="5_kdvds"]
 [ext_resource type="Script" uid="uid://cw4dvtrcyouw1" path="res://scripts/General/HUD/InGameMenu/SkillsBar.cs" id="5_xq4qh"]
 [ext_resource type="PackedScene" uid="uid://crcpfvua84o64" path="res://Scenes/UI/SkillSlotUI.tscn" id="6_xq4qh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_knqh6"]
+bg_color = Color(1, 0.23137255, 0.23137255, 1)
+corner_radius_top_right = 8
+expand_margin_top = 8.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_45mfi"]
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.94509804, 0.98039216, 0.93333334, 1)
+corner_radius_bottom_right = 8
+corner_detail = 11
+expand_margin_top = 8.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ituet"]
+bg_color = Color(0.09239706, 0.09239707, 0.092397, 1)
+border_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
+corner_radius_bottom_right = 12
+expand_margin_top = 8.0
+expand_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_npgtc"]
 content_margin_left = 8.0
@@ -20,23 +45,6 @@ corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xq4qh"]
-bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.94509804, 0.98039216, 0.93333334, 1)
-corner_detail = 11
-expand_margin_top = 8.0
-expand_margin_bottom = 8.0
-shadow_size = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_knqh6"]
-bg_color = Color(1, 0.23137255, 0.23137255, 1)
-expand_margin_top = 8.0
-expand_margin_bottom = 8.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_npgtc"]
 shader = ExtResource("4_kdvds")
@@ -72,6 +80,72 @@ grow_vertical = 2
 theme = ExtResource("1_8vcfy")
 script = ExtResource("2_npgtc")
 
+[node name="TopLeft" type="MarginContainer" parent="." unique_id=796130381 node_paths=PackedStringArray("HealthBar", "BoostSlider", "HealthLabel")]
+layout_mode = 1
+offset_right = 384.0
+offset_bottom = 169.0
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 0
+script = ExtResource("4_npgtc")
+HealthBar = NodePath("Box/HealthContainer/HealthBar")
+BoostSlider = NodePath("Box/EngineBoostContainer/EngineBoost")
+HealthLabel = NodePath("Box/HealthContainer/HealthBar/HealthLabel")
+
+[node name="Box" type="VBoxContainer" parent="TopLeft" unique_id=705609124]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HealthContainer" type="VBoxContainer" parent="TopLeft/Box" unique_id=1241375991]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="TopLeft/Box/HealthContainer" unique_id=790239126]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Health"
+
+[node name="HealthBar" type="HSlider" parent="TopLeft/Box/HealthContainer" unique_id=1794201103]
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("1_8vcfy")
+theme_override_styles/slider = ExtResource("4_45mfi")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_knqh6")
+value = 50.0
+
+[node name="HealthLabel" type="Label" parent="TopLeft/Box/HealthContainer/HealthBar" unique_id=535526533]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -10.5
+offset_right = 20.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "710 / 200"
+
+[node name="EngineBoostContainer" type="VBoxContainer" parent="TopLeft/Box" unique_id=432281]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 12
+
+[node name="EngineBoost" type="HSlider" parent="TopLeft/Box/EngineBoostContainer" unique_id=940715543]
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_45mfi")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_ituet")
+step = 0.1
+value = 100.0
+
+[node name="Label" type="Label" parent="TopLeft/Box/EngineBoostContainer" unique_id=1671703877]
+layout_mode = 2
+text = "Engin Boost"
+
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1295158929]
 layout_mode = 1
 anchors_preset = 1
@@ -102,29 +176,16 @@ autowrap_mode = 3
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2062677232]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -66.5
+offset_right = 66.5
 offset_bottom = 68.0
 grow_horizontal = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
-
-[node name="HBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1949578499]
-layout_mode = 2
-theme_override_constants/separation = -18
-
-[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1589902775]
-layout_mode = 2
-size_flags_horizontal = 0
-text = "Score
-"
-
-[node name="ScoreLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=956111802]
-layout_mode = 2
-size_flags_horizontal = 0
-theme_override_fonts/font = ExtResource("1_chfh5")
-text = "0"
 
 [node name="HBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=1578989668]
 layout_mode = 2
@@ -154,86 +215,6 @@ theme_override_constants/separation = 4
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
-
-[node name="BottomLeftStatus" type="MarginContainer" parent="BottomContainer/HBoxContainer" unique_id=796130381 node_paths=PackedStringArray("HealthLabel")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 8
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_bottom = 15
-script = ExtResource("4_npgtc")
-HealthLabel = NodePath("Box/HealthContainer/HealthBar/HealthLabel")
-
-[node name="Box" type="VBoxContainer" parent="BottomContainer/HBoxContainer/BottomLeftStatus" unique_id=705609124]
-layout_mode = 2
-
-[node name="HealthContainer" type="VBoxContainer" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box" unique_id=1241375991]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Label" type="Label" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box/HealthContainer" unique_id=790239126]
-layout_mode = 2
-size_flags_vertical = 0
-text = "Health"
-
-[node name="HealthBar" type="HSlider" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box/HealthContainer" unique_id=1794201103]
-layout_mode = 2
-size_flags_vertical = 8
-theme = ExtResource("1_8vcfy")
-theme_override_styles/slider = SubResource("StyleBoxFlat_xq4qh")
-theme_override_styles/grabber_area = SubResource("StyleBoxFlat_knqh6")
-value = 50.0
-
-[node name="HealthLabel" type="Label" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box/HealthContainer/HealthBar" unique_id=535526533]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -10.5
-offset_right = 20.0
-offset_bottom = 10.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "710 / 200"
-
-[node name="ChargedShootContainer" type="VBoxContainer" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box" unique_id=983806363]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box/ChargedShootContainer" unique_id=1473978680]
-layout_mode = 2
-text = "Charged Shot"
-
-[node name="CannonCharge" type="HSlider" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box/ChargedShootContainer" unique_id=1315101446]
-layout_mode = 2
-max_value = 1.0
-step = 0.1
-
-[node name="EngineBoostContainer" type="VBoxContainer" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box" unique_id=432281]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box/EngineBoostContainer" unique_id=1671703877]
-layout_mode = 2
-text = "Engin Boost"
-
-[node name="EngineBoost" type="HSlider" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box/EngineBoostContainer" unique_id=940715543]
-layout_mode = 2
-step = 0.1
-
-[node name="ExperienceContainer" type="VBoxContainer" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box" unique_id=2027147423]
-layout_mode = 2
-
-[node name="ExperienceLabel" type="Label" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box/ExperienceContainer" unique_id=432533112]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
-
-[node name="ExperienceSlider" type="HSlider" parent="BottomContainer/HBoxContainer/BottomLeftStatus/Box/ExperienceContainer" unique_id=201073962]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 8
 
 [node name="SkillsBar" type="HBoxContainer" parent="BottomContainer/HBoxContainer" unique_id=2101329008]
 layout_mode = 2
