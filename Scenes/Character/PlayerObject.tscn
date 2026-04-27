@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://briwwf8whrt5m" path="res://scripts/Resources/Ammos/ChargedAmmoData.cs" id="11_3vj3c"]
 [ext_resource type="Texture2D" uid="uid://bdebxmidhixod" path="res://arts/Explosion/02_explosion.png" id="11_5a1qa"]
 [ext_resource type="Texture2D" uid="uid://du160m1y5idjs" path="res://arts/Explosion/03_explosion.png" id="12_alcsi"]
+[ext_resource type="PackedScene" uid="uid://0o5v8tgl7nnp" path="res://ParticlesSystem/chargin_canon_particles.tscn" id="12_fbssk"]
 [ext_resource type="Texture2D" uid="uid://cajykxmfedivj" path="res://arts/Explosion/04_explosion.png" id="13_j205e"]
 [ext_resource type="Texture2D" uid="uid://db2w4kryhm4i8" path="res://arts/Explosion/05_explosion.png" id="14_p8vg2"]
 [ext_resource type="Texture2D" uid="uid://b3dqgqd3a8cgp" path="res://arts/Explosion/06_explosion.png" id="15_y4tio"]
@@ -170,6 +171,10 @@ points = PackedVector2Array(0, -0.20689678, 0, -36.206898)
 width = 0.3
 default_color = Color(0.66332674, 0, 0.08659714, 1)
 
+[node name="CharginCanonParticles" parent="Canon" unique_id=1478698683 instance=ExtResource("12_fbssk")]
+position = Vector2(0, -3.2068965)
+scale = Vector2(0.1, 0.1)
+
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1044933025]
 position = Vector2(-0.57471263, -0.57471263)
 polygon = PackedVector2Array(0.57471263, -10.425287, -2.4252872, -8.425287, -5.4252872, -1.4252874, -15.425287, 8.574713, -13.425287, 13.574713, -8.571428, 8.571428, -5.747126, 8.620689, -2.8735633, 8.620689, -1.4285713, 8.571428, 4.0229883, 8.620689, 5.172414, 8.620689, 14.574713, 12.574713, 14.574713, 7.5747128, 5.5747128, -1.4252874, 2.5747128, -9.425287)
@@ -179,15 +184,17 @@ position = Vector2(-0.57471263, 10.91954)
 
 [node name="BaseEngine" parent="EngineMarker" unique_id=1234698946 instance=ExtResource("7_5a1qa")]
 
-[node name="ControlNode" type="Node2D" parent="." unique_id=1570221039 node_paths=PackedStringArray("AbilitySystem", "PlayerStats", "PlayerMotor", "healthIndicator")]
+[node name="ControlNode" type="Node2D" parent="." unique_id=1570221039 node_paths=PackedStringArray("AbilitySystem", "PlayerStats", "PlayerMotor", "healthIndicator", "ChargingCannon")]
 script = ExtResource("1_dnrfy")
 AbilitySystem = NodePath("../AbilitySystem")
 PlayerStats = NodePath("../PlayerStats")
 PlayerMotor = NodePath("../Motors")
 healthIndicator = NodePath("../HealthIndicator")
+ChargingCannon = NodePath("../Canon/CharginCanonParticles")
 
 [node name="HealthIndicator" type="Node2D" parent="." unique_id=494965518]
 script = ExtResource("5_0cra0")
+MaxHealth = 100000.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=25205993]
 visible = false

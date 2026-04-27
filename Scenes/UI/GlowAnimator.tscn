@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cy58bfjwf6wb4"]
+
+[ext_resource type="Script" uid="uid://pdkxtsaiwqf4" path="res://scripts/General/Helpers/GlowAnimator.cs" id="1_hgwo8"]
+
+[node name="GlowAnimator" type="Node2D" unique_id=1608546034]
+script = ExtResource("1_hgwo8")

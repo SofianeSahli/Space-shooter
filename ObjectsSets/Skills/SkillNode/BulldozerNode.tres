@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillNodeData" format=3 uid="uid://b4hkbd1fdeul7"]
+
+[ext_resource type="Script" uid="uid://dcpyucy7jdida" path="res://scripts/Resources/Skills/SkillNodeData.cs" id="1_sjxfj"]
+[ext_resource type="Resource" uid="uid://d2iegx7kk4rbe" path="res://ObjectsSets/Skills/SkillNode/EnableChargedShot.tres" id="1_tyotb"]
+[ext_resource type="Resource" uid="uid://dwhp21h6lkjwl" path="res://ObjectsSets/Skills/Actives/BulldozerCounterMeasureSkillData.tres" id="3_4spne"]
+
+[resource]
+script = ExtResource("1_sjxfj")
+Skill = ExtResource("3_4spne")
+Requirements = Array[Object]([ExtResource("1_tyotb")])
+metadata/_custom_type_script = "uid://dcpyucy7jdida"

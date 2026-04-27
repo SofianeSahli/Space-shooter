@@ -16,41 +16,35 @@ public partial class AbilitySystem : Node2D
     {
         player = GetParent<PlayerObject>();
 
-        if (CounterMeasures != null && CounterMeasures.Length > 0)
+        if (CounterMeasures == null) return;
+
+        States = new CounterMeasureState[CounterMeasures.Length];
+
+        for (int i = 0; i < CounterMeasures.Length; i++)
         {
-            States = new CounterMeasureState[CounterMeasures.Length];
+            var data = CounterMeasures[i];
+            if (data == null) continue;
 
-            for (int i = 0; i < CounterMeasures.Length; i++)
-            {
-                var data = CounterMeasures[i];
-
-                if (data == null) continue;
-
-                if (!stateMap.TryGetValue(data, out var state))
-                {
-                    state = new CounterMeasureState(data);
-                    stateMap[data] = state;
-                }
-
-                States[i] = state;
-            }
+            States[i] = GetOrCreateState(data);
         }
+    }
+
+    private CounterMeasureState GetOrCreateState(SkillsData data)
+    {
+        if (stateMap.TryGetValue(data, out var existing))
+            return existing;
+
+        var state = new CounterMeasureState(data);
+        stateMap[data] = state;
+        return state;
     }
 
     public void SetCounterMeasure(int index, SkillsData newData)
     {
-        if (CounterMeasures == null)
-            return;
-
-        if (States == null || States.Length != CounterMeasures.Length)
-            States = new CounterMeasureState[CounterMeasures.Length];
-
-        if (index < 0 || index >= CounterMeasures.Length)
-            return;
-
+        if (CounterMeasures == null || States == null) return;
+        if (index < 0 || index >= CounterMeasures.Length) return;
         var currentData = CounterMeasures[index];
         int existingIndex = -1;
-
         for (int i = 0; i < CounterMeasures.Length; i++)
         {
             if (i != index && CounterMeasures[i] == newData)
@@ -64,31 +58,17 @@ public partial class AbilitySystem : Node2D
         {
             CounterMeasures[existingIndex] = currentData;
             CounterMeasures[index] = newData;
+
             var temp = States[index];
             States[index] = States[existingIndex];
             States[existingIndex] = temp;
+
         }
         else
         {
-            if (currentData != newData)
-            {
-                CounterMeasures[index] = newData;
+            CounterMeasures[index] = newData;
+            States[index] = newData != null ? GetOrCreateState(newData) : null;
 
-                if (newData != null)
-                {
-                    if (!stateMap.TryGetValue(newData, out var state))
-                    {
-                        state = new CounterMeasureState(newData);
-                        stateMap[newData] = state;
-                    }
-
-                    States[index] = state;
-                }
-                else
-                {
-                    States[index] = null;
-                }
-            }
         }
 
         PlayerEventBus.Instance.EmitCounterMeasureDataChanged();
@@ -98,7 +78,7 @@ public partial class AbilitySystem : Node2D
     {
         foreach (var state in stateMap.Values)
         {
-            state.Tick((float)delta);
+            state?.Tick((float)delta);
         }
     }
 
@@ -108,9 +88,7 @@ public partial class AbilitySystem : Node2D
             return;
 
         var state = States[index];
-
-        if (state == null)
-            return;
+        if (state == null) return;
 
         if (!state.IsReady)
         {
@@ -118,7 +96,12 @@ public partial class AbilitySystem : Node2D
             return;
         }
 
-        state.SkillsData.Ability.Activate(player);
+        // 🔥 SAFETY: ensure runtime stats exist
+        state.Stats ??= new RuntimeAbility(state.SkillsData.Ability);
+
+        // 🔥 USE MODIFIED STATS
+        state.SkillsData.Ability.Activate(player, state.Stats);
+
         state.Trigger();
     }
 }

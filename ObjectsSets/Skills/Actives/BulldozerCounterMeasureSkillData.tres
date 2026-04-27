@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://dwhp21h6lkjwl"]
+
+[ext_resource type="PackedScene" uid="uid://bpqogchqs53nm" path="res://Scenes/Character/Abilitites/Bulldozer.tscn" id="1_00dj5"]
+[ext_resource type="Script" uid="uid://b8ve3unyxg3sn" path="res://scripts/Resources/CounterMeasures/BuldozerCounterMeasure.cs" id="1_bqfl6"]
+[ext_resource type="Texture2D" uid="uid://7xwjyu84vbyk" path="res://arts/Abilities/Bulldozer/tile000.png" id="1_tc4x4"]
+[ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="1_vi513"]
+
+[sub_resource type="Resource" id="Resource_00dj5"]
+script = ExtResource("1_bqfl6")
+BulldozerScene = ExtResource("1_00dj5")
+Cooldown = 15.0
+Duration = 1.5
+Damage = 150.0
+metadata/_custom_type_script = "uid://b8ve3unyxg3sn"
+
+[resource]
+script = ExtResource("1_vi513")
+Ability = SubResource("Resource_00dj5")
+Modifiers = null
+Id = "BullDozer"
+Name = "Space Wiper"
+Icon = ExtResource("1_tc4x4")
+Description = "Activate a forward-facing force field that blocks your path and continuously damages enemies that pass through it."
+metadata/_custom_type_script = "uid://dfpt11c70hvfx"

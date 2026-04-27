@@ -5,8 +5,9 @@
 [ext_resource type="Resource" uid="uid://cnmjyib6eh7bs" path="res://ObjectsSets/Skills/Actives/BlinkCounterMeasureSkill.tres" id="2_45m60"]
 [ext_resource type="Resource" uid="uid://cum0h7cjchmx1" path="res://ObjectsSets/Skills/Passives/SpeedIncreasePassive.tres" id="3_8vokg"]
 [ext_resource type="Resource" uid="uid://dknnkh2t2lb0v" path="res://ObjectsSets/Skills/Passives/EnableChargedShot.tres" id="4_45m60"]
+[ext_resource type="Resource" uid="uid://dwhp21h6lkjwl" path="res://ObjectsSets/Skills/Actives/BulldozerCounterMeasureSkillData.tres" id="5_8vokg"]
 
 [resource]
 script = ExtResource("1_sgy7p")
-AllSkills = Array[Object]([ExtResource("1_ffm01"), ExtResource("2_45m60"), ExtResource("3_8vokg"), ExtResource("4_45m60")])
+AllSkills = Array[Object]([ExtResource("1_ffm01"), ExtResource("2_45m60"), ExtResource("3_8vokg"), ExtResource("4_45m60"), ExtResource("5_8vokg")])
 metadata/_custom_type_script = "uid://cu1slro2e7uuf"

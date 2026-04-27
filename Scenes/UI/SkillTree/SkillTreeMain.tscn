@@ -4,51 +4,15 @@
 [ext_resource type="Script" uid="uid://7o7xdnay5t1l" path="res://scripts/General/HUD/InGameMenu/SkillTree/SkillTreeGlobalStats.cs" id="1_w4gw4"]
 [ext_resource type="Script" uid="uid://bertbauuynf7o" path="res://scripts/General/HUD/InGameMenu/SkillTree/SkillTreeUI.cs" id="2_4lr2p"]
 [ext_resource type="StyleBox" uid="uid://cc3ksr8eallrj" path="res://Styles/BoxStyleContainer.tres" id="2_65cii"]
-[ext_resource type="Resource" uid="uid://cn0lhhp6wlf1w" path="res://ObjectsSets/Skills/SkillNode/HealthIncrease_1.tres" id="2_b7jce"]
-[ext_resource type="Script" uid="uid://cnd2mwjwghsi2" path="res://scripts/Resources/Skills/SkillButtonBinding.cs" id="3_l1545"]
 [ext_resource type="PackedScene" uid="uid://b647txpyelpiv" path="res://Scenes/UI/ToolTip.tscn" id="3_ni603"]
-[ext_resource type="Resource" uid="uid://dbtg63wu7segq" path="res://ObjectsSets/Skills/SkillNode/HealthIncrease_2.tres" id="4_77wfq"]
-[ext_resource type="Resource" uid="uid://dcvv27h1rwmvm" path="res://ObjectsSets/Skills/SkillNode/Blink.tres" id="5_77wfq"]
-[ext_resource type="Resource" uid="uid://c8pl23i5rgjwf" path="res://ObjectsSets/Skills/SkillNode/SpeedIncrease_1.tres" id="6_15frv"]
+[ext_resource type="Resource" uid="uid://bq13cqu8odexw" path="res://ObjectsSets/Skills/SkillPrefab/HealthIncreasePrefab1.tres" id="4_u3tds"]
+[ext_resource type="Resource" uid="uid://ba6t888woj77k" path="res://ObjectsSets/Skills/SkillPrefab/HealthIncreasePrefab2.tres" id="5_u3tds"]
 [ext_resource type="Texture2D" uid="uid://crormwj6fbhjv" path="res://arts/Rectangle 1.png" id="6_l1545"]
-[ext_resource type="Resource" uid="uid://cyrj7wa2hy7tw" path="res://ObjectsSets/Skills/SkillNode/AccelerationIncrease_1.tres" id="7_qqkwv"]
-[ext_resource type="Resource" uid="uid://d2iegx7kk4rbe" path="res://ObjectsSets/Skills/SkillNode/EnableChargedShot.tres" id="8_c5tra"]
-
-[sub_resource type="Resource" id="Resource_b7jce"]
-script = ExtResource("3_l1545")
-ButtonPath = NodePath("SkillsContainer/HealthIncrease1")
-SkillNodeData = ExtResource("2_b7jce")
-metadata/_custom_type_script = "uid://cnd2mwjwghsi2"
-
-[sub_resource type="Resource" id="Resource_l1545"]
-script = ExtResource("3_l1545")
-ButtonPath = NodePath("SkillsContainer/HealthIncrease2")
-SkillNodeData = ExtResource("4_77wfq")
-metadata/_custom_type_script = "uid://cnd2mwjwghsi2"
-
-[sub_resource type="Resource" id="Resource_15frv"]
-script = ExtResource("3_l1545")
-ButtonPath = NodePath("SkillsContainer/Blink")
-SkillNodeData = ExtResource("5_77wfq")
-metadata/_custom_type_script = "uid://cnd2mwjwghsi2"
-
-[sub_resource type="Resource" id="Resource_qqkwv"]
-script = ExtResource("3_l1545")
-ButtonPath = NodePath("SkillsContainer/SpeedFlatModifier")
-SkillNodeData = ExtResource("6_15frv")
-metadata/_custom_type_script = "uid://cnd2mwjwghsi2"
-
-[sub_resource type="Resource" id="Resource_c5tra"]
-script = ExtResource("3_l1545")
-ButtonPath = NodePath("SkillsContainer/AccelerationIncrease1")
-SkillNodeData = ExtResource("7_qqkwv")
-metadata/_custom_type_script = "uid://cnd2mwjwghsi2"
-
-[sub_resource type="Resource" id="Resource_w4gw4"]
-script = ExtResource("3_l1545")
-ButtonPath = NodePath("SkillsContainer/ChargedShot")
-SkillNodeData = ExtResource("8_c5tra")
-metadata/_custom_type_script = "uid://cnd2mwjwghsi2"
+[ext_resource type="Resource" uid="uid://c60maacvcbn15" path="res://ObjectsSets/Skills/SkillPrefab/BlinkPrefab.tres" id="6_u3tds"]
+[ext_resource type="Resource" uid="uid://d04wxvdyc6e1t" path="res://ObjectsSets/Skills/SkillPrefab/FlatSpeedIncreasePrefab1.tres" id="7_65cii"]
+[ext_resource type="Resource" uid="uid://cpsyubp5xtge1" path="res://ObjectsSets/Skills/SkillPrefab/AccelerationIncreasePrefab1.tres" id="8_u3tds"]
+[ext_resource type="Resource" uid="uid://djbiho56k78an" path="res://ObjectsSets/Skills/SkillPrefab/ChargedShotPrefab1.tres" id="9_l2hxr"]
+[ext_resource type="Resource" uid="uid://5iq25i6aofd1" path="res://ObjectsSets/Skills/SkillPrefab/BulldozerCounterMeasurePrefab.tres" id="10_tqwnh"]
 
 [node name="SkillTree" type="Control" unique_id=1577632638]
 layout_mode = 3
@@ -158,7 +122,7 @@ position = Vector2(934, 461)
 script = ExtResource("2_4lr2p")
 Camera2D = NodePath("Camera2D")
 LinesRoot = NodePath("Line2D")
-SkillButtons = Array[Object]([SubResource("Resource_b7jce"), SubResource("Resource_l1545"), SubResource("Resource_15frv"), SubResource("Resource_qqkwv"), SubResource("Resource_c5tra"), SubResource("Resource_w4gw4")])
+SkillButtons = Array[Object]([ExtResource("4_u3tds"), ExtResource("5_u3tds"), ExtResource("6_u3tds"), ExtResource("7_65cii"), ExtResource("8_u3tds"), ExtResource("9_l2hxr"), ExtResource("10_tqwnh")])
 ToolTip = NodePath("../../../ToolTip")
 
 [node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport/NodeLayer" unique_id=864375318]
@@ -184,6 +148,9 @@ position = Vector2(-157, -265)
 
 [node name="ChargedShot" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=344618298 instance=ExtResource("1_g6b2x")]
 position = Vector2(-245, 0)
+
+[node name="Bulldozer" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=294522692 instance=ExtResource("1_g6b2x")]
+position = Vector2(-456, 17)
 
 [node name="Parallax2D" type="Parallax2D" parent="SubViewportContainer/SubViewport/NodeLayer" unique_id=1257760947]
 show_behind_parent = true

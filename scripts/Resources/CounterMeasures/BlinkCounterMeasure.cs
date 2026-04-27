@@ -3,11 +3,11 @@ using Godot;
 [GlobalClass]
 public partial class BlinkCounterMeasure : CounterMeasureData
 {
-    [Export] public float Distance = 300f;
     [Export] public bool UseMouseDirection = true;
 
-    public override void Activate(CharacterBody2D owner)
+    public override void Activate(CharacterBody2D owner, RuntimeAbility stats)
     {
+        if (owner == null || stats == null) return;
 
         Vector2 direction;
 
@@ -18,17 +18,19 @@ public partial class BlinkCounterMeasure : CounterMeasureData
         }
         else
         {
-            direction = -owner.Transform.Y; // forward
+            direction = -owner.Transform.Y;
         }
 
-        Vector2 targetPosition = owner.GlobalPosition + direction * Distance;
+        // 🔥 USE MODIFIED DISTANCE
+        float distance = stats.Distance.GetValue();
 
-        (owner as PlayerObject).PerformBlink(targetPosition);
+        Vector2 targetPosition = owner.GlobalPosition + direction * distance;
+
+        (owner as PlayerObject)?.PerformBlink(targetPosition);
     }
-    
+
     public override void EmitStillOnCooldown()
     {
         EmitSignal(SignalName.StillOnCooldown);
     }
-
 }

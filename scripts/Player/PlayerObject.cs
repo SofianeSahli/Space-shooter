@@ -17,7 +17,7 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 
 	private ShaderMaterial blinkMaterial;
 
-	private HealthIndicator HealthIndicator;
+	private HealthIndicator HealthManager;
 
 	public override void _Ready()
 	{
@@ -28,7 +28,7 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 		AnimatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		CollisionPolygon = GetNode<CollisionPolygon2D>("CollisionPolygon2D");
 		blinkMaterial = PlayerSprite.Material as ShaderMaterial;
-		HealthIndicator = DamageableHelper.Setup(this, OnShouldDie, OnTookDamage);
+		HealthManager = DamageableHelper.Setup(this, OnShouldDie, OnTookDamage);
 
 		if (AnimatedSprite != null)
 			AnimatedSprite.AnimationFinished += OnAnimationFinished;
@@ -135,4 +135,9 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 	{
 		GD.Print("Blink flash!");
 	}
+
+	    public void OnApplyDamage(float Damage)
+    {
+        HealthManager.ApplyDamage(-Damage);
+    }
 }

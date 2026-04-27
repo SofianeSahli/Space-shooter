@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://bkfa7u4pn173w" path="res://Scenes/UI/InGameMenu.tscn" id="8_86mp4"]
 [ext_resource type="PackedScene" uid="uid://bqhx50sd653iu" path="res://Scenes/UI/Hud.tscn" id="8_vhmom"]
 [ext_resource type="PackedScene" uid="uid://dgpgbmfb4sjcw" path="res://Scenes/Parallax.tscn" id="9_86mp4"]
-[ext_resource type="PackedScene" uid="uid://jowcyjreyhgg" path="res://Scenes/Ennemies/Asteroid.tscn" id="9_ufbp1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fcarx"]
 content_margin_left = 4.0
@@ -94,7 +93,7 @@ corner_radius_bottom_right = 150
 corner_radius_bottom_left = 150
 corner_detail = 5
 
-[sub_resource type="Theme" id="Theme_0ieg5"]
+[sub_resource type="Theme" id="Theme_vhmom"]
 resource_local_to_scene = true
 default_font = ExtResource("4_ufbp1")
 Button/colors/font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
@@ -131,7 +130,21 @@ HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_knfki")
 HSlider/styles/slider = null
 Panel/styles/panel = SubResource("StyleBoxFlat_2nxiq")
 
+[sub_resource type="Environment" id="Environment_vhmom"]
+background_mode = 3
+background_energy_multiplier = 2.0
+glow_enabled = true
+glow_levels/1 = 2.0
+glow_levels/2 = 2.0
+glow_levels/3 = 2.0
+glow_levels/4 = 2.0
+glow_levels/5 = 2.0
+glow_levels/6 = 2.0
+glow_levels/7 = 2.0
+glow_intensity = 0.5
+
 [node name="RootLevel" type="Node2D" unique_id=1689617371]
+top_level = true
 
 [node name="Sprite2D" type="ColorRect" parent="." unique_id=1807483024]
 offset_left = -5000.0
@@ -145,20 +158,18 @@ color = Color(0.37100083, 0.501479, 0.25678688, 1)
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1342020954]
 
 [node name="Control" parent="HudLayer" unique_id=1141076350 instance=ExtResource("8_vhmom")]
-theme = SubResource("Theme_0ieg5")
+theme = SubResource("Theme_vhmom")
 
 [node name="MeteorFallsArea" parent="." unique_id=198403118 instance=ExtResource("7_cvavm")]
 position = Vector2(439, -811)
 
 [node name="Map" parent="." unique_id=266350271 instance=ExtResource("8_86mp4")]
-visible = false
 follow_viewport_enabled = false
 
 [node name="PlayerObject" parent="." unique_id=833827351 instance=ExtResource("1_pkd3b")]
-position = Vector2(1071, 933)
+position = Vector2(3627, 1290)
 
 [node name="Camera2D" type="Camera2D" parent="PlayerObject" unique_id=211750514]
-position = Vector2(-962, -2083)
 scale = Vector2(4.9999995, 4.9999995)
 process_callback = 0
 limit_smoothed = true
@@ -168,8 +179,5 @@ editor_draw_limits = true
 editor_draw_drag_margin = true
 script = ExtResource("7_vhmom")
 
-[node name="AsteroidSmall" parent="." unique_id=2038348368 instance=ExtResource("9_ufbp1")]
-position = Vector2(1064, 841)
-scale = Vector2(0.3909554, 0.16063564)
-MaxSpeed = 0.0
-MinSpeed = 0.0
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1487283308]
+environment = SubResource("Environment_vhmom")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SkillButtonBinding" format=3 uid="uid://cpsyubp5xtge1"]
+
+[ext_resource type="Resource" uid="uid://cyrj7wa2hy7tw" path="res://ObjectsSets/Skills/SkillNode/AccelerationIncrease_1.tres" id="1_h3pb1"]
+[ext_resource type="Script" uid="uid://cnd2mwjwghsi2" path="res://scripts/Resources/Skills/SkillButtonBinding.cs" id="2_y8mpy"]
+
+[resource]
+script = ExtResource("2_y8mpy")
+ButtonPath = NodePath("SkillsContainer/AccelerationIncrease1")
+SkillNodeData = ExtResource("1_h3pb1")
+metadata/_custom_type_script = "uid://cnd2mwjwghsi2"

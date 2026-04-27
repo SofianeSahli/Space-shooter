@@ -32,8 +32,10 @@ public partial class SkillTreeUI : Node2D
 
 		tree = player.GetNode<SkillTreeManager>("SkillTreeManager");
 		BindButtons();
+		LayoutRadialPoE(240);   // 👈 ADD THIS
 		CreateConnections();
-		RefreshAll();
+		RefreshAll();   // 👈 ADD THIS
+
 	}
 
 	public override void _Input(InputEvent e)
@@ -176,6 +178,171 @@ public partial class SkillTreeUI : Node2D
 			return Available;
 		}
 		return Locked;
+	}
+	private Dictionary<SkillNodeData, int> ComputeLevels()
+	{
+		var levels = new Dictionary<SkillNodeData, int>();
+		var queue = new Queue<SkillNodeData>();
+
+		// Step 1: roots (no requirements)
+		foreach (var node in buttons.Keys)
+		{
+			if (node.Requirements == null || node.Requirements.Count == 0)
+			{
+				levels[node] = 0;
+				queue.Enqueue(node);
+			}
+		}
+
+		// Step 2: BFS
+		while (queue.Count > 0)
+		{
+			var current = queue.Dequeue();
+			int currentLevel = levels[current];
+
+			foreach (var node in buttons.Keys)
+			{
+				if (node.Requirements == null) continue;
+
+				if (node.Requirements.Contains(current))
+				{
+					int newLevel = currentLevel + 1;
+
+					if (!levels.ContainsKey(node) || levels[node] < newLevel)
+					{
+						levels[node] = newLevel;
+						queue.Enqueue(node);
+					}
+				}
+			}
+		}
+
+		return levels;
+	}
+
+	public void LayoutRadialPoE(float radiusStep = 240f, int iterations = 6)
+	{
+		var nodes = buttons.Keys.ToList();
+
+		// -----------------------------
+		// STEP 1: INITIAL ANGLES
+		// -----------------------------
+		var angle = new Dictionary<SkillNodeData, float>();
+
+		float step = Mathf.Tau / Mathf.Max(1, nodes.Count);
+
+		for (int i = 0; i < nodes.Count; i++)
+		{
+			angle[nodes[i]] = i * step;
+		}
+
+		// -----------------------------
+		// STEP 2: BUILD GRAPH (BIDIRECTIONAL)
+		// -----------------------------
+		var neighbors = new Dictionary<SkillNodeData, List<SkillNodeData>>();
+
+		foreach (var node in nodes)
+		{
+			if (!neighbors.ContainsKey(node))
+				neighbors[node] = new List<SkillNodeData>();
+
+			if (node.Requirements == null) continue;
+
+			foreach (var req in node.Requirements)
+			{
+				if (!neighbors.ContainsKey(req))
+					neighbors[req] = new List<SkillNodeData>();
+
+				neighbors[node].Add(req);
+				neighbors[req].Add(node); // IMPORTANT for PoE-style layout
+			}
+		}
+
+		// -----------------------------
+		// STEP 3: ITERATIVE RELAXATION
+		// -----------------------------
+		for (int iter = 0; iter < iterations; iter++)
+		{
+			foreach (var node in nodes)
+			{
+				if (!neighbors.ContainsKey(node))
+					continue;
+
+				float sumX = 0;
+				float sumY = 0;
+				int count = 0;
+
+				foreach (var n in neighbors[node])
+				{
+					if (!angle.ContainsKey(n)) continue;
+
+					float a = angle[n];
+					sumX += Mathf.Cos(a);
+					sumY += Mathf.Sin(a);
+					count++;
+				}
+
+				if (count == 0)
+					continue;
+
+				float avg = Mathf.Atan2(sumY, sumX);
+
+				// smoothing (VERY IMPORTANT for stability)
+				angle[node] = Mathf.LerpAngle(angle[node], avg, 0.35f);
+			}
+		}
+
+		// -----------------------------
+		// STEP 4: ASSIGN RADIAL POSITIONS
+		// -----------------------------
+		foreach (var node in nodes)
+		{
+			int depth = ComputeDepth(node); // PoE uses radial depth, not tree level
+
+			float a = angle[node];
+
+			Vector2 pos = new Vector2(
+				Mathf.Cos(a),
+				Mathf.Sin(a)
+			) * (depth * radiusStep);
+
+			buttons[node].Position = pos;
+		}
+
+		UpdateConnections();
+	}
+	private int ComputeDepth(SkillNodeData node)
+	{
+		var visited = new HashSet<SkillNodeData>();
+		var queue = new Queue<(SkillNodeData node, int depth)>();
+
+		queue.Enqueue((node, 0));
+
+		int min = int.MaxValue;
+
+		while (queue.Count > 0)
+		{
+			var (current, depth) = queue.Dequeue();
+
+			if (visited.Contains(current))
+				continue;
+
+			visited.Add(current);
+
+			if (current.Requirements == null || current.Requirements.Count == 0)
+			{
+				min = Mathf.Min(min, depth);
+			}
+			else
+			{
+				foreach (var req in current.Requirements)
+				{
+					queue.Enqueue((req, depth + 1));
+				}
+			}
+		}
+
+		return min == int.MaxValue ? 0 : min;
 	}
 	public void RefreshAll()
 	{

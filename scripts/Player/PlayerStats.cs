@@ -23,7 +23,7 @@ public partial class PlayerStats : Node
     public float DepletionRate;
     public float RechargeDelay;
     public float BoostAccelerationModifier;
-    public float MaxHealth = 100f;
+    public float MaxHealth = 1000000f;
     public float FlatDamageBonus = 0f;
     public float DamageMultiplier = 1f;
     public void Initialize(EngineData data)

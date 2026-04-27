@@ -181,4 +181,9 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
 
         ExperienceSytem.AddExperience(ExperienceReward);
     }
+
+    public void OnApplyDamage(float Damage)
+    {
+        HealthManager.ApplyDamage(-Damage);
+    }
 }

@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Asteroids : Area2D
+public partial class Asteroids : Area2D, IDamageable
 {
 
 	float Score = 50f;
@@ -17,7 +17,8 @@ public partial class Asteroids : Area2D
 	private AnimatedSprite2D Animator;
 	private CollisionPolygon2D Collider;
 	private bool isDying = false;
-
+	[Export]
+	private HealthIndicator healthIndicator;
 	public override void _Ready()
 	{
 		var camera = GetViewport().GetCamera2D();
@@ -47,6 +48,7 @@ public partial class Asteroids : Area2D
 		Animator.AnimationFinished += OnAnimationFinished;
 		Animator.Play("Explosion");
 		Animator.Stop();
+		healthIndicator.Died += ShouldDie;
 	}
 
 	public override void _Process(double delta)
@@ -60,19 +62,12 @@ public partial class Asteroids : Area2D
 	{
 		if (isDying) return;
 
-		Node target = body;
 
-		// 🔥 climb up until we find something with HealthIndicator
-		while (target != null && target.GetNodeOrNull<HealthIndicator>("HealthIndicator") == null)
+		if (body is IDamageable dmg)
 		{
-			target = target.GetParent();
+			dmg.OnApplyDamage(ImpactDamage);
 		}
 
-		if (target == null) return;
-
-		HealthIndicator health = target.GetNode<HealthIndicator>("HealthIndicator");
-
-		health.ApplyDamage(-ImpactDamage);
 
 		ShouldDie();
 	}
@@ -104,5 +99,20 @@ public partial class Asteroids : Area2D
 		Animator.AnimationFinished -= OnAnimationFinished;
 	}
 
+	public void OnShouldDie()
+	{
+		ShouldDie();
+	}
+
+	public void OnTookDamage(float CurrentHeal, float MaxHealth)
+	{
+		TookDamage();
+	}
+
+	public void OnApplyDamage(float Damage)
+	{
+		healthIndicator.ApplyDamage(Damage);
+		TookDamage();
+	}
 
 }

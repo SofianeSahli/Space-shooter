@@ -12,8 +12,10 @@
 texture = ExtResource("1_8rgmj")
 
 [node name="ScrollContainer" type="ScrollContainer" unique_id=1064654430]
-offset_right = 1071.0
+offset_right = 1282.0
 offset_bottom = 683.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="CharacterOverview" type="PanelContainer" parent="." unique_id=497690480]
 clip_contents = true
@@ -88,13 +90,13 @@ size_flags_vertical = 0
 
 [node name="CharacterOverViewContainer" type="HBoxContainer" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview" unique_id=173025372]
 layout_mode = 2
-size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/separation = 17
 alignment = 1
 
 [node name="PanelContainer" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=652119442 instance=ExtResource("4_8rgmj")]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="VSeparator" type="VSeparator" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=1805316622]
 layout_mode = 2

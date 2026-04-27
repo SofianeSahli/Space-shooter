@@ -18,6 +18,7 @@ public partial class Controls : Node2D
 	[Export] PlayerStats PlayerStats;
 	[Export] PlayerMotor PlayerMotor;
 	[Export] HealthIndicator healthIndicator;
+	[Export] GpuParticles2D ChargingCannon;
 	public override void _Ready()
 	{
 		Player = GetParent<PlayerObject>();
@@ -31,16 +32,16 @@ public partial class Controls : Node2D
 			IsDying = true;
 		};
 		AbilityActions = new string[AbilityCount];
-		PlayerEventBus.Instance.MaxHealthChanged += (float MaxHealth) =>
-		{
-			healthIndicator.MaxHealthUpdated(MaxHealth);
-		};
+		PlayerEventBus.Instance.MaxHealthChanged += MaxHealthChanged;
 		for (int i = 0; i < AbilityCount; i++)
 			AbilityActions[i] = $"Ability_{i + 1}";
 		CallDeferred(nameof(EmitEngineReady));
 	}
 	// ------------------- CHARGE SYSTEM -------------------
-
+	public void MaxHealthChanged(float MaxHealth)
+	{
+		healthIndicator.MaxHealthUpdated(MaxHealth);
+	}
 	public override void _Process(double delta)
 	{
 		if (Player == null || IsDying) return;
@@ -74,6 +75,8 @@ public partial class Controls : Node2D
 				AbilitySystem.Use(i);
 			}
 		}
+		ChargingCannon.Visible = isCharging;
+
 	}
 
 	private void EmitEngineReady()
@@ -135,5 +138,11 @@ public partial class Controls : Node2D
 		PlayerEventBus.Instance?.EmitBoostChanged(value, cooling);
 	}
 
+	public override void _ExitTree()
+	{
+		base._ExitTree();
+		PlayerEventBus.Instance.MaxHealthChanged -= MaxHealthChanged;
+
+	}
 
 }

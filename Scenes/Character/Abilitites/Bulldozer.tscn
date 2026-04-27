@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bpqogchqs53nm"]
+
+[ext_resource type="Texture2D" uid="uid://7xwjyu84vbyk" path="res://arts/Abilities/Bulldozer/tile000.png" id="1_1gw5f"]
+[ext_resource type="Script" uid="uid://cs5rujtj0vxou" path="res://scripts/Abilities/BulldozerScene.cs" id="1_3kqqa"]
+[ext_resource type="Texture2D" uid="uid://dwyh0y7k0k01k" path="res://arts/Abilities/Bulldozer/tile001.png" id="2_3kqqa"]
+[ext_resource type="Shader" uid="uid://ct0p7xkem84kn" path="res://Shaders/GlowShader.gdshader" id="2_wrgeb"]
+[ext_resource type="Texture2D" uid="uid://de0tsay7qq08p" path="res://arts/Abilities/Bulldozer/tile002.png" id="3_wrgeb"]
+[ext_resource type="Texture2D" uid="uid://d3c3cl6o0hpsh" path="res://arts/Abilities/Bulldozer/tile003.png" id="4_frcfq"]
+[ext_resource type="Texture2D" uid="uid://blsii850cveel" path="res://arts/Abilities/Bulldozer/tile004.png" id="5_gfjbn"]
+[ext_resource type="Texture2D" uid="uid://d1jpe24ymh50t" path="res://arts/Abilities/Bulldozer/tile005.png" id="6_6kffb"]
+[ext_resource type="PackedScene" uid="uid://cy58bfjwf6wb4" path="res://Scenes/UI/GlowAnimator.tscn" id="9_frcfq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_frcfq"]
+shader = ExtResource("2_wrgeb")
+shader_parameter/glow_color = Color(0.2, 0.8, 1, 1)
+shader_parameter/speed = 200.0
+shader_parameter/intensity = 0.5
+shader_parameter/threshold = 0.2
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gwyal"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1gw5f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_3kqqa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wrgeb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_frcfq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gfjbn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_6kffb")
+}],
+"loop": true,
+"name": &"Default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gw5f"]
+size = Vector2(49, 27)
+
+[node name="Bulldozer" type="Area2D" unique_id=1281780893 node_paths=PackedStringArray("sprite2D")]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("1_3kqqa")
+sprite2D = NodePath("Animator")
+
+[node name="Animator" type="AnimatedSprite2D" parent="." unique_id=1895691757]
+modulate = Color(1.194, 0.596, 0.435, 1)
+material = SubResource("ShaderMaterial_frcfq")
+position = Vector2(-6, -6)
+sprite_frames = SubResource("SpriteFrames_gwyal")
+animation = &"Default"
+autoplay = "Default"
+frame_progress = 0.93490285
+speed_scale = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1383364067]
+position = Vector2(-5.5, -7.5)
+shape = SubResource("RectangleShape2D_1gw5f")
+debug_color = Color(7.797182e-06, 0.61021966, 0.7137716, 0.41960785)
+
+[node name="GlowAnimator" parent="." unique_id=900867814 node_paths=PackedStringArray("Target") instance=ExtResource("9_frcfq")]
+visible = false
+Target = NodePath("../Animator")
+Mode = 2
+Speed = 200.0
+MinStrength = 0.5
+MaxStrength = 1.9
+Threshold = 0.25

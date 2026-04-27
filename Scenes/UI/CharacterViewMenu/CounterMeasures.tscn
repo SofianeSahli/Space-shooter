@@ -5,15 +5,19 @@
 [ext_resource type="Texture2D" uid="uid://4il378u8u4fr" path="res://arts/Menus/Icons/none.png" id="2_rxxlh"]
 [ext_resource type="PackedScene" uid="uid://cf7jww8gtng3e" path="res://Scenes/UI/Widgets/HoverablePanel.tscn" id="4_sqdon"]
 
-[node name="PanelContainer" type="PanelContainer" unique_id=869827172 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "CooldownLabel", "ClickArea")]
+[node name="PanelContainer" type="PanelContainer" unique_id=869827172 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "CooldownBox", "DamageBox", "DurationBox", "DistanceBox", "ClickArea")]
 offset_top = 215.0
 offset_right = 212.0
 offset_bottom = 215.0
+size_flags_vertical = 3
 theme_override_styles/panel = ExtResource("1_1f8ju")
 script = ExtResource("1_rxxlh")
 NameLabel = NodePath("MarginContainer/CounterMeasures/CounterMeasuresLoadout/Name")
 DescriptionLabel = NodePath("MarginContainer/CounterMeasures/CounterMeasuresLoadout/Description")
-CooldownLabel = NodePath("MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Cooldown/PropValue")
+CooldownBox = NodePath("MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Cooldown")
+DamageBox = NodePath("MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Damage")
+DurationBox = NodePath("MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Duration")
+DistanceBox = NodePath("MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Distance")
 DefaultIcon = ExtResource("2_rxxlh")
 ClickArea = NodePath("MarginContainer/CounterMeasures/CounterMeasuresLoadout/ClickableArea")
 
@@ -47,9 +51,11 @@ theme_override_colors/font_color = Color(1, 1, 1, 0.7058824)
 text = "Counter Measure Loadout"
 
 [node name="Description" type="Label" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout" unique_id=1568448593]
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "dzadazdazdazd"
+autowrap_mode = 3
 
 [node name="ClickableArea" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout" unique_id=1409160584 instance=ExtResource("4_sqdon")]
 layout_mode = 2
@@ -58,13 +64,14 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Cooldown" type="HBoxContainer" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats" unique_id=1695344158]
+visible = false
 layout_mode = 2
 
 [node name="PropName" type="Label" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Cooldown" unique_id=573619812]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
 theme_override_font_sizes/font_size = 13
-text = "Speed :"
+text = "Cooldown :"
 
 [node name="PropValue" type="Label" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Cooldown" unique_id=102621048]
 layout_mode = 2
@@ -73,16 +80,51 @@ theme_override_font_sizes/font_size = 14
 text = "200 m/s"
 horizontal_alignment = 2
 
-[node name="Damage" type="HBoxContainer" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats" unique_id=767290933]
+[node name="Duration" type="HBoxContainer" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats" unique_id=767290933]
+visible = false
 layout_mode = 2
 
-[node name="PropName" type="Label" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Damage" unique_id=1134806953]
+[node name="PropName" type="Label" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Duration" unique_id=1134806953]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
 theme_override_font_sizes/font_size = 13
-text = "Speed :"
+text = "Duration :"
 
-[node name="PropValue" type="Label" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Damage" unique_id=436532268]
+[node name="PropValue" type="Label" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Duration" unique_id=436532268]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Damage" type="HBoxContainer" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats" unique_id=76754769]
+visible = false
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Damage" unique_id=79759210]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Damage :"
+
+[node name="PropValue" type="Label" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Damage" unique_id=2044395555]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "200 m/s"
+horizontal_alignment = 2
+
+[node name="Distance" type="HBoxContainer" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats" unique_id=694869713]
+visible = false
+layout_mode = 2
+
+[node name="PropName" type="Label" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Distance" unique_id=1922374911]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
+theme_override_font_sizes/font_size = 13
+text = "Distance :"
+
+[node name="PropValue" type="Label" parent="MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Distance" unique_id=1285874732]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 14

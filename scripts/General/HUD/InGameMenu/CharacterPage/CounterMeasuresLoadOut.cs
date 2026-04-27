@@ -5,7 +5,10 @@ public partial class CounterMeasuresLoadOut : PanelContainer
 {
 
 	[Export]
-	Label NameLabel, DescriptionLabel, CooldownLabel;
+	Label NameLabel, DescriptionLabel;
+	[Export]
+	HBoxContainer CooldownBox, DamageBox, DurationBox, DistanceBox;
+
 	[Export]
 	private Texture2D DefaultIcon;
 	public SkillsData CounterMeasureData;
@@ -57,11 +60,35 @@ public partial class CounterMeasuresLoadOut : PanelContainer
 	private void SetUpUi()
 	{
 		if (CounterMeasureData == null) return;
+
 		NameLabel.Text = CounterMeasureData.Name;
 		DescriptionLabel.Text = CounterMeasureData.Description;
-		CooldownLabel.Text = CounterMeasureData.Ability.Cooldown.ToString() + "s";		
+
+		var ability = CounterMeasureData.Ability;
+
+		SetStatBox(CooldownBox, ability?.Cooldown, "s");
+		SetStatBox(DamageBox, ability?.Damage, "");
+		SetStatBox(DurationBox, ability?.Duration, "s");
+		SetStatBox(DistanceBox, ability?.Distance, "");
+
 		ClickArea.SetUpIcon(CounterMeasureData.Icon);
 	}
+	private void SetStatBox(HBoxContainer box, float? value, string suffix)
+	{
+		if (box == null) return;
 
+		// find label inside the box
+		var label = box.GetNodeOrNull<Label>("PropValue");
+		if (label == null) return;
 
+		if (value.HasValue && value.Value > 0f)
+		{
+			label.Text = value.Value.ToString("0.##") + suffix;
+			box.Visible = true;
+		}
+		else
+		{
+			box.Visible = false;
+		}
+	}
 }

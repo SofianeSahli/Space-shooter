@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BuldozerCounterMeasure" format=3 uid="uid://bfcf64qehgemu"]
+
+[ext_resource type="PackedScene" uid="uid://bpqogchqs53nm" path="res://Scenes/Character/Abilitites/Bulldozer.tscn" id="1_1pa30"]
+[ext_resource type="Script" uid="uid://b8ve3unyxg3sn" path="res://scripts/Resources/CounterMeasures/BuldozerCounterMeasure.cs" id="2_amxeq"]
+
+[resource]
+script = ExtResource("2_amxeq")
+BulldozerScene = ExtResource("1_1pa30")
+Cooldown = 20.0
+Duration = 1.5
+Damage = 200.0
+metadata/_custom_type_script = "uid://b8ve3unyxg3sn"

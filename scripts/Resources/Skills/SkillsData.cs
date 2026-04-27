@@ -24,7 +24,11 @@ public enum StatType
     Armor,
     Regen,
     CooldownReduction,
-    EnableChargedShot 
+    EnableChargedShot,
+    Damage,
+    Cooldown,
+    Duration,
+    Range
 }
 
 public enum SkillType
@@ -35,5 +39,7 @@ public enum SkillType
 public enum ModifierType
 {
     Flat,
+    PercentAdd,
+    PercentMult,
     Percent
 }

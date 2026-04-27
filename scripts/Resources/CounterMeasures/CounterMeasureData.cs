@@ -4,10 +4,13 @@ using System;
 public abstract partial class CounterMeasureData : Resource
 {
 
-    [Export] public float Cooldown = 5f;
+    [Export] public float Cooldown;
+    [Export] public float Duration;
+    [Export] public float Damage;
+    [Export] public float Distance;
 
-    [Signal] 
+    [Signal]
     public delegate void StillOnCooldownEventHandler();
-    public abstract  void Activate(CharacterBody2D owner);
+    public abstract void Activate(CharacterBody2D owner, RuntimeAbility stats);
     public abstract void EmitStillOnCooldown();
 }
