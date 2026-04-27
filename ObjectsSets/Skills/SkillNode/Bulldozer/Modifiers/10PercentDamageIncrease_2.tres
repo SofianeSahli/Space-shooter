@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillNodeData" format=3 uid="uid://ccnqryhuxin48"]
+
+[ext_resource type="Resource" uid="uid://dl2ea7yxryecf" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/10PercentDamageIncrease_1.tres" id="1_ax2r6"]
+[ext_resource type="Resource" uid="uid://b1jnukjix0v5r" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Bulldozer/10PercentDamageInc.tres" id="2_iw07c"]
+[ext_resource type="Script" uid="uid://dcpyucy7jdida" path="res://scripts/Resources/Skills/SkillNodeData.cs" id="3_b264m"]
+
+[resource]
+script = ExtResource("3_b264m")
+Skill = ExtResource("2_iw07c")
+Requirements = Array[Object]([ExtResource("1_ax2r6")])
+metadata/_custom_type_script = "uid://dcpyucy7jdida"

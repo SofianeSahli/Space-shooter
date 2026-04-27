@@ -209,9 +209,10 @@ frame_progress = 1.0
 script = ExtResource("34_j205e")
 CounterMeasures = Array[Object]([null, null, null, null])
 
-[node name="SkillTreeManager" type="Node2D" parent="." unique_id=867998861 node_paths=PackedStringArray("PlayerStats")]
+[node name="SkillTreeManager" type="Node2D" parent="." unique_id=867998861 node_paths=PackedStringArray("AbilitySystem", "PlayerStats")]
 script = ExtResource("37_bq608")
 SkillDatabase = ExtResource("41_fbssk")
+AbilitySystem = NodePath("../AbilitySystem")
 PlayerStats = NodePath("../PlayerStats")
 
 [node name="Motors" type="Node2D" parent="." unique_id=434270830]

@@ -1,3 +1,4 @@
+using Godot;
 public class RuntimeAbility
 {
     public CounterMeasureData Data;
@@ -19,6 +20,8 @@ public class RuntimeAbility
 
     public void ApplyModifier(StatModifier mod)
     {
+        GD.Print("StatModifier");
+
         switch (mod.Stat)
         {
             case StatType.Damage:

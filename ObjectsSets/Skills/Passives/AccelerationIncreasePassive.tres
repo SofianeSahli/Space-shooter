@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://m176kufafqec"]
 
-[ext_resource type="Resource" uid="uid://ccypwf0g41d2l" path="res://ObjectsSets/Skills/StatModifiers/AccelerationIncrease.tres" id="1_66qor"]
+[ext_resource type="Resource" uid="uid://ccypwf0g41d2l" path="res://ObjectsSets/Skills/StatModifiers/PlayerModifer/AccelerationIncrease.tres" id="1_66qor"]
 [ext_resource type="Texture2D" uid="uid://b8p60va7p7y8h" path="res://arts/Menus/Icons/performance.png" id="1_mkb02"]
 [ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="1_o3es7"]
 

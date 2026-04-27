@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://b1jnukjix0v5r"]
+
+[ext_resource type="Resource" uid="uid://b8c5lsfwjffqb" path="res://ObjectsSets/Skills/StatModifiers/AbilityModifiers/BulldorzeModifiers/DamageIncreaseModifierPercent.tres" id="1_472rb"]
+[ext_resource type="Texture2D" uid="uid://dwyh0y7k0k01k" path="res://arts/Abilities/Bulldozer/tile001.png" id="1_eo4hk"]
+[ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="1_phlnf"]
+
+[resource]
+script = ExtResource("1_phlnf")
+Type = 1
+Modifiers = Array[Object]([ExtResource("1_472rb")])
+Id = "BulldozerPercentDamageIncrease"
+Name = "Bulldozer 10 Percent Damage Increase"
+Icon = ExtResource("1_eo4hk")
+Description = "Increases Bulldozer damage by 10%."
+metadata/_custom_type_script = "uid://dfpt11c70hvfx"

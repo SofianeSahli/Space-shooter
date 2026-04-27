@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://dovbyd7caqvvn"]
+
+[ext_resource type="Resource" uid="uid://buh8eq7kwne8f" path="res://ObjectsSets/Skills/StatModifiers/AbilityModifiers/BulldorzeModifiers/CoolDownReductionFlat.tres" id="1_6lseu"]
+[ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="1_nonlu"]
+[ext_resource type="Texture2D" uid="uid://dwyh0y7k0k01k" path="res://arts/Abilities/Bulldozer/tile001.png" id="1_qi5u6"]
+
+[resource]
+script = ExtResource("1_nonlu")
+Type = 1
+Modifiers = Array[Object]([ExtResource("1_6lseu")])
+Id = "CoolDownReductionBulldozer"
+Name = "Power Ram Overdrive"
+Icon = ExtResource("1_qi5u6")
+Description = "Your Bulldozer system is pushed beyond factory limits, compressing cooldown cycles through aggressive overclocking. Less downtime. More destruction."
+metadata/_custom_type_script = "uid://dfpt11c70hvfx"

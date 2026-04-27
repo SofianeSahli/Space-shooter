@@ -46,7 +46,6 @@ public partial class SkillSlot : PanelContainer
             Icon.Texture = defaultIcon;
             Skill.SkillsData.Ability.StillOnCooldown -= TriggerAbilityCooldown;
             Skill = null; 
-            GD.Print("deativating");
             return;
         }
         if (previousSkill != null)

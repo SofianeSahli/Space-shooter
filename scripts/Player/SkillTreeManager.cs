@@ -4,7 +4,7 @@ using System.Collections.Generic;
 public partial class SkillTreeManager : Node2D
 {
     [Export] private SkillDatabase SkillDatabase;
-
+    [Export] private AbilitySystem AbilitySystem;
     [Export] private PlayerStats PlayerStats;
     public HashSet<SkillNodeData> UnlockedNodes { get; private set; } = new();
     public HashSet<SkillNodeData> UnlockedPassives { get; private set; } = new();
@@ -65,7 +65,14 @@ public partial class SkillTreeManager : Node2D
         {
             foreach (var mod in skill.Modifiers)
             {
-                ApplyModifier(mod);
+                if (mod.IsPlayerModifer)
+                {
+                    ApplyModifier(mod);
+                }
+                else
+                {
+                    AbilitySystem.ApplyModifier(mod);
+                }
             }
         }
     }
@@ -87,7 +94,7 @@ public partial class SkillTreeManager : Node2D
                 PlayerStats.Acceleration += mod.Value;
                 break;
             case StatType.EnableChargedShot:
-            GD.Print("Enabled");
+                GD.Print("Enabled");
                 PlayerStats.CanChargeAttack = true;
                 break;
 

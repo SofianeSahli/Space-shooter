@@ -12,7 +12,16 @@
 [ext_resource type="Resource" uid="uid://d04wxvdyc6e1t" path="res://ObjectsSets/Skills/SkillPrefab/FlatSpeedIncreasePrefab1.tres" id="7_65cii"]
 [ext_resource type="Resource" uid="uid://cpsyubp5xtge1" path="res://ObjectsSets/Skills/SkillPrefab/AccelerationIncreasePrefab1.tres" id="8_u3tds"]
 [ext_resource type="Resource" uid="uid://djbiho56k78an" path="res://ObjectsSets/Skills/SkillPrefab/ChargedShotPrefab1.tres" id="9_l2hxr"]
-[ext_resource type="Resource" uid="uid://5iq25i6aofd1" path="res://ObjectsSets/Skills/SkillPrefab/BulldozerCounterMeasurePrefab.tres" id="10_tqwnh"]
+[ext_resource type="Resource" uid="uid://5iq25i6aofd1" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/BulldozerCounterMeasurePrefab.tres" id="10_tqwnh"]
+[ext_resource type="Resource" uid="uid://csd71423uuaw7" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerDamageIncrease_1.tres" id="11_l2hxr"]
+[ext_resource type="Resource" uid="uid://bk1nj6roq2au1" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerDamageIncrease_2.tres" id="12_tqwnh"]
+[ext_resource type="Resource" uid="uid://bk1ogkr4cb5qp" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_1.tres" id="13_tqwnh"]
+[ext_resource type="Resource" uid="uid://befnur7bprytd" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_2.tres" id="14_6y713"]
+[ext_resource type="Resource" uid="uid://tflpuhx8u25b" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_3.tres" id="15_stx11"]
+[ext_resource type="Resource" uid="uid://cqjr2xxxftd7f" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_4.tres" id="16_51st5"]
+[ext_resource type="Resource" uid="uid://co8ylnlg8vvhr" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_5.tres" id="17_piwud"]
+[ext_resource type="Resource" uid="uid://cqenktie8p0di" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_6.tres" id="18_1hc50"]
+[ext_resource type="Resource" uid="uid://bbxent8bq06pn" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_7.tres" id="19_dyoia"]
 
 [node name="SkillTree" type="Control" unique_id=1577632638]
 layout_mode = 3
@@ -118,11 +127,11 @@ size = Vector2i(1280, 720)
 render_target_update_mode = 4
 
 [node name="NodeLayer" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=419270200 node_paths=PackedStringArray("Camera2D", "LinesRoot", "ToolTip")]
-position = Vector2(934, 461)
+position = Vector2(934, 462)
 script = ExtResource("2_4lr2p")
 Camera2D = NodePath("Camera2D")
 LinesRoot = NodePath("Line2D")
-SkillButtons = Array[Object]([ExtResource("4_u3tds"), ExtResource("5_u3tds"), ExtResource("6_u3tds"), ExtResource("7_65cii"), ExtResource("8_u3tds"), ExtResource("9_l2hxr"), ExtResource("10_tqwnh")])
+SkillButtons = Array[Object]([ExtResource("4_u3tds"), ExtResource("5_u3tds"), ExtResource("6_u3tds"), ExtResource("7_65cii"), ExtResource("8_u3tds"), ExtResource("9_l2hxr"), ExtResource("10_tqwnh"), ExtResource("11_l2hxr"), ExtResource("12_tqwnh"), ExtResource("13_tqwnh"), ExtResource("14_6y713"), ExtResource("15_stx11"), ExtResource("16_51st5"), ExtResource("17_piwud"), ExtResource("18_1hc50"), ExtResource("19_dyoia")])
 ToolTip = NodePath("../../../ToolTip")
 
 [node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport/NodeLayer" unique_id=864375318]
@@ -132,6 +141,24 @@ ToolTip = NodePath("../../../ToolTip")
 [node name="SkillsContainer" type="Node2D" parent="SubViewportContainer/SubViewport/NodeLayer" unique_id=1569985112]
 
 [node name="HealthIncrease2" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=151780168 instance=ExtResource("1_g6b2x")]
+
+[node name="BulldozerDamageIncreasePercent1" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=344618298 instance=ExtResource("1_g6b2x")]
+
+[node name="BulldozerDamageIncreasePercent2" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1742575432 instance=ExtResource("1_g6b2x")]
+
+[node name="BulldozerCooldownReductionFlat1" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1326734439 instance=ExtResource("1_g6b2x")]
+
+[node name="BulldozerCooldownReductionFlat2" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1824949303 instance=ExtResource("1_g6b2x")]
+
+[node name="BulldozerCooldownReductionFlat3" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1443263066 instance=ExtResource("1_g6b2x")]
+
+[node name="BulldozerCooldownReductionFlat4" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=54931002 instance=ExtResource("1_g6b2x")]
+
+[node name="BulldozerCooldownReductionFlat5" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=940040767 instance=ExtResource("1_g6b2x")]
+
+[node name="BulldozerCooldownReductionFlat6" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=2007923045 instance=ExtResource("1_g6b2x")]
+
+[node name="BulldozerCooldownReductionFlat7" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=979679846 instance=ExtResource("1_g6b2x")]
 
 [node name="Blink" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=2100685575 instance=ExtResource("1_g6b2x")]
 z_index = 50
@@ -146,7 +173,7 @@ position = Vector2(-269, -189)
 [node name="AccelerationIncrease1" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1050785562 instance=ExtResource("1_g6b2x")]
 position = Vector2(-157, -265)
 
-[node name="ChargedShot" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=344618298 instance=ExtResource("1_g6b2x")]
+[node name="ChargedShot" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1500133562 instance=ExtResource("1_g6b2x")]
 position = Vector2(-245, 0)
 
 [node name="Bulldozer" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=294522692 instance=ExtResource("1_g6b2x")]

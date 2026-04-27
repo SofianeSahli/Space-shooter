@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://biiu3gtdnb64f"]
 
 [ext_resource type="Texture2D" uid="uid://dhwk3kkerqv3t" path="res://arts/Menus/cardiogram.png" id="1_11pdk"]
-[ext_resource type="Resource" uid="uid://c8mqc71m7ikvu" path="res://ObjectsSets/Skills/StatModifiers/HealthIncrease.tres" id="2_11pdk"]
+[ext_resource type="Resource" uid="uid://c8mqc71m7ikvu" path="res://ObjectsSets/Skills/StatModifiers/PlayerModifer/HealthIncrease.tres" id="2_11pdk"]
 [ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="3_futjk"]
 
 [resource]

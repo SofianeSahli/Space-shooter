@@ -146,23 +146,16 @@ public partial class SkillTreeUI : Node2D
 
 				var fromNode = buttons[req];
 				var line = lines[index];
-
 				Vector2 fromCenter = fromNode.GlobalPosition;
 				Vector2 toCenter = toNode.GlobalPosition;
-
 				Vector2 dir = (toCenter - fromCenter).Normalized();
-
-				float radius = 20f; // 👈 adjust based on your node visual size
-
+				float radius = 20f; 
 				Vector2 from = fromCenter + dir * radius;
 				Vector2 to = toCenter - dir * radius;
-
 				from = LinesRoot.ToLocal(from);
 				to = LinesRoot.ToLocal(to);
-
 				line.Points = new Vector2[] { from, to };
 				line.DefaultColor = GetLineColor(nodeData);
-
 				index++;
 			}
 		}
@@ -183,8 +176,6 @@ public partial class SkillTreeUI : Node2D
 	{
 		var levels = new Dictionary<SkillNodeData, int>();
 		var queue = new Queue<SkillNodeData>();
-
-		// Step 1: roots (no requirements)
 		foreach (var node in buttons.Keys)
 		{
 			if (node.Requirements == null || node.Requirements.Count == 0)
@@ -193,8 +184,6 @@ public partial class SkillTreeUI : Node2D
 				queue.Enqueue(node);
 			}
 		}
-
-		// Step 2: BFS
 		while (queue.Count > 0)
 		{
 			var current = queue.Dequeue();
@@ -224,11 +213,7 @@ public partial class SkillTreeUI : Node2D
 	{
 		var nodes = buttons.Keys.ToList();
 
-		// -----------------------------
-		// STEP 1: INITIAL ANGLES
-		// -----------------------------
 		var angle = new Dictionary<SkillNodeData, float>();
-
 		float step = Mathf.Tau / Mathf.Max(1, nodes.Count);
 
 		for (int i = 0; i < nodes.Count; i++)
@@ -236,9 +221,6 @@ public partial class SkillTreeUI : Node2D
 			angle[nodes[i]] = i * step;
 		}
 
-		// -----------------------------
-		// STEP 2: BUILD GRAPH (BIDIRECTIONAL)
-		// -----------------------------
 		var neighbors = new Dictionary<SkillNodeData, List<SkillNodeData>>();
 
 		foreach (var node in nodes)
@@ -254,13 +236,10 @@ public partial class SkillTreeUI : Node2D
 					neighbors[req] = new List<SkillNodeData>();
 
 				neighbors[node].Add(req);
-				neighbors[req].Add(node); // IMPORTANT for PoE-style layout
+				neighbors[req].Add(node); 
 			}
 		}
 
-		// -----------------------------
-		// STEP 3: ITERATIVE RELAXATION
-		// -----------------------------
 		for (int iter = 0; iter < iterations; iter++)
 		{
 			foreach (var node in nodes)
@@ -292,19 +271,17 @@ public partial class SkillTreeUI : Node2D
 			}
 		}
 
-		// -----------------------------
-		// STEP 4: ASSIGN RADIAL POSITIONS
-		// -----------------------------
+
 		foreach (var node in nodes)
 		{
-			int depth = ComputeDepth(node); // PoE uses radial depth, not tree level
+			int depth = ComputeDepth(node); 
 
 			float a = angle[node];
 
 			Vector2 pos = new Vector2(
 				Mathf.Cos(a),
 				Mathf.Sin(a)
-			) * (depth * radiusStep);
+			) * (depth * radiusStep) ;
 
 			buttons[node].Position = pos;
 		}

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://dknnkh2t2lb0v"]
 
 [ext_resource type="Texture2D" uid="uid://c5utk07iirl0v" path="res://arts/Bullets/bullet_red.png" id="1_564a3"]
-[ext_resource type="Resource" uid="uid://fqghuncju7ht" path="res://ObjectsSets/Skills/StatModifiers/EnableChargedShot.tres" id="2_jqqsr"]
+[ext_resource type="Resource" uid="uid://fqghuncju7ht" path="res://ObjectsSets/Skills/StatModifiers/PlayerModifer/EnableChargedShot.tres" id="2_jqqsr"]
 [ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="3_yustx"]
 
 [resource]

@@ -5,10 +5,10 @@ public partial class StatModifier : Resource
     [Export] public StatType Stat;
     [Export] public ModifierType Type;
     [Export] public float Value;
-
-    // NEW
-    [Export] public float Duration = -1f; // -1 = permanent
-    [Export] public SourcesIds SourceId;      // skill, buff, item, etc.
+    [Export] public float Duration = -1f;
+    [Export] public SourcesIds SourceId;
+    [Export] public bool IsPlayerModifer = true;
+    [Export] public SkillsData UpdatableAbility;
 }
 
 

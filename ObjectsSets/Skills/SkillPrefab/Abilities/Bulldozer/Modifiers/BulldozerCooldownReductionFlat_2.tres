@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SkillButtonBinding" format=3 uid="uid://befnur7bprytd"]
+
+[ext_resource type="Resource" uid="uid://c7tifw1jc7e1v" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/CoolDownReductionFlat_2.tres" id="1_ccaav"]
+[ext_resource type="Script" uid="uid://cnd2mwjwghsi2" path="res://scripts/Resources/Skills/SkillButtonBinding.cs" id="2_h6sa7"]
+
+[resource]
+script = ExtResource("2_h6sa7")
+ButtonPath = NodePath("SkillsContainer/BulldozerCooldownReductionFlat2")
+SkillNodeData = ExtResource("1_ccaav")
+metadata/_custom_type_script = "uid://cnd2mwjwghsi2"

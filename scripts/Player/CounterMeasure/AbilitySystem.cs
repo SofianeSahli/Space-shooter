@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 public partial class AbilitySystem : Node2D
 {
@@ -9,6 +10,7 @@ public partial class AbilitySystem : Node2D
     public CounterMeasureState[] States { get; private set; }
 
     private Dictionary<SkillsData, CounterMeasureState> stateMap = new();
+    private List<StatModifier> activeModifiers = new();
 
     private PlayerObject player;
 
@@ -16,7 +18,8 @@ public partial class AbilitySystem : Node2D
     {
         player = GetParent<PlayerObject>();
 
-        if (CounterMeasures == null) return;
+        if (CounterMeasures == null)
+            return;
 
         States = new CounterMeasureState[CounterMeasures.Length];
 
@@ -27,6 +30,21 @@ public partial class AbilitySystem : Node2D
 
             States[i] = GetOrCreateState(data);
         }
+
+        PlayerEventBus.Instance.AbilityUnlocked += OnAbilityUnlocked;
+    }
+
+    private void OnAbilityUnlocked(SkillNodeData node)
+    {
+        if (node == null || node.Skill == null)
+            return;
+
+        var skillData = node.Skill;
+
+        if (skillData.Type != SkillType.Active)
+            return;
+
+        GetOrCreateState(skillData);
     }
 
     private CounterMeasureState GetOrCreateState(SkillsData data)
@@ -34,17 +52,37 @@ public partial class AbilitySystem : Node2D
         if (stateMap.TryGetValue(data, out var existing))
             return existing;
 
-        var state = new CounterMeasureState(data);
+        var state = new CounterMeasureState(data)
+        {
+            Stats = new RuntimeAbility(data.Ability)
+        };
+
+        // Apply already existing modifiers
+        foreach (var mod in activeModifiers)
+        {
+            if (mod.UpdatableAbility != null &&
+                mod.UpdatableAbility != data)
+                continue;
+
+            state.Stats.ApplyModifier(mod);
+        }
+
         stateMap[data] = state;
         return state;
     }
 
     public void SetCounterMeasure(int index, SkillsData newData)
     {
-        if (CounterMeasures == null || States == null) return;
-        if (index < 0 || index >= CounterMeasures.Length) return;
+        if (CounterMeasures == null || States == null)
+            return;
+
+        if (index < 0 || index >= CounterMeasures.Length)
+            return;
+
         var currentData = CounterMeasures[index];
+
         int existingIndex = -1;
+
         for (int i = 0; i < CounterMeasures.Length; i++)
         {
             if (i != index && CounterMeasures[i] == newData)
@@ -62,13 +100,11 @@ public partial class AbilitySystem : Node2D
             var temp = States[index];
             States[index] = States[existingIndex];
             States[existingIndex] = temp;
-
         }
         else
         {
             CounterMeasures[index] = newData;
             States[index] = newData != null ? GetOrCreateState(newData) : null;
-
         }
 
         PlayerEventBus.Instance.EmitCounterMeasureDataChanged();
@@ -88,7 +124,8 @@ public partial class AbilitySystem : Node2D
             return;
 
         var state = States[index];
-        if (state == null) return;
+        if (state == null)
+            return;
 
         if (!state.IsReady)
         {
@@ -96,12 +133,40 @@ public partial class AbilitySystem : Node2D
             return;
         }
 
-        // 🔥 SAFETY: ensure runtime stats exist
-        state.Stats ??= new RuntimeAbility(state.SkillsData.Ability);
-
-        // 🔥 USE MODIFIED STATS
         state.SkillsData.Ability.Activate(player, state.Stats);
-
         state.Trigger();
+    }
+
+    public void ApplyModifier(StatModifier modifier)
+    {
+        if (modifier == null)
+            return;
+
+        activeModifiers.Add(modifier);
+
+        // 🔥 Ensure all known skills exist BEFORE applying
+        if (CounterMeasures != null)
+        {
+            foreach (var skill in CounterMeasures)
+            {
+                if (skill == null) continue;
+                GetOrCreateState(skill);
+            }
+        }
+
+        foreach (var state in stateMap.Values)
+        {
+            if (state == null)
+                continue;
+
+            state.Stats ??= new RuntimeAbility(state.SkillsData.Ability);
+
+            // ✅ Correct identity comparison (NO ResourcePath)
+            if (modifier.UpdatableAbility != null &&
+                state.SkillsData != modifier.UpdatableAbility)
+                continue;
+
+            state.Stats.ApplyModifier(modifier);
+        }
     }
 }
