@@ -93,9 +93,5 @@ public partial class Dreadnought : BaseEnnemy
 		spawnTimer = float.MaxValue;
 		base.OnShouldDie();
 	}
-	public override void OnTookDamage(float current, float max)
-	{
-		// throw new NotImplementedException();
-	}
 
 }

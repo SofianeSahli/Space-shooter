@@ -8,10 +8,9 @@ public static class SkillLayout
 		Dictionary<SkillNodeData, SkillNode> nodes,
 		Dictionary<SkillNodeData, List<SkillNodeData>> graph,
 		float radiusStep,
-		int iterations = 6)
+		int iterations = 12)
 	{
 		var keys = nodes.Keys.ToList();
-
 		var angle = new Dictionary<SkillNodeData, float>();
 		float step = Mathf.Tau / Mathf.Max(1, keys.Count);
 
@@ -73,28 +72,35 @@ public static class SkillLayout
 			) * (depth * radiusStep);
 		}
 
-		ApplySeparation(nodes);
-	}
 
-	private static void ApplySeparation(Dictionary<SkillNodeData, SkillNode> nodes, float minDistance = 80f)
-	{
-		var list = nodes.Keys.ToList();
+        for (int i = 0; i < 3; i++)
+            ApplySeparation(nodes, 100f);  
+    }
 
-		for (int i = 0; i < list.Count; i++)
-		for (int j = i + 1; j < list.Count; j++)
-		{
-			var a = nodes[list[i]].Position;
-			var b = nodes[list[j]].Position;
+    private static void ApplySeparation(Dictionary<SkillNodeData, SkillNode> nodes, float minDistance = 100f)
+    {
+        var list = nodes.Keys.ToList();
 
-			Vector2 delta = a - b;
-			float dist = delta.Length();
+        for (int i = 0; i < list.Count; i++)
+        {
+            for (int j = i + 1; j < list.Count; j++)
+            {
+                var nodeA = nodes[list[i]];
+                var nodeB = nodes[list[j]];
+                
+                var a = nodeA.Position;
+                var b = nodeB.Position;
 
-			if (dist < minDistance && dist > 0.001f)
-			{
-				Vector2 push = delta.Normalized() * (minDistance - dist) * 0.5f;
+                Vector2 delta = a - b;
+                float dist = delta.Length();
 
-				nodes[list[i]].Position += push;
-				nodes[list[j]].Position -= push;
+                if (dist < minDistance && dist > 0.001f)
+                {
+                    Vector2 push = delta.Normalized() * (minDistance - dist) * 0.75f;  // Increased from 0.5f
+
+                    nodeA.Position += push;
+                    nodeB.Position -= push;
+                }
 			}
 		}
 	}

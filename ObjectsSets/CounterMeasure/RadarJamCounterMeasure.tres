@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RadarJamCounterMeasure" format=3 uid="uid://mt7i3snnti67"]
+
+[ext_resource type="Script" uid="uid://bk6a7xd0ytlpd" path="res://scripts/Resources/CounterMeasures/RadarJamCounterMeasure.cs" id="1_2xn0u"]
+[ext_resource type="PackedScene" uid="uid://bfg0asrijyx8d" path="res://Scenes/Character/Abilitites/RadarJam.tscn" id="1_bgboa"]
+
+[resource]
+script = ExtResource("1_2xn0u")
+PackedScene = ExtResource("1_bgboa")
+Cooldown = 20.0
+Duration = 5.0
+Distance = 500.0
+metadata/_custom_type_script = "uid://bk6a7xd0ytlpd"

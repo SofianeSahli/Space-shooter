@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bfg0asrijyx8d"]
+
+[ext_resource type="Texture2D" uid="uid://dhu62oiu5qwxe" path="res://arts/Abilities/RadarJam/Ellipse32x32.png" id="1_0sn27"]
+[ext_resource type="Shader" uid="uid://btel08xe46yhv" path="res://Shaders/RadarJam.gdshader" id="1_a852g"]
+[ext_resource type="Script" uid="uid://db7h40vnh8i1p" path="res://scripts/Abilities/RadarJam.cs" id="2_5m0ro"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w0s51"]
+shader = ExtResource("1_a852g")
+shader_parameter/thickness = 0.01
+
+[node name="RadarJam" type="Node2D" unique_id=1980648438 node_paths=PackedStringArray("sprite")]
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+self_modulate = Color(18.892157, 18.892157, 18.892157, 1)
+script = ExtResource("2_5m0ro")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=568372653]
+modulate = Color(4.5117493, 4.658022, 8.082023, 1)
+self_modulate = Color(5.471667, 3.75674, 4.5128818, 1)
+material = SubResource("ShaderMaterial_w0s51")
+texture = ExtResource("1_0sn27")

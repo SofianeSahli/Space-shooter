@@ -152,6 +152,7 @@ VeryDamaged = ExtResource("4_aafbm")
 FullHealth = ExtResource("3_8b8mw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=980764683]
+modulate = Color(0.13682577, 0.13682574, 0.13682571, 1)
 material = SubResource("ShaderMaterial_y4tio")
 position = Vector2(-0.57471263, 1.7241373)
 texture = ExtResource("3_8b8mw")
@@ -176,6 +177,7 @@ position = Vector2(0, -3.2068965)
 scale = Vector2(0.1, 0.1)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1044933025]
+visible = false
 position = Vector2(-0.57471263, -0.57471263)
 polygon = PackedVector2Array(0.57471263, -10.425287, -2.4252872, -8.425287, -5.4252872, -1.4252874, -15.425287, 8.574713, -13.425287, 13.574713, -8.571428, 8.571428, -5.747126, 8.620689, -2.8735633, 8.620689, -1.4285713, 8.571428, 4.0229883, 8.620689, 5.172414, 8.620689, 14.574713, 12.574713, 14.574713, 7.5747128, 5.5747128, -1.4252874, 2.5747128, -9.425287)
 

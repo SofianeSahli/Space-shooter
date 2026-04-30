@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://3r06xrvn7igj"]
+
+[ext_resource type="Texture2D" uid="uid://dolarnfdwipdi" path="res://arts/Abilities/Shield/tile000.png" id="1_st4sh"]
+[ext_resource type="Texture2D" uid="uid://yiccarifxe2s" path="res://arts/Abilities/Shield/tile001.png" id="2_chqry"]
+[ext_resource type="Texture2D" uid="uid://cbx46jln4i7hs" path="res://arts/Abilities/Shield/tile002.png" id="3_lq1pw"]
+[ext_resource type="Texture2D" uid="uid://ws6h3skx7irc" path="res://arts/Abilities/Shield/tile003.png" id="4_d1nd5"]
+[ext_resource type="Texture2D" uid="uid://cxm250i7ljaxq" path="res://arts/Abilities/Shield/tile004.png" id="5_b4eot"]
+[ext_resource type="Texture2D" uid="uid://baylyw52g34e0" path="res://arts/Abilities/Shield/tile005.png" id="6_iyaxq"]
+[ext_resource type="Texture2D" uid="uid://cekvlxfpas6ie" path="res://arts/Abilities/Shield/tile006.png" id="7_igyxr"]
+[ext_resource type="Texture2D" uid="uid://brj0bdv8ivseg" path="res://arts/Abilities/Shield/tile007.png" id="8_csn7g"]
+[ext_resource type="Texture2D" uid="uid://ge6ycumaejs4" path="res://arts/Abilities/Shield/tile008.png" id="9_pbiio"]
+[ext_resource type="Texture2D" uid="uid://dln5mk7q4wd5k" path="res://arts/Abilities/Shield/tile009.png" id="10_e0tdx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_78wnq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_st4sh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_chqry")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lq1pw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_d1nd5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_b4eot")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_iyaxq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_igyxr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_csn7g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_pbiio")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_e0tdx")
+}],
+"loop": true,
+"name": &"Default",
+"speed": 5.0
+}]
+
+[node name="ShieldScene" type="Node2D" unique_id=137419335]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1446172347]
+sprite_frames = SubResource("SpriteFrames_78wnq")
+animation = &"Default"
+autoplay = "Default"
+frame_progress = 0.711441

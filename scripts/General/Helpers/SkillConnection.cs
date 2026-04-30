@@ -23,7 +23,6 @@ public static class SkillConnection
                 if (!nodes.ContainsKey(to) || !nodes.ContainsKey(from))
                     continue;
 
-                // 🔥 CREATE LINE IF MISSING
                 if (index >= lines.Count)
                 {
                     var newLine = new Line2D
@@ -44,7 +43,7 @@ public static class SkillConnection
                 Vector2 dir = (b - a).Normalized();
 
                 float dist = a.DistanceTo(b);
-                float shorten = Mathf.Clamp(dist * 0.15f, 20f, 60f);
+                float shorten = Mathf.Clamp(dist * 0.10f, 10f, 30f);
 
                 Vector2 start = a + dir * shorten;
                 Vector2 end = b - dir * shorten;

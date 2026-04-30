@@ -19,7 +19,7 @@ shadow_offset = Vector2(0, 4)
 
 [node name="PopupPanel" type="PopupPanel" unique_id=2037672367 node_paths=PackedStringArray("list")]
 oversampling_override = 1.0
-size = Vector2i(450, 450)
+size = Vector2i(750, 366)
 visible = true
 theme_override_styles/panel = SubResource("StyleBoxFlat_qagql")
 script = ExtResource("1_qagql")
@@ -30,8 +30,8 @@ SkillItemScene = ExtResource("2_lfpf7")
 custom_minimum_size = Vector2(300, 350)
 offset_left = 8.0
 offset_top = 8.0
-offset_right = 442.0
-offset_bottom = 442.0
+offset_right = 742.0
+offset_bottom = 358.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 

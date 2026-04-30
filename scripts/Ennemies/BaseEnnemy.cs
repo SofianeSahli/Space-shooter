@@ -13,9 +13,8 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
     [Export] public float ExperienceReward = 150f;
     protected float shootTimer = 0f;
     protected bool TargetLocked = false;
-
     protected CharacterBody2D player;
-
+    protected DamageProcessor DamageProcessor = new();
     protected Marker2D Cannon;
 
     protected HealthIndicator HealthManager;
@@ -24,7 +23,8 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
     float timeScaleDeathAnimation;
     protected bool IsDying = false;
     protected bool IsAttacking = false;
-
+    private float JamTimer = 0;
+    public bool IsJammed => JamTimer > 0f;
     public override void _Ready()
     {
         Cannon = GetNodeOrNull<Marker2D>("Cannon");
@@ -41,7 +41,11 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
 
     public override void _PhysicsProcess(double delta)
     {
-        if (player == null || IsDying) return;
+        DamageProcessor.Update((float)delta);
+
+        if (JamTimer > 0f)
+            JamTimer -= (float)delta;
+        if (player == null || IsDying || IsJammed) return;
 
         float dt = (float)delta;
         shootTimer -= dt;
@@ -166,7 +170,6 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
 
         return separation * 400f; // tweak this
     }
-    public abstract void OnTookDamage(float current, float max);
 
     public void GiveExperienceToPlayer()
     {
@@ -179,8 +182,22 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
         ExperienceSytem.AddExperience(ExperienceReward);
     }
 
-    public void OnApplyDamage(float Damage)
+    public void ApplyRadarJam(float duration)
     {
-        HealthManager.ApplyDamage(-Damage);
+        JamTimer = Mathf.Max(JamTimer, duration); // refresh if stronger
+    }
+
+    public void OnTookDamage(float CurrentHeal, float MaxHealth)
+    {
+    }
+
+    public void OnApplyDamage(DamageData Damage)
+    {
+        float finalDamage = DamageProcessor.ProcessDamage(Damage);
+
+        if (finalDamage <= 0f)
+            return;
+
+        HealthManager.ApplyDamage(-finalDamage);
     }
 }

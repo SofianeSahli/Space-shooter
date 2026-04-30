@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://18l0vlqf4dmk"]
+
+[ext_resource type="Resource" uid="uid://bltwg5351a8kp" path="res://ObjectsSets/CounterMeasure/ShieldCounterMeasure.tres" id="1_hr44l"]
+[ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="1_wh3qm"]
+[ext_resource type="Texture2D" uid="uid://dolarnfdwipdi" path="res://arts/Abilities/Shield/tile000.png" id="2_gebfa"]
+
+[resource]
+script = ExtResource("1_wh3qm")
+Ability = ExtResource("1_hr44l")
+Modifiers = null
+Id = "ShieldCounterMeasure"
+Name = "Aegis Protocol"
+Icon = ExtResource("2_gebfa")
+Description = "Deploys an advanced energy barrier that absorbs incoming damage for a short duration."
+metadata/_custom_type_script = "uid://dfpt11c70hvfx"

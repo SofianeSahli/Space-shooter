@@ -48,6 +48,7 @@ radial_accel_min = 19.999998
 radial_accel_max = 19.999998
 scale_min = 0.049999997
 scale_max = 0.9
+color = Color(0.8492183, 0.8492183, 0.8492183, 1)
 color_ramp = SubResource("GradientTexture1D_jteuf")
 color_initial_ramp = SubResource("GradientTexture1D_jteuf")
 turbulence_enabled = true

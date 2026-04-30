@@ -33,7 +33,16 @@ public partial class BaseShot : Area2D
 
 		if (body is IDamageable dmg)
 		{
-			dmg.OnApplyDamage(damage);
+			dmg.OnApplyDamage(new DamageData
+			{
+				Amount = damage,
+				Source = this,
+				Type = DamageType.Normal,
+				IgnoreArmor = false,
+				IgnoreShield = false,
+				CritMultiplier = 1f,
+				ArmorPenetration = 0f
+			});
 		}
 
 		if (ammoData?.ImpactScene != null)

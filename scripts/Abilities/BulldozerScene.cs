@@ -14,7 +14,7 @@ public partial class BulldozerScene : Area2D
 		BodyEntered += ApplyDamage;
 		AreaEntered += ApplyDamage;
 		timer = Duration;
-		sprite2D.Modulate = new  Color(1.5f, 1.5f, 1.5f);
+		sprite2D.Modulate = new Color(1.5f, 1.5f, 1.5f);
 
 	}
 
@@ -33,7 +33,16 @@ public partial class BulldozerScene : Area2D
 		if (body is IDamageable dmg)
 		{
 
-			dmg.OnApplyDamage(-ImpactDamage);
+			dmg.OnApplyDamage(new DamageData
+			{
+				Amount = ImpactDamage,
+				Source = this,
+				Type = DamageType.Normal,
+				IgnoreArmor = false,
+				IgnoreShield = false,
+				CritMultiplier = 1f,
+				ArmorPenetration = 0f
+			});
 		}
 	}
 

@@ -13,7 +13,7 @@ shader_parameter/time_scale = 2.0
 
 [sub_resource type="Gradient" id="Gradient_iy3ni"]
 offsets = PackedFloat32Array(0, 0.4650456, 1)
-colors = PackedColorArray(1, 0.3529412, 0, 1, 1, 0.8, 0.2, 1, 0, 0, 0, 0)
+colors = PackedColorArray(1.224127, 0.43911776, 0, 1, 2.055, 1.6552037, 0.4543269, 1, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_6dadp"]
 gradient = SubResource("Gradient_iy3ni")
@@ -38,7 +38,7 @@ scale_min = 0.01
 scale_max = 0.02
 scale_curve = SubResource("CurveTexture_6dadp")
 scale_over_velocity_max = 12.0
-color = Color(1, 1, 1, 0.49400002)
+color = Color(1.5565991, 1.5565991, 1.5565991, 0.49400002)
 color_ramp = SubResource("GradientTexture1D_6dadp")
 
 [node name="FireTrail" type="Area2D" unique_id=491675835]

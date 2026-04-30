@@ -57,7 +57,16 @@ public partial class FireTrails : Area2D
     {
         if (body is IDamageable damageable)
         {
-            damageable.OnApplyDamage(DamagePerTick);
+            damageable.OnApplyDamage(new DamageData
+            {
+                Amount = DamagePerTick,
+                Source = this,
+                Type = DamageType.Normal,
+                IgnoreArmor = false,
+                IgnoreShield = false,
+                CritMultiplier = 1f,
+                ArmorPenetration = 0f
+            });
         }
     }
 }

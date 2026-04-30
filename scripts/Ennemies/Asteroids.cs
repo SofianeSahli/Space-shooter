@@ -12,13 +12,15 @@ public partial class Asteroids : Area2D, IDamageable
 	[Export] float ImpactDamage;
 	private float Speed = 0;
 	private float RotationAngle = 0;
+	protected DamageProcessor DamageProcessor = new();
+
 	private float MouvementX;
 	private RandomNumberGenerator Randomizer = new RandomNumberGenerator();
 	private AnimatedSprite2D Animator;
 	private CollisionPolygon2D Collider;
 	private bool isDying = false;
 	[Export]
-	private HealthIndicator healthIndicator;
+	private HealthIndicator HealthManager;
 	public override void _Ready()
 	{
 		var camera = GetViewport().GetCamera2D();
@@ -48,7 +50,7 @@ public partial class Asteroids : Area2D, IDamageable
 		Animator.AnimationFinished += OnAnimationFinished;
 		Animator.Play("Explosion");
 		Animator.Stop();
-		healthIndicator.Died += ShouldDie;
+		HealthManager.Died += ShouldDie;
 	}
 
 	public override void _Process(double delta)
@@ -65,9 +67,17 @@ public partial class Asteroids : Area2D, IDamageable
 
 		if (body is IDamageable dmg)
 		{
-			dmg.OnApplyDamage(ImpactDamage);
+			dmg.OnApplyDamage(new DamageData
+			{
+				Amount = ImpactDamage,
+				Source = this,
+				Type = DamageType.Normal,
+				IgnoreArmor = false,
+				IgnoreShield = false,
+				CritMultiplier = 1f,
+				ArmorPenetration = 0f
+			});
 		}
-
 
 		ShouldDie();
 	}
@@ -109,10 +119,13 @@ public partial class Asteroids : Area2D, IDamageable
 		TookDamage();
 	}
 
-	public void OnApplyDamage(float Damage)
+	public void OnApplyDamage(DamageData damage)
 	{
-		healthIndicator.ApplyDamage(-Damage);
-		TookDamage();
-	}
+		float finalDamage = DamageProcessor.ProcessDamage(damage);
 
+		if (finalDamage <= 0f)
+			return;
+
+		HealthManager.ApplyDamage(-finalDamage);
+	}
 }

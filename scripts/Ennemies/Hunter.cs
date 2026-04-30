@@ -50,8 +50,4 @@ public partial class Hunter : BaseEnnemy
 
 
 
-    public override void OnTookDamage(float current, float max)
-    {
-    }
-
 }

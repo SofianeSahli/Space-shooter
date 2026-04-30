@@ -2,28 +2,23 @@ using Godot;
 using System;
 using System.Threading.Tasks;
 
-public partial class PlayerObject : CharacterBody2D, IDamageable
+public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 {
 	[Export] public Texture2D Damaged;
 	[Export] public Texture2D SlightDamage;
 	[Export] public Texture2D VeryDamaged;
 	[Export] public Texture2D FullHealth;
-
 	public Sprite2D PlayerSprite;
 	private AnimatedSprite2D AnimatedSprite;
 	private CollisionPolygon2D CollisionPolygon;
-
 	public string CurrentZone { get; set; }
-
+	protected DamageProcessor DamageProcessor = new();
 	private ShaderMaterial blinkMaterial;
-
 	private HealthIndicator HealthManager;
 
 	public override void _Ready()
 	{
 		base._Ready();
-
-
 		PlayerSprite = GetNode<Sprite2D>("Sprite2D");
 		AnimatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		CollisionPolygon = GetNode<CollisionPolygon2D>("CollisionPolygon2D");
@@ -132,8 +127,21 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 		GD.Print("Blink flash!");
 	}
 
-	public void OnApplyDamage(float Damage)
+
+	public void OnApplyDamage(DamageData damage)
 	{
-		HealthManager.ApplyDamage(-Damage);
+		float finalDamage = DamageProcessor.ProcessDamage(damage);
+
+		if (finalDamage <= 0f)
+			return;
+
+		HealthManager.ApplyDamage(-finalDamage);
 	}
+
+	public void ApplyShield(float amount, float duration)
+	{
+		GD.Print(amount, duration);
+		DamageProcessor.ApplyShield(amount, duration);
+	}
+
 }
