@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://2rfelqlpgw7n" path="res://Scenes/Ennemies/Hunter.tscn" id="2_cw5tu"]
 [ext_resource type="Texture2D" uid="uid://dt0qopfe7y0f0" path="res://arts/Ennemies/Dreadnought/Engine/tile000.png" id="2_s42on"]
 [ext_resource type="Texture2D" uid="uid://jnytldcxduh2" path="res://arts/Ennemies/Dreadnought/Engine/tile001.png" id="3_n1hpo"]
+[ext_resource type="Resource" uid="uid://c6vf32fhghxqq" path="res://ObjectsSets/Ennemies/Ammos/DreadnoughShot.tres" id="3_x0at6"]
 [ext_resource type="Texture2D" uid="uid://dgvebnrnkq5pm" path="res://arts/Ennemies/Dreadnought/Engine/tile002.png" id="4_prc6m"]
 [ext_resource type="Texture2D" uid="uid://kccpv8nkn5i5" path="res://arts/Ennemies/Dreadnought/Engine/tile003.png" id="5_txqsy"]
 [ext_resource type="Texture2D" uid="uid://de6iqj0kb2bcq" path="res://arts/Ennemies/Dreadnought/Engine/tile004.png" id="6_700wt"]
@@ -18,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://cdkpg2eimdqrc" path="res://Scenes/Ennemies/HealthIndicator.tscn" id="15_50l6k"]
 [ext_resource type="Texture2D" uid="uid://bisylpq6iedss" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile000.png" id="16_50l6k"]
 [ext_resource type="Texture2D" uid="uid://dvrm1jc36attp" path="res://arts/Ennemies/Dreadnought/Attack/tile001.png" id="16_cw5tu"]
+[ext_resource type="Shader" uid="uid://dvvkdk1upld75" path="res://Shaders/ExplosionShader.gdshader" id="17_0fa44"]
 [ext_resource type="Texture2D" uid="uid://dkmhnn487pq0a" path="res://arts/Ennemies/Dreadnought/DeathAnimation/tile001.png" id="17_h0og3"]
 [ext_resource type="Texture2D" uid="uid://b62jd61ahg8uc" path="res://arts/Ennemies/Dreadnought/Attack/tile002.png" id="17_x0at6"]
 [ext_resource type="Texture2D" uid="uid://ydwxlsqykr68" path="res://arts/Ennemies/Dreadnought/Attack/tile003.png" id="18_0fa44"]
@@ -131,6 +133,13 @@ animations = [{
 "name": &"Boost",
 "speed": 5.0
 }]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kb3ud"]
+shader = ExtResource("17_0fa44")
+shader_parameter/glow_color = Color(0.7372549, 0.50980395, 0.14509805, 1)
+shader_parameter/intensity = 300.0
+shader_parameter/progress = 0.5
+shader_parameter/enabled = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_n1hpo"]
 animations = [{
@@ -361,15 +370,17 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Dreadnought" type="CharacterBody2D" unique_id=1566359011 groups=["RadarDetectable"]]
+[node name="Dreadnought" type="CharacterBody2D" unique_id=1566359011 groups=["Hunntersa", "RadarDetectable"]]
 collision_layer = 4
 collision_mask = 10
 script = ExtResource("1_s42on")
 PreferredDistance = 900.0
 SlowRadius = 900.0
 MinionScene = ExtResource("2_cw5tu")
+PrimaryLoadOut = ExtResource("3_x0at6")
 ShootRange = 1500.0
 ShootCooldown = 1.0
+timeScaleDeathAnimation = 0.9
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1231903065]
 visible = false
@@ -384,7 +395,7 @@ frame_progress = 0.814449
 
 [node name="HealthIndicator" parent="." unique_id=614783873 instance=ExtResource("15_50l6k")]
 position = Vector2(1.3333333, 120.00001)
-MaxHealth = 2500.0
+MaxHealth = 10.0
 
 [node name="HitBox" type="Area2D" parent="." unique_id=845347213]
 collision_layer = 4
@@ -394,8 +405,9 @@ position = Vector2(-34.666668, -31.333334)
 polygon = PackedVector2Array(0, -0.66666603, 33.333336, -18.000002, 69.333336, -2.000002, 70, 66, 46.666668, 78, 22.666668, 78.66667, -0.66666794, 66.66667, -0.66666794, 55.333336)
 
 [node name="Animator" type="AnimatedSprite2D" parent="." unique_id=964277564 groups=["RadarDetectable"]]
+material = SubResource("ShaderMaterial_kb3ud")
 sprite_frames = SubResource("SpriteFrames_n1hpo")
-animation = &"Attack"
+animation = &"Death"
 speed_scale = 5.0
 
 [node name="Cannon" type="Marker2D" parent="." unique_id=1278209181]

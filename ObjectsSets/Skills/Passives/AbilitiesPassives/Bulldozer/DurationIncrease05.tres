@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://dugdn7nkh15mo"]
+
+[ext_resource type="Resource" uid="uid://cxhapi1ola55a" path="res://ObjectsSets/Skills/StatModifiers/AbilityModifiers/BulldorzeModifiers/DurationIncrease05.tres" id="1_fxlls"]
+[ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="1_qnnky"]
+[ext_resource type="Texture2D" uid="uid://cijh8udyb5ttv" path="res://arts/Menus/Icons/fast.png" id="1_t146w"]
+
+[resource]
+script = ExtResource("1_qnnky")
+Type = 1
+Modifiers = Array[Object]([ExtResource("1_fxlls")])
+Id = "BulldozerDurationIncrease"
+Name = "Relentless Battery"
+Icon = ExtResource("1_t146w")
+Description = "Fueled by pure destruction, the engine refuses to stall—prolonging the bulldozer’s rampage beyond its limits."
+metadata/_custom_type_script = "uid://dfpt11c70hvfx"

@@ -8,8 +8,11 @@ public partial class LaserImpact : GpuParticles2D
 		Restart();
 		Emitting = true;
 		OneShot = true;
-		GetTree().CreateTimer(Lifetime).Timeout += QueueFree;
+		GetTree().CreateTimer(Lifetime).Timeout +=IamFree;
 	}
-
+	public void IamFree()
+	{
+		 QueueFree();
+	}
 
 }

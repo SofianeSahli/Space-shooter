@@ -32,7 +32,6 @@ public partial class BulldozerScene : Area2D
 	{
 		if (body is IDamageable dmg)
 		{
-			GD.Print(body.Name);
 
 			dmg.OnApplyDamage(-ImpactDamage);
 		}

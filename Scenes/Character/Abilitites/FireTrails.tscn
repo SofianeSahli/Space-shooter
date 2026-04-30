@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://b5b3qr6a03xax"]
+
+[ext_resource type="Shader" uid="uid://oei0st68brxu" path="res://Shaders/FireTrails.gdshader" id="1_6dadp"]
+[ext_resource type="Script" uid="uid://bw8nf0veigx3f" path="res://scripts/Abilities/FireTrails.cs" id="1_u04yt"]
+[ext_resource type="Texture2D" uid="uid://dbwpsroih0wah" path="res://Ellipse 1.png" id="3_e6b27"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iy3ni"]
+size = Vector2(12, 222)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u04yt"]
+shader = ExtResource("1_6dadp")
+shader_parameter/time_scale = 2.0
+
+[sub_resource type="Gradient" id="Gradient_iy3ni"]
+offsets = PackedFloat32Array(0, 0.4650456, 1)
+colors = PackedColorArray(1, 0.3529412, 0, 1, 1, 0.8, 0.2, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6dadp"]
+gradient = SubResource("Gradient_iy3ni")
+
+[sub_resource type="Curve" id="Curve_iy3ni"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.34017596, 1), 0.0, 0.0, 0, 0, Vector2(0.5366569, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_6dadp"]
+width = 32
+curve = SubResource("Curve_iy3ni")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_iy3ni"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(5, 111, 5)
+direction = Vector3(0, 0, 0)
+spread = 150.0
+initial_velocity_max = 14.719999
+gravity = Vector3(0, 0, 0)
+scale_min = 0.01
+scale_max = 0.02
+scale_curve = SubResource("CurveTexture_6dadp")
+scale_over_velocity_max = 12.0
+color = Color(1, 1, 1, 0.49400002)
+color_ramp = SubResource("GradientTexture1D_6dadp")
+
+[node name="FireTrail" type="Area2D" unique_id=491675835]
+collision_layer = 8
+collision_mask = 14
+script = ExtResource("1_u04yt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1441438044]
+shape = SubResource("RectangleShape2D_iy3ni")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1090655288]
+material = SubResource("ShaderMaterial_u04yt")
+use_parent_material = true
+amount = 1200
+texture = ExtResource("3_e6b27")
+lifetime = 0.7
+trail_lifetime = 0.01
+process_material = SubResource("ParticleProcessMaterial_iy3ni")

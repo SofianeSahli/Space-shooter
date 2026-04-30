@@ -20,7 +20,8 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
 
     protected HealthIndicator HealthManager;
     protected AnimatedSprite2D Animator;
-
+    [Export(hintString: "A float to reduce time during death animation")]
+    float timeScaleDeathAnimation;
     protected bool IsDying = false;
     protected bool IsAttacking = false;
 
@@ -48,10 +49,8 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
         TryShoot();
     }
 
-    // 🔹 ABSTRACT → each enemy moves differently
     protected abstract void UpdateMovement(float dt);
 
-    // 🔹 Shooting logic
     protected virtual void TryShoot()
     {
 
@@ -67,14 +66,13 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
         }
     }
 
-    // 🔥 Start attack animation
     protected virtual void StartAttack()
     {
         if (IsDying) return;
 
         if (Animator == null)
         {
-            Shoot(); // fallback
+            Shoot();
             return;
         }
         Animator.Play("Attack");
@@ -82,7 +80,6 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
 
     }
 
-    // 🔥 Called when attack animation ends
     protected virtual void OnAnimationFinished()
     {
         if (Animator.Animation == "Attack")
@@ -115,35 +112,35 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
 
         GetTree().CurrentScene.AddChild(shot);
     }
-    // 💀 Death logic
-    public virtual void OnShouldDie()
+
+
+    public virtual async void OnShouldDie()
     {
         if (IsDying) return;
         IsDying = true;
+
         GiveExperienceToPlayer();
-        foreach (Node child in GetChildren())
-        {
-            if (child != Animator)
-            {
-                child.ProcessMode = ProcessModeEnum.Disabled;
+        DisableChildrenExceptAnimator();
 
-                if (child is CanvasItem canvasItem)
-                    canvasItem.Visible = false;
-            }
-        }
-
-        if (Animator != null)
-        {
-            Animator.Visible = true;
-            Animator.Play("Death");
-
-        }
-        else
-        {
-            QueueFree();
-        }
+        await EnemyDeathHandler.HandleDeath(
+            this,
+            Animator,
+            timeScaleDeathAnimation
+        );
     }
 
+    private void DisableChildrenExceptAnimator()
+    {
+        foreach (Node child in GetChildren())
+        {
+            if (child == Animator) continue;
+
+            child.ProcessMode = ProcessModeEnum.Disabled;
+
+            if (child is CanvasItem canvasItem)
+                canvasItem.Visible = false;
+        }
+    }
 
     protected Vector2 GetSeparationForce()
     {

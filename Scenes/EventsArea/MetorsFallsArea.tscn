@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bhi4g8ivtgf21" path="res://scripts/EventsArea/MetorsFallsArea.cs" id="1_4iwos"]
 
 [node name="MeteorFallsArea" type="Area2D" unique_id=198403118 groups=["EventArea"]]
+collision_layer = 16
 script = ExtResource("1_4iwos")
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1481409989]

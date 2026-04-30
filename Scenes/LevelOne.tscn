@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bkfa7u4pn173w" path="res://Scenes/UI/InGameMenu.tscn" id="8_86mp4"]
 [ext_resource type="PackedScene" uid="uid://bqhx50sd653iu" path="res://Scenes/UI/Hud.tscn" id="8_vhmom"]
 [ext_resource type="PackedScene" uid="uid://dgpgbmfb4sjcw" path="res://Scenes/Parallax.tscn" id="9_86mp4"]
+[ext_resource type="PackedScene" uid="uid://h3vffka84v34" path="res://Scenes/Ennemies/Dreadnought/Dreadnought.tscn" id="9_ufbp1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fcarx"]
 content_margin_left = 4.0
@@ -93,7 +94,7 @@ corner_radius_bottom_right = 150
 corner_radius_bottom_left = 150
 corner_detail = 5
 
-[sub_resource type="Theme" id="Theme_vhmom"]
+[sub_resource type="Theme" id="Theme_86mp4"]
 resource_local_to_scene = true
 default_font = ExtResource("4_ufbp1")
 Button/colors/font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
@@ -158,7 +159,7 @@ color = Color(0.37100083, 0.501479, 0.25678688, 1)
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1342020954]
 
 [node name="Control" parent="HudLayer" unique_id=1141076350 instance=ExtResource("8_vhmom")]
-theme = SubResource("Theme_vhmom")
+theme = SubResource("Theme_86mp4")
 
 [node name="MeteorFallsArea" parent="." unique_id=198403118 instance=ExtResource("7_cvavm")]
 position = Vector2(439, -811)
@@ -181,3 +182,7 @@ script = ExtResource("7_vhmom")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1487283308]
 environment = SubResource("Environment_vhmom")
+
+[node name="Dreadnought" parent="." unique_id=1566359011 instance=ExtResource("9_ufbp1")]
+position = Vector2(3604, 1073)
+MaxMinions = 1

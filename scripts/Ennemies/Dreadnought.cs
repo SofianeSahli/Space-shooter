@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Threading.Tasks;
 
 public partial class Dreadnought : BaseEnnemy
 {
@@ -86,14 +87,12 @@ public partial class Dreadnought : BaseEnnemy
 	{
 		currentMinions = Mathf.Max(0, currentMinions - 1);
 	}
+
 	public override void OnShouldDie()
 	{
-		base.OnShouldDie();
-
-		// optional: stop spawning immediately
 		spawnTimer = float.MaxValue;
+		base.OnShouldDie();
 	}
-
 	public override void OnTookDamage(float current, float max)
 	{
 		// throw new NotImplementedException();

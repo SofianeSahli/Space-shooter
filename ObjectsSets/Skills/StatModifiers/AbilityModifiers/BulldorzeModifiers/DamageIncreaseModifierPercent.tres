@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="StatModifier" format=3 uid="uid://b8c5lsfwjffqb"]
 
-[ext_resource type="Resource" uid="uid://dwhp21h6lkjwl" path="res://ObjectsSets/Skills/Actives/BulldozerCounterMeasureSkillData.tres" id="1_mr5j5"]
 [ext_resource type="Script" uid="uid://ce2mo2lb6ijwe" path="res://scripts/Resources/Skills/StatModifier.cs" id="1_n473s"]
 
 [resource]
@@ -9,5 +8,5 @@ Stat = 8
 Type = 1
 Value = 0.1
 IsPlayerModifer = false
-UpdatableAbility = ExtResource("1_mr5j5")
+UpdatableAbilityId = "BullDozer"
 metadata/_custom_type_script = "uid://ce2mo2lb6ijwe"

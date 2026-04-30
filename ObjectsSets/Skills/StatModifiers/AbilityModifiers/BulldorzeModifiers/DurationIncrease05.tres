@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatModifier" format=3 uid="uid://cxhapi1ola55a"]
+
+[ext_resource type="Script" uid="uid://ce2mo2lb6ijwe" path="res://scripts/Resources/Skills/StatModifier.cs" id="1_vui46"]
+
+[resource]
+script = ExtResource("1_vui46")
+Stat = 10
+Value = 0.25
+IsPlayerModifer = false
+UpdatableAbilityId = "BullDozer"
+metadata/_custom_type_script = "uid://ce2mo2lb6ijwe"

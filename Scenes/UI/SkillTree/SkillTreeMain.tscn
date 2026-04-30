@@ -5,23 +5,45 @@
 [ext_resource type="Script" uid="uid://bertbauuynf7o" path="res://scripts/General/HUD/InGameMenu/SkillTree/SkillTreeUI.cs" id="2_4lr2p"]
 [ext_resource type="StyleBox" uid="uid://cc3ksr8eallrj" path="res://Styles/BoxStyleContainer.tres" id="2_65cii"]
 [ext_resource type="PackedScene" uid="uid://b647txpyelpiv" path="res://Scenes/UI/ToolTip.tscn" id="3_ni603"]
-[ext_resource type="Resource" uid="uid://bq13cqu8odexw" path="res://ObjectsSets/Skills/SkillPrefab/HealthIncreasePrefab1.tres" id="4_u3tds"]
-[ext_resource type="Resource" uid="uid://ba6t888woj77k" path="res://ObjectsSets/Skills/SkillPrefab/HealthIncreasePrefab2.tres" id="5_u3tds"]
+[ext_resource type="Resource" uid="uid://cn0lhhp6wlf1w" path="res://ObjectsSets/Skills/SkillNode/HealthIncrease_1.tres" id="4_1hc50"]
+[ext_resource type="Resource" uid="uid://dbtg63wu7segq" path="res://ObjectsSets/Skills/SkillNode/HealthIncrease_2.tres" id="5_dyoia"]
+[ext_resource type="Resource" uid="uid://c8pl23i5rgjwf" path="res://ObjectsSets/Skills/SkillNode/SpeedIncrease_1.tres" id="6_f14fx"]
 [ext_resource type="Texture2D" uid="uid://crormwj6fbhjv" path="res://arts/Rectangle 1.png" id="6_l1545"]
-[ext_resource type="Resource" uid="uid://c60maacvcbn15" path="res://ObjectsSets/Skills/SkillPrefab/BlinkPrefab.tres" id="6_u3tds"]
-[ext_resource type="Resource" uid="uid://d04wxvdyc6e1t" path="res://ObjectsSets/Skills/SkillPrefab/FlatSpeedIncreasePrefab1.tres" id="7_65cii"]
-[ext_resource type="Resource" uid="uid://cpsyubp5xtge1" path="res://ObjectsSets/Skills/SkillPrefab/AccelerationIncreasePrefab1.tres" id="8_u3tds"]
-[ext_resource type="Resource" uid="uid://djbiho56k78an" path="res://ObjectsSets/Skills/SkillPrefab/ChargedShotPrefab1.tres" id="9_l2hxr"]
-[ext_resource type="Resource" uid="uid://5iq25i6aofd1" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/BulldozerCounterMeasurePrefab.tres" id="10_tqwnh"]
-[ext_resource type="Resource" uid="uid://csd71423uuaw7" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerDamageIncrease_1.tres" id="11_l2hxr"]
-[ext_resource type="Resource" uid="uid://bk1nj6roq2au1" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerDamageIncrease_2.tres" id="12_tqwnh"]
-[ext_resource type="Resource" uid="uid://bk1ogkr4cb5qp" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_1.tres" id="13_tqwnh"]
-[ext_resource type="Resource" uid="uid://befnur7bprytd" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_2.tres" id="14_6y713"]
-[ext_resource type="Resource" uid="uid://tflpuhx8u25b" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_3.tres" id="15_stx11"]
-[ext_resource type="Resource" uid="uid://cqjr2xxxftd7f" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_4.tres" id="16_51st5"]
-[ext_resource type="Resource" uid="uid://co8ylnlg8vvhr" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_5.tres" id="17_piwud"]
-[ext_resource type="Resource" uid="uid://cqenktie8p0di" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_6.tres" id="18_1hc50"]
-[ext_resource type="Resource" uid="uid://bbxent8bq06pn" path="res://ObjectsSets/Skills/SkillPrefab/Abilities/Bulldozer/Modifiers/BulldozerCooldownReductionFlat_7.tres" id="19_dyoia"]
+[ext_resource type="Resource" uid="uid://dcvv27h1rwmvm" path="res://ObjectsSets/Skills/SkillNode/Blink/Blink.tres" id="7_12nvm"]
+[ext_resource type="Resource" uid="uid://b4hkbd1fdeul7" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/BulldozerNode.tres" id="8_b1igp"]
+[ext_resource type="Resource" uid="uid://cyrj7wa2hy7tw" path="res://ObjectsSets/Skills/SkillNode/AccelerationIncrease_1.tres" id="9_ny4ll"]
+[ext_resource type="Resource" uid="uid://cj5e0wwsoyw58" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/CoolDownReductionFlat_7.tres" id="10_dkv6m"]
+[ext_resource type="Resource" uid="uid://cnilxjk84o3oj" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/CoolDownReductionFlat_6.tres" id="11_2nrg5"]
+[ext_resource type="Resource" uid="uid://d0cahyjqjqv00" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/CoolDownReductionFlat_5.tres" id="12_7y17h"]
+[ext_resource type="Resource" uid="uid://nvo8xp4gql8d" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/CoolDownReductionFlat_4.tres" id="13_6xbph"]
+[ext_resource type="Resource" uid="uid://t2b4gdlw4yc1" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/CoolDownReductionFlat_1.tres" id="13_6y713"]
+[ext_resource type="Resource" uid="uid://c8tiixm7qvf3" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/CoolDownReductionFlat_3.tres" id="14_irlwu"]
+[ext_resource type="Resource" uid="uid://c7tifw1jc7e1v" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/CoolDownReductionFlat_2.tres" id="15_lysng"]
+[ext_resource type="Resource" uid="uid://ccnqryhuxin48" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/10PercentDamageIncrease_2.tres" id="17_ppnv1"]
+[ext_resource type="Resource" uid="uid://dl2ea7yxryecf" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/10PercentDamageIncrease_1.tres" id="18_rlgad"]
+[ext_resource type="Resource" uid="uid://d2iegx7kk4rbe" path="res://ObjectsSets/Skills/SkillNode/EnableChargedShot.tres" id="19_dyoia"]
+[ext_resource type="Resource" uid="uid://b7f46i165st0j" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/DurationIncrease05_01.tres" id="20_7y17h"]
+[ext_resource type="Resource" uid="uid://rxdqxi2ebjiu" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/DurationIncrease05_02.tres" id="21_6xbph"]
+[ext_resource type="Resource" uid="uid://s0swxtiknbwb" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/DurationIncrease05_03.tres" id="22_irlwu"]
+[ext_resource type="Resource" uid="uid://ce62ixfopr5ve" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/DurationIncrease05_04.tres" id="23_lysng"]
+[ext_resource type="Resource" uid="uid://d2s5h7dmeitry" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/DurationIncrease05_05.tres" id="24_ppnv1"]
+[ext_resource type="Resource" uid="uid://dccc6thklqbx8" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/DurationIncrease05_06.tres" id="25_rlgad"]
+[ext_resource type="Resource" uid="uid://dfxtk0uhda6mw" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/Modifiers/DurationIncrease05_07.tres" id="26_6qoet"]
+[ext_resource type="Resource" uid="uid://cpvr0rc4rq767" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/CoolDownReductionFlat_1.tres" id="27_5nawg"]
+[ext_resource type="Resource" uid="uid://ixsjuklqc56v" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/CoolDownReductionFlat_2.tres" id="28_g2tdg"]
+[ext_resource type="Resource" uid="uid://du58xh5bskxbb" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/CoolDownReductionFlat_3.tres" id="29_y0kvp"]
+[ext_resource type="Resource" uid="uid://cemwefep3ky3w" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/CoolDownReductionFlat_4.tres" id="30_o0lfh"]
+[ext_resource type="Resource" uid="uid://bflx0fufmu05" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/CoolDownReductionFlat_5.tres" id="31_b0tye"]
+[ext_resource type="Resource" uid="uid://clphky7q0pgo6" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/CoolDownReductionFlat_6.tres" id="32_apmb1"]
+[ext_resource type="Resource" uid="uid://cx2y8xb6fc5lj" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/CoolDownReductionFlat_7.tres" id="33_ne4s1"]
+[ext_resource type="Resource" uid="uid://dmu5w0aavaokm" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/RangeIncreaseFlat_1.tres" id="34_rlgre"]
+[ext_resource type="Resource" uid="uid://c5ato134wkhnn" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/RangeIncreaseFlat_2.tres" id="35_l4p1t"]
+[ext_resource type="Resource" uid="uid://crpayjbyo5wvr" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/RangeIncreaseFlat_3.tres" id="36_xbw6l"]
+[ext_resource type="Resource" uid="uid://cd2lrjfo8uia1" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/RangeIncreaseFlat_4.tres" id="37_3en2c"]
+[ext_resource type="Resource" uid="uid://c2xki8h0kr1ts" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/RangeIncreaseFlat_5.tres" id="38_4y5a3"]
+[ext_resource type="Resource" uid="uid://db5vv7qybfee1" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/RangeIncreaseFlat_6.tres" id="39_wrvtj"]
+[ext_resource type="Resource" uid="uid://m5ykok7loeax" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/RangeIncreaseFlat_7.tres" id="40_y1qjl"]
+[ext_resource type="Resource" uid="uid://bi25yr7rb5yhs" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/EnableFireTrail.tres" id="41_l4p1t"]
 
 [node name="SkillTree" type="Control" unique_id=1577632638]
 layout_mode = 3
@@ -127,57 +149,21 @@ size = Vector2i(1280, 720)
 render_target_update_mode = 4
 
 [node name="NodeLayer" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=419270200 node_paths=PackedStringArray("Camera2D", "LinesRoot", "ToolTip")]
-position = Vector2(934, 462)
+position = Vector2(934, 463)
 script = ExtResource("2_4lr2p")
 Camera2D = NodePath("Camera2D")
 LinesRoot = NodePath("Line2D")
-SkillButtons = Array[Object]([ExtResource("4_u3tds"), ExtResource("5_u3tds"), ExtResource("6_u3tds"), ExtResource("7_65cii"), ExtResource("8_u3tds"), ExtResource("9_l2hxr"), ExtResource("10_tqwnh"), ExtResource("11_l2hxr"), ExtResource("12_tqwnh"), ExtResource("13_tqwnh"), ExtResource("14_6y713"), ExtResource("15_stx11"), ExtResource("16_51st5"), ExtResource("17_piwud"), ExtResource("18_1hc50"), ExtResource("19_dyoia")])
+SkillButtons = Array[Object]([ExtResource("4_1hc50"), ExtResource("5_dyoia"), ExtResource("6_f14fx"), ExtResource("7_12nvm"), ExtResource("8_b1igp"), ExtResource("9_ny4ll"), ExtResource("10_dkv6m"), ExtResource("11_2nrg5"), ExtResource("12_7y17h"), ExtResource("13_6xbph"), ExtResource("14_irlwu"), ExtResource("15_lysng"), ExtResource("13_6y713"), ExtResource("17_ppnv1"), ExtResource("18_rlgad"), ExtResource("19_dyoia"), ExtResource("20_7y17h"), ExtResource("21_6xbph"), ExtResource("22_irlwu"), ExtResource("23_lysng"), ExtResource("24_ppnv1"), ExtResource("25_rlgad"), ExtResource("26_6qoet"), ExtResource("27_5nawg"), ExtResource("28_g2tdg"), ExtResource("29_y0kvp"), ExtResource("30_o0lfh"), ExtResource("31_b0tye"), ExtResource("32_apmb1"), ExtResource("33_ne4s1"), ExtResource("34_rlgre"), ExtResource("35_l4p1t"), ExtResource("36_xbw6l"), ExtResource("37_3en2c"), ExtResource("38_4y5a3"), ExtResource("39_wrvtj"), ExtResource("40_y1qjl"), ExtResource("41_l4p1t")])
 ToolTip = NodePath("../../../ToolTip")
+SkillNodeScene = ExtResource("1_g6b2x")
+DragSpeed = 12.0
+ZoomSpeed = 2.0
 
 [node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport/NodeLayer" unique_id=864375318]
 
 [node name="Line2D" type="Line2D" parent="SubViewportContainer/SubViewport/NodeLayer" unique_id=709829047]
 
 [node name="SkillsContainer" type="Node2D" parent="SubViewportContainer/SubViewport/NodeLayer" unique_id=1569985112]
-
-[node name="HealthIncrease2" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=151780168 instance=ExtResource("1_g6b2x")]
-
-[node name="BulldozerDamageIncreasePercent1" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=344618298 instance=ExtResource("1_g6b2x")]
-
-[node name="BulldozerDamageIncreasePercent2" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1742575432 instance=ExtResource("1_g6b2x")]
-
-[node name="BulldozerCooldownReductionFlat1" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1326734439 instance=ExtResource("1_g6b2x")]
-
-[node name="BulldozerCooldownReductionFlat2" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1824949303 instance=ExtResource("1_g6b2x")]
-
-[node name="BulldozerCooldownReductionFlat3" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1443263066 instance=ExtResource("1_g6b2x")]
-
-[node name="BulldozerCooldownReductionFlat4" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=54931002 instance=ExtResource("1_g6b2x")]
-
-[node name="BulldozerCooldownReductionFlat5" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=940040767 instance=ExtResource("1_g6b2x")]
-
-[node name="BulldozerCooldownReductionFlat6" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=2007923045 instance=ExtResource("1_g6b2x")]
-
-[node name="BulldozerCooldownReductionFlat7" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=979679846 instance=ExtResource("1_g6b2x")]
-
-[node name="Blink" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=2100685575 instance=ExtResource("1_g6b2x")]
-z_index = 50
-position = Vector2(-498, -100)
-
-[node name="HealthIncrease1" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=2067446555 instance=ExtResource("1_g6b2x")]
-position = Vector2(72, -138)
-
-[node name="SpeedFlatModifier" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1733553010 instance=ExtResource("1_g6b2x")]
-position = Vector2(-269, -189)
-
-[node name="AccelerationIncrease1" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1050785562 instance=ExtResource("1_g6b2x")]
-position = Vector2(-157, -265)
-
-[node name="ChargedShot" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=1500133562 instance=ExtResource("1_g6b2x")]
-position = Vector2(-245, 0)
-
-[node name="Bulldozer" parent="SubViewportContainer/SubViewport/NodeLayer/SkillsContainer" unique_id=294522692 instance=ExtResource("1_g6b2x")]
-position = Vector2(-456, 17)
 
 [node name="Parallax2D" type="Parallax2D" parent="SubViewportContainer/SubViewport/NodeLayer" unique_id=1257760947]
 show_behind_parent = true

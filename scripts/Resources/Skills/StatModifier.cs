@@ -8,7 +8,9 @@ public partial class StatModifier : Resource
     [Export] public float Duration = -1f;
     [Export] public SourcesIds SourceId;
     [Export] public bool IsPlayerModifer = true;
-    [Export] public SkillsData UpdatableAbility;
+    [Export] public AbilityPassive Passive;
+    [Export] public bool EnablePassive = false;
+    [Export] public string UpdatableAbilityId;
 }
 
 

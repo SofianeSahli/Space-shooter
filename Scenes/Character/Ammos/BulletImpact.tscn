@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dgmwnfupaujhx"]
 
 [ext_resource type="Script" uid="uid://f3mxggdwqqjh" path="res://scripts/LaserImpact.cs" id="1_ltu8l"]
+[ext_resource type="Texture2D" uid="uid://brjrp01hnp4cc" path="res://Sans titre.png" id="1_oli1v"]
 
 [sub_resource type="Shader" id="Shader_bcfog"]
 code = "shader_type canvas_item;
@@ -63,14 +64,16 @@ anim_speed_min = 10.61
 anim_speed_max = 12.04
 anim_speed_curve = SubResource("CurveTexture_ltu8l")
 
-[node name="LaserImpact" type="Node2D" unique_id=63115141]
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1149037743]
+[node name="GPUParticles2D" type="GPUParticles2D" unique_id=1149037743]
+modulate = Color(1.5, 1.5, 1.5, 1)
 material = SubResource("ShaderMaterial_ltu8l")
 emitting = false
-amount = 150
+amount = 250
+texture = ExtResource("1_oli1v")
+lifetime = 0.5
 one_shot = true
-explosiveness = 0.83
-trail_lifetime = 2.49
+explosiveness = 0.5
+randomness = 1.0
+trail_lifetime = 1.37
 process_material = SubResource("ParticleProcessMaterial_bcfog")
 script = ExtResource("1_ltu8l")

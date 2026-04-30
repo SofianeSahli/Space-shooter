@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillNodeData" format=3 uid="uid://cd2lrjfo8uia1"]
+
+[ext_resource type="Resource" uid="uid://crpayjbyo5wvr" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/RangeIncreaseFlat_3.tres" id="1_7ln15"]
+[ext_resource type="Resource" uid="uid://dv4iedo2k7cq2" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Blink/DistanceIncreaseFlat.tres" id="2_nqwum"]
+[ext_resource type="Script" uid="uid://dcpyucy7jdida" path="res://scripts/Resources/Skills/SkillNodeData.cs" id="3_433gi"]
+
+[resource]
+script = ExtResource("3_433gi")
+Skill = ExtResource("2_nqwum")
+Requirements = Array[Object]([ExtResource("1_7ln15")])
+metadata/_custom_type_script = "uid://dcpyucy7jdida"

@@ -7,8 +7,12 @@
 [ext_resource type="Resource" uid="uid://dknnkh2t2lb0v" path="res://ObjectsSets/Skills/Passives/EnableChargedShot.tres" id="4_45m60"]
 [ext_resource type="Resource" uid="uid://dwhp21h6lkjwl" path="res://ObjectsSets/Skills/Actives/BulldozerCounterMeasureSkillData.tres" id="5_8vokg"]
 [ext_resource type="Resource" uid="uid://b1jnukjix0v5r" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Bulldozer/10PercentDamageInc.tres" id="6_f6oyb"]
+[ext_resource type="Resource" uid="uid://sgiwqhjebly6" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Blink/CoolDownReductionFlat.tres" id="7_4ux1p"]
+[ext_resource type="Resource" uid="uid://dovbyd7caqvvn" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Bulldozer/CoolDownReductionFlat.tres" id="8_ypk8k"]
+[ext_resource type="Resource" uid="uid://dugdn7nkh15mo" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Bulldozer/DurationIncrease05.tres" id="9_twq2s"]
+[ext_resource type="Resource" uid="uid://dv4iedo2k7cq2" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Blink/DistanceIncreaseFlat.tres" id="10_0lyo1"]
 
 [resource]
 script = ExtResource("1_sgy7p")
-AllSkills = Array[Object]([ExtResource("1_ffm01"), ExtResource("2_45m60"), ExtResource("3_8vokg"), ExtResource("4_45m60"), ExtResource("5_8vokg"), ExtResource("6_f6oyb")])
+AllSkills = Array[Object]([ExtResource("1_ffm01"), ExtResource("2_45m60"), ExtResource("3_8vokg"), ExtResource("4_45m60"), ExtResource("5_8vokg"), ExtResource("6_f6oyb"), ExtResource("7_4ux1p"), ExtResource("8_ypk8k"), ExtResource("9_twq2s"), ExtResource("10_0lyo1")])
 metadata/_custom_type_script = "uid://cu1slro2e7uuf"

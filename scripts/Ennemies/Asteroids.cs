@@ -111,7 +111,7 @@ public partial class Asteroids : Area2D, IDamageable
 
 	public void OnApplyDamage(float Damage)
 	{
-		healthIndicator.ApplyDamage(Damage);
+		healthIndicator.ApplyDamage(-Damage);
 		TookDamage();
 	}
 

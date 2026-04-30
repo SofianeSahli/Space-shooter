@@ -11,22 +11,18 @@ public partial class BuldozerCounterMeasure : CounterMeasureData
 
         var instance = BulldozerScene.Instantiate<BulldozerScene>();
 
-        // Choose parent safely
         Node2D parent = owner.GetNodeOrNull<Node2D>("Canon")
                         ?? owner.GetTree().CurrentScene as Node2D;
 
         if (parent == null) return;
 
         parent.AddChild(instance);
-
-        instance.GlobalPosition = parent.GlobalPosition;
-        instance.GlobalRotation = parent.GlobalRotation;
+        instance.Position = new Vector2(3f, 9f);
+        instance.Rotation = 0f;
+        instance.Scale = new Vector2(0.5f, 0.5f);
         instance.Duration = stats.Duration.GetValue();
         instance.ImpactDamage = stats.Damage.GetValue();
-        GD.Print(Duration);
-        GD.Print(instance.ImpactDamage);
     }
-
     public override void EmitStillOnCooldown()
     {
         EmitSignal(SignalName.StillOnCooldown);

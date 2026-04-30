@@ -38,7 +38,6 @@ public partial class LoadOutContainer : PanelContainer
 	}
 	private void OnClicked(HoverablePanel panel)
 	{
-		GD.Print("Clicked loadout panel");
 
 		// 🔥 your logic here
 		// open popup, change ammo, etc.

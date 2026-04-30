@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 public class RuntimeAbility
 {
@@ -7,6 +8,7 @@ public class RuntimeAbility
     public StatContainer Cooldown;
     public StatContainer Duration;
     public StatContainer Distance;
+    private HashSet<AbilityPassive> enabledPassives = new();
 
     public RuntimeAbility(CounterMeasureData data)
     {
@@ -20,22 +22,36 @@ public class RuntimeAbility
 
     public void ApplyModifier(StatModifier mod)
     {
-        GD.Print("StatModifier");
-
-        switch (mod.Stat)
+        if (mod.EnablePassive)
         {
-            case StatType.Damage:
-                Damage.AddModifier(mod);
-                break;
-            case StatType.Cooldown:
-                Cooldown.AddModifier(mod);
-                break;
-            case StatType.Duration:
-                Duration.AddModifier(mod);
-                break;
-            case StatType.Range:
-                Distance.AddModifier(mod);
-                break;
+            enabledPassives.Add(mod.Passive);
         }
+        else
+        {
+            switch (mod.Stat)
+            {
+                case StatType.Damage:
+                    Damage.AddModifier(mod);
+                    break;
+
+                case StatType.Cooldown:
+                    Cooldown.AddModifier(mod);
+                    break;
+
+                case StatType.Duration:
+                    Duration.AddModifier(mod);
+                    break;
+
+                case StatType.Range:
+                    Distance.AddModifier(mod);
+                    break;
+            }
+        }
+
+    }
+
+    public bool HasPassive(AbilityPassive passive)
+    {
+        return enabledPassives.Contains(passive);
     }
 }

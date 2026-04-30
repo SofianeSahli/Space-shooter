@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillNodeData" format=3 uid="uid://bflx0fufmu05"]
+
+[ext_resource type="Resource" uid="uid://cemwefep3ky3w" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/CoolDownReductionFlat_4.tres" id="1_gu2rb"]
+[ext_resource type="Resource" uid="uid://sgiwqhjebly6" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Blink/CoolDownReductionFlat.tres" id="2_dq86f"]
+[ext_resource type="Script" uid="uid://dcpyucy7jdida" path="res://scripts/Resources/Skills/SkillNodeData.cs" id="3_117wf"]
+
+[resource]
+script = ExtResource("3_117wf")
+Skill = ExtResource("2_dq86f")
+Requirements = Array[Object]([ExtResource("1_gu2rb")])
+metadata/_custom_type_script = "uid://dcpyucy7jdida"

@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="BlinkCounterMeasure" format=3 uid="uid://cefcmyi42vpcl"]
 
+[ext_resource type="PackedScene" uid="uid://b5b3qr6a03xax" path="res://Scenes/Character/Abilitites/FireTrails.tscn" id="1_3tcjw"]
 [ext_resource type="Script" uid="uid://dvjdnrxbqrrci" path="res://scripts/Resources/CounterMeasures/BlinkCounterMeasure.cs" id="1_saoov"]
 
 [resource]
 script = ExtResource("1_saoov")
+FireTrailScene = ExtResource("1_3tcjw")
 Cooldown = 15.0
 Distance = 200.0
 metadata/_custom_type_script = "uid://dvjdnrxbqrrci"

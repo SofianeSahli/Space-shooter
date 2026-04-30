@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InstantAmmoData" format=3 uid="uid://c6vf32fhghxqq"]
+
+[ext_resource type="Script" uid="uid://dnq4oq3h7ey12" path="res://scripts/Resources/Ammos/InstantAmmoData.cs" id="1_e3efv"]
+[ext_resource type="PackedScene" uid="uid://dgmwnfupaujhx" path="res://Scenes/Character/Ammos/BulletImpact.tscn" id="1_jhcw2"]
+[ext_resource type="PackedScene" uid="uid://du1jkwplcn135" path="res://Scenes/Ennemies/Ammos/Waves.tscn" id="1_t7eqm"]
+[ext_resource type="Texture2D" uid="uid://uecvak785j38" path="res://arts/Bullets/Waves/tile000.png" id="1_umqsr"]
+
+[resource]
+script = ExtResource("1_e3efv")
+Damage = 150.0
+Speed = 900.0
+ProjectileScene = ExtResource("1_t7eqm")
+ImpactScene = ExtResource("1_jhcw2")
+Id = "DreadnoughWaveBase"
+Name = "Dreadnough Wave Base"
+Icon = ExtResource("1_umqsr")
+Description = "Good shot"
+metadata/_custom_type_script = "uid://dnq4oq3h7ey12"

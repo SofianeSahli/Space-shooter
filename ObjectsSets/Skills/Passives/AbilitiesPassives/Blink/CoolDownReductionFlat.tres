@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://sgiwqhjebly6"]
+
+[ext_resource type="Texture2D" uid="uid://bnsc0rfk0sost" path="res://arts/MainShip/conveyance.png" id="1_fe0bk"]
+[ext_resource type="Resource" uid="uid://dv8w7gnbl5in7" path="res://ObjectsSets/Skills/StatModifiers/AbilityModifiers/BlinkModifiers/CoolDownReductionFlat.tres" id="2_fe0bk"]
+[ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="3_k7t1p"]
+
+[resource]
+script = ExtResource("3_k7t1p")
+Type = 1
+Modifiers = Array[Object]([ExtResource("2_fe0bk")])
+Id = "CoolDownReductionBlink"
+Name = "Foreign Tech"
+Icon = ExtResource("1_fe0bk")
+Description = "Thanks to some sci-fi technology you can blink more often"
+metadata/_custom_type_script = "uid://dfpt11c70hvfx"

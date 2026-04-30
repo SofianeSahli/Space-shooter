@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://dv4iedo2k7cq2"]
+
+[ext_resource type="Resource" uid="uid://b60r0dfy4y5tj" path="res://ObjectsSets/Skills/StatModifiers/AbilityModifiers/BlinkModifiers/DistanceIncreaseFlat.tres" id="1_cgrlh"]
+[ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="1_n8uj3"]
+[ext_resource type="Texture2D" uid="uid://bnsc0rfk0sost" path="res://arts/MainShip/conveyance.png" id="1_r2r7v"]
+
+[resource]
+script = ExtResource("1_n8uj3")
+Type = 1
+Modifiers = Array[Object]([ExtResource("1_cgrlh")])
+Id = "BlinkRangeIncreaseFlat"
+Name = "Longstep Protocol"
+Icon = ExtResource("1_r2r7v")
+Description = "nhances blink range, enabling safer disengage and wider engagement angles."
+metadata/_custom_type_script = "uid://dfpt11c70hvfx"

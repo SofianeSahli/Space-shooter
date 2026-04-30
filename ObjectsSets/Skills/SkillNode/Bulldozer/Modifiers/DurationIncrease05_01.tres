@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillNodeData" format=3 uid="uid://b7f46i165st0j"]
+
+[ext_resource type="Script" uid="uid://dcpyucy7jdida" path="res://scripts/Resources/Skills/SkillNodeData.cs" id="1_2b2os"]
+[ext_resource type="Resource" uid="uid://b4hkbd1fdeul7" path="res://ObjectsSets/Skills/SkillNode/Bulldozer/BulldozerNode.tres" id="1_mgg35"]
+[ext_resource type="Resource" uid="uid://dugdn7nkh15mo" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Bulldozer/DurationIncrease05.tres" id="2_w5kmc"]
+
+[resource]
+script = ExtResource("1_2b2os")
+Skill = ExtResource("2_w5kmc")
+Requirements = Array[Object]([ExtResource("1_mgg35")])
+metadata/_custom_type_script = "uid://dcpyucy7jdida"

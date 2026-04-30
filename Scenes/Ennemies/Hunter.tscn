@@ -2,17 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bufpix5w161is" path="res://scripts/Ennemies/Hunter.cs" id="1_40fbp"]
 [ext_resource type="Resource" uid="uid://dbhcs36bniu8r" path="res://ObjectsSets/Ennemies/Ammos/BaseShotHunter.tres" id="2_lq5tq"]
-[ext_resource type="Texture2D" uid="uid://u7a4mxist08h" path="res://arts/Ennemies/Hunter/Engine/tile000.png" id="3_2kle7"]
-[ext_resource type="Texture2D" uid="uid://dqvt8s26pmtt2" path="res://arts/Ennemies/Hunter/Engine/tile001.png" id="4_txox5"]
-[ext_resource type="Texture2D" uid="uid://c1df2u7vu4b1o" path="res://arts/Ennemies/Hunter/Engine/tile002.png" id="5_3yj56"]
-[ext_resource type="Texture2D" uid="uid://d1a85hq0e4esg" path="res://arts/Ennemies/Hunter/Engine/tile003.png" id="6_os6xu"]
-[ext_resource type="Texture2D" uid="uid://c8vw4om3wjx8u" path="res://arts/Ennemies/Hunter/Engine/tile004.png" id="7_emrja"]
-[ext_resource type="Texture2D" uid="uid://c5eylherrijd" path="res://arts/Ennemies/Hunter/Engine/tile005.png" id="8_7e7gl"]
-[ext_resource type="Texture2D" uid="uid://b0ubwnl72afuc" path="res://arts/Ennemies/Hunter/Engine/tile006.png" id="9_5gd00"]
-[ext_resource type="Texture2D" uid="uid://p6p622xqp6me" path="res://arts/Ennemies/Hunter/Engine/tile007.png" id="10_hnmqe"]
-[ext_resource type="Texture2D" uid="uid://byplllifyq7q0" path="res://arts/Ennemies/Hunter/Engine/tile008.png" id="11_t2t0m"]
-[ext_resource type="Texture2D" uid="uid://ctlrxghdqppua" path="res://arts/Ennemies/Hunter/Engine/tile009.png" id="12_4bgcr"]
+[ext_resource type="Texture2D" uid="uid://brjrp01hnp4cc" path="res://Sans titre.png" id="4_vygg1"]
+[ext_resource type="Shader" uid="uid://dvvkdk1upld75" path="res://Shaders/ExplosionShader.gdshader" id="5_t2t0m"]
 [ext_resource type="Texture2D" uid="uid://dyuo55vqs6pwr" path="res://arts/Ennemies/Hunter/Attack/tile000.png" id="13_lq5tq"]
+[ext_resource type="Shader" uid="uid://ct0p7xkem84kn" path="res://Shaders/GlowShader.gdshader" id="13_mt2m2"]
 [ext_resource type="Texture2D" uid="uid://u53h2vur0dr5" path="res://arts/Ennemies/Hunter/DeahtAnimation/tile000.png" id="14_4bgcr"]
 [ext_resource type="Texture2D" uid="uid://d17ceep3by2xq" path="res://arts/Ennemies/Hunter/Attack/tile001.png" id="14_mt2m2"]
 [ext_resource type="Texture2D" uid="uid://broswxrrm64cf" path="res://arts/Ennemies/Hunter/DeahtAnimation/tile001.png" id="15_q437s"]
@@ -28,43 +21,58 @@
 [ext_resource type="PackedScene" uid="uid://cdkpg2eimdqrc" path="res://Scenes/Ennemies/HealthIndicator.tscn" id="21_4bgcr"]
 [ext_resource type="Texture2D" uid="uid://cep3cipnjy40r" path="res://arts/Ennemies/Hunter/DeahtAnimation/tile007.png" id="21_mt2m2"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_40fbp"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_2kle7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_txox5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_3yj56")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_os6xu")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_emrja")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_7e7gl")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_5gd00")
-}, {
-"duration": 1.0,
-"texture": ExtResource("10_hnmqe")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_t2t0m")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_4bgcr")
-}],
-"loop": true,
-"name": &"Boost",
-"speed": 5.0
-}]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vygg1"]
+shader = ExtResource("13_mt2m2")
+shader_parameter/glow_color = Color(0.2, 0.8, 1, 1)
+shader_parameter/speed = 250.0
+shader_parameter/intensity = 1.0
+shader_parameter/threshold = 0.5
+
+[sub_resource type="Gradient" id="Gradient_vygg1"]
+offsets = PackedFloat32Array(0, 0.29773462, 0.69902915, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.34509805, 0.69803923, 0.63529414, 1, 0.79607844, 1, 1, 1, 0.7529412, 0.27058825, 0.10980392, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jteuf"]
+gradient = SubResource("Gradient_vygg1")
+width = 1
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_02yp7"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5nfm3"]
+particle_flag_align_y = true
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 1.5
+angle_min = 15.0000105
+angle_max = 25.000011
+inherit_velocity_ratio = -1.0
+direction = Vector3(0, -1, 0)
+spread = 0.0
+flatness = 1.0
+directional_velocity_min = 1.0
+directional_velocity_max = 1.0
+directional_velocity_curve = SubResource("CurveXYZTexture_02yp7")
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 19.999998
+radial_accel_max = 19.999998
+scale_min = 0.049999997
+scale_max = 0.9
+color_ramp = SubResource("GradientTexture1D_jteuf")
+color_initial_ramp = SubResource("GradientTexture1D_jteuf")
+turbulence_enabled = true
+turbulence_noise_strength = 20.0
+turbulence_noise_scale = 3.0
+turbulence_noise_speed = Vector3(0.1, 0, 0)
+turbulence_initial_displacement_min = -0.9999985
+turbulence_initial_displacement_max = -0.9999985
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4bgcr"]
+shader = ExtResource("5_t2t0m")
+shader_parameter/glow_color = Color(0.6862745, 0.53333336, 0.1254902, 1)
+shader_parameter/intensity = 60.0
+shader_parameter/progress = 0.0
+shader_parameter/enabled = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vygg1"]
 animations = [{
@@ -131,7 +139,8 @@ SlowRadius = 150.0
 PrimaryLoadOut = ExtResource("2_lq5tq")
 Speed = 300.0
 Acceleration = 150.0
-ShootCooldown = 0.5
+ShootCooldown = 1.0
+timeScaleDeathAnimation = 0.9
 
 [node name="HitboxCollider" type="CollisionPolygon2D" parent="." unique_id=1035171907]
 visibility_layer = 9
@@ -153,16 +162,20 @@ polygon = PackedVector2Array(-8, -4, -11, -10, -12, -8, -12, -2, -12, 5, -10, 7,
 [node name="Cannon" type="Marker2D" parent="." unique_id=260046049]
 position = Vector2(0, -13)
 
-[node name="EngineAnimator" type="AnimatedSprite2D" parent="." unique_id=1877035423]
-position = Vector2(0, 2.5)
-sprite_frames = SubResource("SpriteFrames_40fbp")
-animation = &"Boost"
-autoplay = "Boost"
-frame_progress = 0.11111111
-speed_scale = 80.0
+[node name="LeftTrails" type="GPUParticles2D" parent="." unique_id=994354644]
+material = SubResource("ShaderMaterial_vygg1")
+position = Vector2(0, 9)
+amount = 260
+texture = ExtResource("4_vygg1")
+lifetime = 0.03
+draw_order = 0
+trail_enabled = true
+trail_lifetime = 1.0
+process_material = SubResource("ParticleProcessMaterial_5nfm3")
 
 [node name="Animator" type="AnimatedSprite2D" parent="." unique_id=2143555662]
 process_mode = 3
+material = SubResource("ShaderMaterial_4bgcr")
 sprite_frames = SubResource("SpriteFrames_vygg1")
 animation = &"Attack"
 speed_scale = 2.0

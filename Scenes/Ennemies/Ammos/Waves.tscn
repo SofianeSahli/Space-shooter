@@ -1,26 +1,20 @@
 [gd_scene format=3 uid="uid://du1jkwplcn135"]
 
-[ext_resource type="Script" uid="uid://dlbfvnciyempm" path="res://scripts/Player/Ammos/Bullet.cs" id="1_7wtmo"]
+[ext_resource type="Script" uid="uid://d35w4tjtcvf3d" path="res://scripts/General/Ammos/BaseShot.cs" id="1_7wtmo"]
 [ext_resource type="Texture2D" uid="uid://uecvak785j38" path="res://arts/Bullets/Waves/tile000.png" id="1_iq6jx"]
 [ext_resource type="Texture2D" uid="uid://b12osca6lcnp2" path="res://arts/Bullets/Waves/tile001.png" id="2_7wtmo"]
-[ext_resource type="Script" uid="uid://sahnndrvahn0" path="res://scripts/Items/Ammos/AmmoData.cs" id="2_wckyp"]
-[ext_resource type="PackedScene" uid="uid://dgmwnfupaujhx" path="res://Scenes/Character/Ammos/BulletImpact.tscn" id="3_0mqba"]
+[ext_resource type="Shader" uid="uid://ct0p7xkem84kn" path="res://Shaders/GlowShader.gdshader" id="2_wckyp"]
 [ext_resource type="Texture2D" uid="uid://6p3jheubgt52" path="res://arts/Bullets/Waves/tile002.png" id="3_wckyp"]
 [ext_resource type="Texture2D" uid="uid://bghx08qfuihc6" path="res://arts/Bullets/Waves/tile003.png" id="4_0mqba"]
 [ext_resource type="Texture2D" uid="uid://cpv5j8y5pmo45" path="res://arts/Bullets/Waves/tile004.png" id="5_6mpmg"]
 [ext_resource type="Texture2D" uid="uid://c51mk4cxvb1t4" path="res://arts/Bullets/Waves/tile005.png" id="6_dv6r1"]
 
-[sub_resource type="Resource" id="Resource_0mqba"]
-script = ExtResource("2_wckyp")
-Speed = 950.0
-ImpactScene = ExtResource("3_0mqba")
-ImpactDamage = 70.0
-DesiredScale = Vector2(1, 1)
-Id = "DreadnoughtWave"
-Name = "Dreadnought Wave"
-Icon = ExtResource("1_iq6jx")
-Description = "Dreadnought Wave"
-metadata/_custom_type_script = "uid://sahnndrvahn0"
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0mqba"]
+shader = ExtResource("2_wckyp")
+shader_parameter/glow_color = Color(0.9647059, 0.5803922, 0.09803922, 1)
+shader_parameter/speed = 5.0
+shader_parameter/intensity = 6.0
+shader_parameter/threshold = 0.5
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rvbgt"]
 animations = [{
@@ -77,14 +71,15 @@ angular_velocity_min = -1.6093254e-05
 angular_velocity_max = -1.6093254e-05
 gravity = Vector3(0, 0, 0)
 
-[node name="Waves" type="Area2D" unique_id=1586390607]
-scale = Vector2(2, 2)
+[node name="Waves" type="Area2D" unique_id=1586390607 node_paths=PackedStringArray("VisibleOnScreenNotifier2D")]
+scale = Vector2(3, 3)
 collision_layer = 8
 collision_mask = 3
 script = ExtResource("1_7wtmo")
-AmmoStat = SubResource("Resource_0mqba")
+VisibleOnScreenNotifier2D = NodePath("VisibleOnScreenNotifier2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1914012950]
+material = SubResource("ShaderMaterial_0mqba")
 sprite_frames = SubResource("SpriteFrames_rvbgt")
 animation = &"Default"
 autoplay = "Default"
@@ -100,6 +95,10 @@ shape = SubResource("RectangleShape2D_7wtmo")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=749737946]
 position = Vector2(1, 2)
-amount = 700
+amount = 260
 texture = SubResource("GradientTexture2D_wckyp")
+trail_enabled = true
+trail_lifetime = 0.09999999999999999
 process_material = SubResource("ParticleProcessMaterial_0mqba")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2133385045]

@@ -25,30 +25,33 @@ use_hdr = true
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.40293038, 0.22948337), 0.0, 0.0, 0, 0, Vector2(0.989011, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_mpf4q"]
+[sub_resource type="CurveTexture" id="CurveTexture_kkho4"]
 curve = SubResource("Curve_rw787")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x4jut"]
 lifetime_randomness = 0.3
 particle_flag_disable_z = true
-emission_shape = 2
-emission_sphere_radius = 25.0
-velocity_pivot = Vector3(12, 12, 0)
-direction = Vector3(0, 5, 0)
+emission_shape = 1
+emission_sphere_radius = 20.0
+direction = Vector3(0, 1, 0)
+spread = 0.0
+flatness = 0.643
 initial_velocity_min = 217.2
-initial_velocity_max = 562.06
+initial_velocity_max = 467.34998
 gravity = Vector3(0, 0, 0)
 scale_min = 0.19999999
 scale_max = 1.1999999
-scale_curve = SubResource("CurveTexture_mpf4q")
+scale_curve = SubResource("CurveTexture_kkho4")
+anim_speed_min = 1.11
 anim_speed_max = 16.0
 
-[node name="BulletRed" type="Area2D" unique_id=1921236181]
+[node name="BulletRed" type="Area2D" unique_id=1921236181 node_paths=PackedStringArray("VisibleOnScreenNotifier2D")]
 scale = Vector2(0.5, 0.5)
 collision_layer = 8
 collision_mask = 6
 input_pickable = false
 script = ExtResource("1_a6rur")
+VisibleOnScreenNotifier2D = NodePath("VisibleOnScreenNotifier2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=941637696]
 modulate = Color(1, 0.72156864, 0.6784314, 1)
@@ -68,13 +71,13 @@ MinStrength = 160.0
 MaxStrength = 250.0
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=937856281]
-position = Vector2(0, 2)
-amount = 900
+position = Vector2(2, 12)
+amount = 260
 amount_ratio = 0.4585
 sub_emitter = NodePath(".")
 texture = SubResource("GradientTexture2D_kkho4")
+lifetime = 0.1
 trail_enabled = true
-trail_lifetime = 0.01
 trail_sections = 3
 trail_section_subdivisions = 1
 process_material = SubResource("ParticleProcessMaterial_x4jut")

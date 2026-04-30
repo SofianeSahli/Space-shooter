@@ -94,7 +94,6 @@ public partial class SkillTreeManager : Node2D
                 PlayerStats.Acceleration += mod.Value;
                 break;
             case StatType.EnableChargedShot:
-                GD.Print("Enabled");
                 PlayerStats.CanChargeAttack = true;
                 break;
 

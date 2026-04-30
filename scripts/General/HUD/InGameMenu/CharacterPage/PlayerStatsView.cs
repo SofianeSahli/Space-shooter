@@ -12,7 +12,6 @@ public partial class PlayerStatsView : VBoxContainer
 		var player = GetTree().GetFirstNodeInGroup("PlayerObject") as PlayerObject;
 		if (player == null)
 		{
-			GD.PrintErr("Player not found in group 'PlayerObject'");
 			return;
 		}
 		stats = player.GetNode<PlayerStats>("PlayerStats");

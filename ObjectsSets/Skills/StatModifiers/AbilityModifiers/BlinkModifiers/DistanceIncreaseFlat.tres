@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatModifier" format=3 uid="uid://b60r0dfy4y5tj"]
+
+[ext_resource type="Script" uid="uid://ce2mo2lb6ijwe" path="res://scripts/Resources/Skills/StatModifier.cs" id="1_rxhts"]
+
+[resource]
+script = ExtResource("1_rxhts")
+Stat = 11
+Value = 50.0
+IsPlayerModifer = false
+UpdatableAbilityId = "BlinkCounterMeasure"
+metadata/_custom_type_script = "uid://ce2mo2lb6ijwe"

@@ -60,8 +60,8 @@ public partial class AbilitySystem : Node2D
         // Apply already existing modifiers
         foreach (var mod in activeModifiers)
         {
-            if (mod.UpdatableAbility != null &&
-                mod.UpdatableAbility != data)
+            if (mod.UpdatableAbilityId != null &&
+                mod.UpdatableAbilityId != data.Id)
                 continue;
 
             state.Stats.ApplyModifier(mod);
@@ -144,9 +144,9 @@ public partial class AbilitySystem : Node2D
 
         activeModifiers.Add(modifier);
 
-        // 🔥 Ensure all known skills exist BEFORE applying
         if (CounterMeasures != null)
         {
+
             foreach (var skill in CounterMeasures)
             {
                 if (skill == null) continue;
@@ -160,10 +160,7 @@ public partial class AbilitySystem : Node2D
                 continue;
 
             state.Stats ??= new RuntimeAbility(state.SkillsData.Ability);
-
-            // ✅ Correct identity comparison (NO ResourcePath)
-            if (modifier.UpdatableAbility != null &&
-                state.SkillsData != modifier.UpdatableAbility)
+            if (state.SkillsData.Id != modifier.UpdatableAbilityId)
                 continue;
 
             state.Stats.ApplyModifier(modifier);

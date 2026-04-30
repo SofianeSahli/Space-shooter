@@ -13,7 +13,24 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_knqh6"]
 bg_color = Color(1, 0.23137255, 0.23137255, 1)
-corner_radius_top_right = 8
+corner_radius_top_right = 11
+corner_detail = 20
+expand_margin_top = 6.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qwgca"]
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_right = 3
+border_color = Color(0.94509804, 0.98039216, 0.93333334, 1)
+corner_detail = 11
+expand_margin_left = 1.0
+expand_margin_top = 8.0
+expand_margin_right = 1.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c51n0"]
+bg_color = Color(0.13558908, 0.13558908, 0.14078376, 0.72300005)
 expand_margin_top = 8.0
 expand_margin_bottom = 8.0
 
@@ -23,17 +40,20 @@ border_width_left = 3
 border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.94509804, 0.98039216, 0.93333334, 1)
-corner_radius_bottom_right = 8
-corner_detail = 11
+corner_radius_bottom_right = 12
+corner_detail = 20
+expand_margin_left = 1.0
 expand_margin_top = 8.0
+expand_margin_right = 1.0
 expand_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ituet"]
-bg_color = Color(0.09239706, 0.09239707, 0.092397, 1)
+bg_color = Color(0.09279973, 0.09266885, 0.85466254, 1)
 border_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
 corner_radius_bottom_right = 12
+corner_detail = 20
 expand_margin_top = 8.0
-expand_margin_bottom = 8.0
+expand_margin_bottom = 6.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_npgtc"]
 content_margin_left = 8.0
@@ -96,7 +116,7 @@ HealthLabel = NodePath("Box/HealthContainer/HealthBar/HealthLabel")
 
 [node name="Box" type="VBoxContainer" parent="TopLeft" unique_id=705609124]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 15
 
 [node name="HealthContainer" type="VBoxContainer" parent="TopLeft/Box" unique_id=1241375991]
 layout_mode = 2
@@ -113,9 +133,36 @@ size_flags_vertical = 8
 theme = ExtResource("1_8vcfy")
 theme_override_styles/slider = ExtResource("4_45mfi")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_knqh6")
-value = 50.0
+value = 100.0
 
 [node name="HealthLabel" type="Label" parent="TopLeft/Box/HealthContainer/HealthBar" unique_id=535526533]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -10.5
+offset_right = 20.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "710 / 200"
+
+[node name="HealthContainer2" type="VBoxContainer" parent="TopLeft/Box" unique_id=1281388146]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ExperienceBar" type="HSlider" parent="TopLeft/Box/HealthContainer2" unique_id=1037485780]
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("1_8vcfy")
+theme_override_styles/slider = SubResource("StyleBoxFlat_qwgca")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_c51n0")
+value = 100.0
+
+[node name="HealthLabel" type="Label" parent="TopLeft/Box/HealthContainer2/ExperienceBar" unique_id=2053270989]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -200,7 +247,7 @@ text = "Time Alive"
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="BottomContainer" type="HBoxContainer" parent="." unique_id=1279990767]
+[node name="BottomContainer" type="VBoxContainer" parent="." unique_id=1314524786]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0

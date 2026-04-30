@@ -101,7 +101,6 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 
 		var bounds = GameManager.Instance.WorldBounds;
 		float padding = 20f;
-
 		targetPosition = new Vector2(
 			Mathf.Clamp(targetPosition.X, bounds.Position.X + padding, bounds.Position.X + bounds.Size.X - padding),
 			Mathf.Clamp(targetPosition.Y, bounds.Position.Y + padding, bounds.Position.Y + bounds.Size.Y - padding)
@@ -110,7 +109,6 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 		await FadeBlink(1f, 0f);
 		GlobalPosition = targetPosition;
 		Velocity = Vector2.Zero;
-
 		await ToSignal(GetTree().CreateTimer(0.05f), SceneTreeTimer.SignalName.Timeout);
 		blinkMaterial.SetShaderParameter("direction", 1f);
 		await FadeBlink(0f, 1f);
@@ -119,7 +117,6 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 
 	private async Task FadeBlink(float from, float to)
 	{
-		Godot.Engine.TimeScale = 0.4f;
 		var tween = CreateTween();
 
 		tween.TweenMethod(Callable.From((float v) =>
@@ -128,7 +125,6 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 		}), from, to, 0.18f);
 
 		await ToSignal(tween, Tween.SignalName.Finished);
-		Godot.Engine.TimeScale = 1f;
 	}
 
 	private void SpawnFlash()
@@ -136,8 +132,8 @@ public partial class PlayerObject : CharacterBody2D, IDamageable
 		GD.Print("Blink flash!");
 	}
 
-	    public void OnApplyDamage(float Damage)
-    {
-        HealthManager.ApplyDamage(-Damage);
-    }
+	public void OnApplyDamage(float Damage)
+	{
+		HealthManager.ApplyDamage(-Damage);
+	}
 }

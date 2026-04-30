@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://bnfp1wuviux7f"]
+
+[ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="1_7r11q"]
+[ext_resource type="Resource" uid="uid://dqwq88pg1bvbg" path="res://ObjectsSets/Skills/StatModifiers/AbilityModifiers/BlinkModifiers/EnableFireTrails.tres" id="1_30icc"]
+[ext_resource type="Texture2D" uid="uid://bnsc0rfk0sost" path="res://arts/MainShip/conveyance.png" id="1_idgkh"]
+
+[resource]
+script = ExtResource("1_7r11q")
+Type = 1
+Modifiers = Array[Object]([ExtResource("1_30icc")])
+Id = "EnableFireTrail"
+Name = "Blazing Rift"
+Icon = ExtResource("1_idgkh")
+Description = "Blink tears open a searing rift, leaving behind a trail of flames that scorches enemies who dare to follow."
+metadata/_custom_type_script = "uid://dfpt11c70hvfx"

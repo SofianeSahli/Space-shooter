@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillNodeData" format=3 uid="uid://dcvv27h1rwmvm"]
+
+[ext_resource type="Resource" uid="uid://c8pl23i5rgjwf" path="res://ObjectsSets/Skills/SkillNode/SpeedIncrease_1.tres" id="1_jpp88"]
+[ext_resource type="Script" uid="uid://dcpyucy7jdida" path="res://scripts/Resources/Skills/SkillNodeData.cs" id="1_rbmat"]
+[ext_resource type="Resource" uid="uid://cnmjyib6eh7bs" path="res://ObjectsSets/Skills/Actives/BlinkCounterMeasureSkill.tres" id="3_6cjrc"]
+
+[resource]
+script = ExtResource("1_rbmat")
+Skill = ExtResource("3_6cjrc")
+Requirements = Array[Object]([ExtResource("1_jpp88")])
+metadata/_custom_type_script = "uid://dcpyucy7jdida"

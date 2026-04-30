@@ -28,7 +28,7 @@ public enum StatType
     Damage,
     Cooldown,
     Duration,
-    Range
+    Range,
 }
 
 public enum SkillType
@@ -42,4 +42,10 @@ public enum ModifierType
     PercentAdd,
     PercentMult,
     Percent
+}
+
+public enum AbilityPassive
+{
+    FireTrail,
+
 }

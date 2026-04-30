@@ -6,12 +6,13 @@ public partial class BaseShot : Area2D
 	protected float damage;
 	public Vector2 direction;
 	public AmmoData ammoData;
-
+	[Export]
+	VisibleOnScreenNotifier2D VisibleOnScreenNotifier2D;
 	public override void _Ready()
 	{
 		BodyEntered += OnBodyEntered;
 		AreaEntered += OnBodyEntered;
-
+		VisibleOnScreenNotifier2D.ScreenExited += QueueFree;
 	}
 
 	public override void _Process(double delta)
@@ -29,23 +30,12 @@ public partial class BaseShot : Area2D
 
 	protected virtual void OnBodyEntered(Node body)
 	{
-		Node target = body;
-		while (target != null &&
-			   target.GetNodeOrNull<HealthIndicator>("HealthIndicator") == null)
+
+		if (body is IDamageable dmg)
 		{
-			target = target.GetParent();
+			dmg.OnApplyDamage(damage);
 		}
 
-		if (target == null)
-		{
-			QueueFree();
-			return;
-		}
-
-		var health = target.GetNode<HealthIndicator>("HealthIndicator");
-
-		health.ApplyDamage(-damage);
-		GD.Print(damage);
 		if (ammoData?.ImpactScene != null)
 		{
 			var impact = ammoData.ImpactScene.Instantiate<Node2D>();
