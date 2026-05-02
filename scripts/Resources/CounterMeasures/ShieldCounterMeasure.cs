@@ -15,7 +15,6 @@ public partial class ShieldCounterMeasure : CounterMeasureData
 
         float duration = stats.Duration.GetValue();
         float amount = stats.Damage.GetValue();
-
         shieldable.ApplyShield(amount, duration);
         var SpawnPosition = owner.GlobalPosition;
         SpawnShieldScene(SpawnPosition, owner);
@@ -24,7 +23,11 @@ public partial class ShieldCounterMeasure : CounterMeasureData
     {
         if (ShieldScene == null) return;
         var Scene = ShieldScene.Instantiate<Node2D>();
-        Scene.GlobalPosition = GlobalPosition;
+        Scene.Position = Vector2.Zero;
+        if(Scene is Shield shield)
+        {
+            shield.Init(Owner);
+        }
         Owner.AddChild(Scene);
     }
     public override void EmitStillOnCooldown()

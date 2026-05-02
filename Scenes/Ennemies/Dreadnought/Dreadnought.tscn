@@ -395,7 +395,7 @@ frame_progress = 0.814449
 
 [node name="HealthIndicator" parent="." unique_id=614783873 instance=ExtResource("15_50l6k")]
 position = Vector2(1.3333333, 120.00001)
-MaxHealth = 10.0
+MaxHealth = 500.0
 
 [node name="HitBox" type="Area2D" parent="." unique_id=845347213]
 collision_layer = 4

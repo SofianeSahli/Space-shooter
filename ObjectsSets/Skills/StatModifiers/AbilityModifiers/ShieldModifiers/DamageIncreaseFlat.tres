@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatModifier" format=3 uid="uid://1nb4m6mcumkb"]
+
+[ext_resource type="Script" uid="uid://ce2mo2lb6ijwe" path="res://scripts/Resources/Skills/StatModifier.cs" id="1_rgkc2"]
+
+[resource]
+script = ExtResource("1_rgkc2")
+Stat = 8
+Value = 50.0
+IsPlayerModifer = false
+UpdatableAbilityId = "ShieldCounterMeasure"
+metadata/_custom_type_script = "uid://ce2mo2lb6ijwe"

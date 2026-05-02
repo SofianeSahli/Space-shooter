@@ -46,6 +46,20 @@
 [ext_resource type="Resource" uid="uid://bi25yr7rb5yhs" path="res://ObjectsSets/Skills/SkillNode/Blink/Modifiers/EnableFireTrail.tres" id="41_l4p1t"]
 [ext_resource type="Resource" uid="uid://clvc8gu8iyion" path="res://ObjectsSets/Skills/SkillNode/RadarJam/RadarJam.tres" id="42_xbw6l"]
 [ext_resource type="Resource" uid="uid://c6n3lwyp6xhm7" path="res://ObjectsSets/Skills/SkillNode/Shield/ShieldCounterMeasure.tres" id="43_3en2c"]
+[ext_resource type="Resource" uid="uid://b42avyaw33fgr" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/CooldownReductionFlat_1.tres" id="44_4ktqe"]
+[ext_resource type="Resource" uid="uid://63nlrio8bqkm" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/CooldownReductionFlat_2.tres" id="45_0b8mi"]
+[ext_resource type="Resource" uid="uid://bo8yd6c3ypik4" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/CooldownReductionFlat_3.tres" id="46_7f7ka"]
+[ext_resource type="Resource" uid="uid://cvtrkssvu41ig" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/CooldownReductionFlat_4.tres" id="47_dt286"]
+[ext_resource type="Resource" uid="uid://ckymj3mc58bn5" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/CooldownReductionFlat_5.tres" id="48_weali"]
+[ext_resource type="Resource" uid="uid://cop3cv1d86lnw" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/CooldownReductionFlat_6.tres" id="49_n8erw"]
+[ext_resource type="Resource" uid="uid://dhm5n7fmc6cuu" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/CooldownReductionFlat_7.tres" id="50_pbc7y"]
+[ext_resource type="Resource" uid="uid://swtd0it510ag" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/DamageIncreaseFlat_1.tres" id="51_qchev"]
+[ext_resource type="Resource" uid="uid://dpedg74f2wnjp" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/DamageIncreaseFlat_2.tres" id="52_13bd4"]
+[ext_resource type="Resource" uid="uid://0igh1rq3noju" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/DamageIncreaseFlat_3.tres" id="53_52cpo"]
+[ext_resource type="Resource" uid="uid://dl2j3w0jv2tus" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/DamageIncreaseFlat_4.tres" id="54_5pgn4"]
+[ext_resource type="Resource" uid="uid://bo4ckth6lfn4y" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/DamageIncreaseFlat_5.tres" id="55_djl7h"]
+[ext_resource type="Resource" uid="uid://hsl6dergsvnm" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/DamageIncreaseFlat_6.tres" id="56_kdxv3"]
+[ext_resource type="Resource" uid="uid://bgj3p3jnh4agj" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/DamageIncreaseFlat_7.tres" id="57_mtfdo"]
 
 [node name="SkillTree" type="Control" unique_id=1577632638]
 layout_mode = 3
@@ -155,7 +169,7 @@ position = Vector2(934, 463)
 script = ExtResource("2_4lr2p")
 Camera2D = NodePath("Camera2D")
 LinesRoot = NodePath("Line2D")
-SkillButtons = Array[Object]([ExtResource("4_1hc50"), ExtResource("5_dyoia"), ExtResource("6_f14fx"), ExtResource("7_12nvm"), ExtResource("8_b1igp"), ExtResource("9_ny4ll"), ExtResource("10_dkv6m"), ExtResource("11_2nrg5"), ExtResource("12_7y17h"), ExtResource("13_6xbph"), ExtResource("14_irlwu"), ExtResource("15_lysng"), ExtResource("13_6y713"), ExtResource("17_ppnv1"), ExtResource("18_rlgad"), ExtResource("19_dyoia"), ExtResource("20_7y17h"), ExtResource("21_6xbph"), ExtResource("22_irlwu"), ExtResource("23_lysng"), ExtResource("24_ppnv1"), ExtResource("25_rlgad"), ExtResource("26_6qoet"), ExtResource("27_5nawg"), ExtResource("28_g2tdg"), ExtResource("29_y0kvp"), ExtResource("30_o0lfh"), ExtResource("31_b0tye"), ExtResource("32_apmb1"), ExtResource("33_ne4s1"), ExtResource("34_rlgre"), ExtResource("35_l4p1t"), ExtResource("36_xbw6l"), ExtResource("37_3en2c"), ExtResource("38_4y5a3"), ExtResource("39_wrvtj"), ExtResource("40_y1qjl"), ExtResource("41_l4p1t"), ExtResource("42_xbw6l"), ExtResource("43_3en2c")])
+SkillButtons = Array[Object]([ExtResource("4_1hc50"), ExtResource("5_dyoia"), ExtResource("6_f14fx"), ExtResource("7_12nvm"), ExtResource("8_b1igp"), ExtResource("9_ny4ll"), ExtResource("10_dkv6m"), ExtResource("11_2nrg5"), ExtResource("12_7y17h"), ExtResource("13_6xbph"), ExtResource("14_irlwu"), ExtResource("15_lysng"), ExtResource("13_6y713"), ExtResource("17_ppnv1"), ExtResource("18_rlgad"), ExtResource("19_dyoia"), ExtResource("20_7y17h"), ExtResource("21_6xbph"), ExtResource("22_irlwu"), ExtResource("23_lysng"), ExtResource("24_ppnv1"), ExtResource("25_rlgad"), ExtResource("26_6qoet"), ExtResource("27_5nawg"), ExtResource("28_g2tdg"), ExtResource("29_y0kvp"), ExtResource("30_o0lfh"), ExtResource("31_b0tye"), ExtResource("32_apmb1"), ExtResource("33_ne4s1"), ExtResource("34_rlgre"), ExtResource("35_l4p1t"), ExtResource("36_xbw6l"), ExtResource("37_3en2c"), ExtResource("38_4y5a3"), ExtResource("39_wrvtj"), ExtResource("40_y1qjl"), ExtResource("41_l4p1t"), ExtResource("42_xbw6l"), ExtResource("43_3en2c"), ExtResource("44_4ktqe"), ExtResource("45_0b8mi"), ExtResource("46_7f7ka"), ExtResource("47_dt286"), ExtResource("48_weali"), ExtResource("49_n8erw"), ExtResource("50_pbc7y"), ExtResource("51_qchev"), ExtResource("52_13bd4"), ExtResource("53_52cpo"), ExtResource("54_5pgn4"), ExtResource("55_djl7h"), ExtResource("56_kdxv3"), ExtResource("57_mtfdo")])
 ToolTip = NodePath("../../../ToolTip")
 SkillNodeScene = ExtResource("1_g6b2x")
 DragSpeed = 12.0

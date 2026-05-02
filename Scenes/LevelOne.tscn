@@ -185,4 +185,3 @@ environment = SubResource("Environment_vhmom")
 
 [node name="Dreadnought" parent="." unique_id=1566359011 instance=ExtResource("9_ufbp1")]
 position = Vector2(3604, 1073)
-MaxMinions = 1

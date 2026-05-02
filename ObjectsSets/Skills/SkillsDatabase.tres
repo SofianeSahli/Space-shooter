@@ -13,8 +13,10 @@
 [ext_resource type="Resource" uid="uid://dv4iedo2k7cq2" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Blink/DistanceIncreaseFlat.tres" id="10_0lyo1"]
 [ext_resource type="Resource" uid="uid://bsnpioobnftbf" path="res://ObjectsSets/Skills/Actives/RadarJamCounterMeasure.tres" id="11_w2ti7"]
 [ext_resource type="Resource" uid="uid://18l0vlqf4dmk" path="res://ObjectsSets/Skills/Actives/ShieldCounterMeasure.tres" id="12_73h6a"]
+[ext_resource type="Resource" uid="uid://d3gpphkqywi8k" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Shield/CooldownReductionFlat.tres" id="13_hui2j"]
+[ext_resource type="Resource" uid="uid://d1isbbo3v4h0u" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Shield/DamageIncreaseFlat.tres" id="14_eitff"]
 
 [resource]
 script = ExtResource("1_sgy7p")
-AllSkills = Array[Object]([ExtResource("1_ffm01"), ExtResource("2_45m60"), ExtResource("3_8vokg"), ExtResource("4_45m60"), ExtResource("5_8vokg"), ExtResource("6_f6oyb"), ExtResource("7_4ux1p"), ExtResource("8_ypk8k"), ExtResource("9_twq2s"), ExtResource("10_0lyo1"), ExtResource("11_w2ti7"), ExtResource("12_73h6a")])
+AllSkills = Array[Object]([ExtResource("1_ffm01"), ExtResource("2_45m60"), ExtResource("3_8vokg"), ExtResource("4_45m60"), ExtResource("5_8vokg"), ExtResource("6_f6oyb"), ExtResource("7_4ux1p"), ExtResource("8_ypk8k"), ExtResource("9_twq2s"), ExtResource("10_0lyo1"), ExtResource("11_w2ti7"), ExtResource("12_73h6a"), ExtResource("13_hui2j"), ExtResource("14_eitff")])
 metadata/_custom_type_script = "uid://cu1slro2e7uuf"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillNodeData" format=3 uid="uid://0igh1rq3noju"]
+
+[ext_resource type="Resource" uid="uid://dpedg74f2wnjp" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/DamageIncreaseFlat_2.tres" id="1_j6vfc"]
+[ext_resource type="Resource" uid="uid://d1isbbo3v4h0u" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Shield/DamageIncreaseFlat.tres" id="2_nqh1m"]
+[ext_resource type="Script" uid="uid://dcpyucy7jdida" path="res://scripts/Resources/Skills/SkillNodeData.cs" id="3_cpxsm"]
+
+[resource]
+script = ExtResource("3_cpxsm")
+Skill = ExtResource("2_nqh1m")
+Requirements = Array[Object]([ExtResource("1_j6vfc")])
+metadata/_custom_type_script = "uid://dcpyucy7jdida"

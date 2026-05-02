@@ -15,7 +15,7 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 	protected DamageProcessor DamageProcessor = new();
 	private ShaderMaterial blinkMaterial;
 	private HealthIndicator HealthManager;
-
+	public Action OnShieldBreak;
 	public override void _Ready()
 	{
 		base._Ready();
@@ -24,7 +24,9 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 		CollisionPolygon = GetNode<CollisionPolygon2D>("CollisionPolygon2D");
 		blinkMaterial = PlayerSprite.Material as ShaderMaterial;
 		HealthManager = DamageableHelper.Setup(this, OnShouldDie, OnTookDamage);
-
+		//DamageProcessor.OnShieldHit += OnShieldHit;
+		DamageProcessor.OnShieldBreak += BreakShield;
+		//DamageProcessor.OnDamageTaken += OnDamageTaken;
 		if (AnimatedSprite != null)
 			AnimatedSprite.AnimationFinished += OnAnimationFinished;
 	}
@@ -143,5 +145,9 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 		GD.Print(amount, duration);
 		DamageProcessor.ApplyShield(amount, duration);
 	}
-
+	public void BreakShield()
+	{
+		GD.Print("Shield broken!");
+		OnShieldBreak?.Invoke();
+	}
 }

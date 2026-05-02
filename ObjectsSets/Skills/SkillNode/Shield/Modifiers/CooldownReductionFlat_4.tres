@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillNodeData" format=3 uid="uid://cvtrkssvu41ig"]
+
+[ext_resource type="Resource" uid="uid://bo8yd6c3ypik4" path="res://ObjectsSets/Skills/SkillNode/Shield/Modifiers/CooldownReductionFlat_3.tres" id="1_7vd7x"]
+[ext_resource type="Resource" uid="uid://d3gpphkqywi8k" path="res://ObjectsSets/Skills/Passives/AbilitiesPassives/Shield/CooldownReductionFlat.tres" id="2_4wcpk"]
+[ext_resource type="Script" uid="uid://dcpyucy7jdida" path="res://scripts/Resources/Skills/SkillNodeData.cs" id="3_dg6kc"]
+
+[resource]
+script = ExtResource("3_dg6kc")
+Skill = ExtResource("2_4wcpk")
+Requirements = Array[Object]([ExtResource("1_7vd7x")])
+metadata/_custom_type_script = "uid://dcpyucy7jdida"

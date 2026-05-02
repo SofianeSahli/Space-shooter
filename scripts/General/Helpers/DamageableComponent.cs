@@ -1,10 +1,21 @@
 using Godot;
+using System;
+
 public class DamageProcessor
 {
     private float shield = 0f;
     private float shieldTimer = 0f;
     private float armor = 0f;
+
     public bool HasShield => shield > 0f;
+    public float ShieldAmount => shield;
+    public float ShieldTimeLeft => shieldTimer;
+
+    // 🔥 EVENTS
+    public Action<float> OnShieldHit;   // absorbed amount
+    public Action OnShieldBreak;
+    public Action<float> OnDamageTaken; // final damage applied (after mitigation)
+
     public void SetArmor(float value) => armor = value;
 
     public void ApplyShield(float amount, float duration)
@@ -16,19 +27,25 @@ public class DamageProcessor
     public float ProcessDamage(DamageData dmg)
     {
         float damage = dmg.Amount;
+
+        // 🔥 Crit
         damage *= dmg.CritMultiplier;
 
+        // 🔥 Shield
         if (shield > 0f && !dmg.IgnoreShield)
         {
             float absorbed = Mathf.Min(shield, damage);
             shield -= absorbed;
             damage -= absorbed;
 
-       //     OnShieldHit?.Invoke(absorbed);
+            OnShieldHit?.Invoke(absorbed);
 
             if (shield <= 0f)
-         //       OnShieldBreak?.Invoke();
-            GD.Print(dmg.ToString(), shield , damage);
+            {
+                shield = 0f;
+                OnShieldBreak?.Invoke();
+            }
+
             if (damage <= 0f)
                 return 0f;
         }
@@ -41,6 +58,9 @@ public class DamageProcessor
             damage = Mathf.Max(1f, damage);
         }
 
+        // 🔥 Final damage event
+        OnDamageTaken?.Invoke(damage);
+
         return damage;
     }
 
@@ -51,7 +71,15 @@ public class DamageProcessor
             shieldTimer -= dt;
 
             if (shieldTimer <= 0f)
-                shield = 0f;
+            {
+                shieldTimer = 0f;
+
+                if (shield > 0f)
+                {
+                    shield = 0f;
+                    OnShieldBreak?.Invoke(); // 🔥 expire = break
+                }
+            }
         }
     }
 }

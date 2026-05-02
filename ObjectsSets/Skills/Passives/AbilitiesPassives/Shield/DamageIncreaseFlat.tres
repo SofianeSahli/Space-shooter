@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillsData" format=3 uid="uid://d1isbbo3v4h0u"]
+
+[ext_resource type="Script" uid="uid://dfpt11c70hvfx" path="res://scripts/Resources/Skills/SkillsData.cs" id="1_5qddt"]
+[ext_resource type="Resource" uid="uid://1nb4m6mcumkb" path="res://ObjectsSets/Skills/StatModifiers/AbilityModifiers/ShieldModifiers/DamageIncreaseFlat.tres" id="1_qutt3"]
+[ext_resource type="Texture2D" uid="uid://dolarnfdwipdi" path="res://arts/Abilities/Shield/tile000.png" id="1_wcfbi"]
+
+[resource]
+script = ExtResource("1_5qddt")
+Type = 1
+Modifiers = Array[Object]([ExtResource("1_qutt3")])
+Id = "DamageIncreaseFlatShield"
+Name = "Spiked Aegis"
+Icon = ExtResource("1_wcfbi")
+Description = "Reinforces your shield with reactive energy, increasing the damage it absorb."
+metadata/_custom_type_script = "uid://dfpt11c70hvfx"

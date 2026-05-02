@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_3ri1t")
 ShieldScene = ExtResource("1_2yqmd")
-Cooldown = 1.0
-Duration = 1500.0
-Damage = 25550000.0
+Cooldown = 25.0
+Duration = 5.0
+Damage = 300.0
 metadata/_custom_type_script = "uid://wlvgjopt85v"
