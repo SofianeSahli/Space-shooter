@@ -7,7 +7,6 @@ public partial class ShieldCounterMeasure : CounterMeasureData
     private PackedScene ShieldScene;
     public override void Activate(CharacterBody2D owner, RuntimeAbility stats)
     {
-        GD.Print(owner);
         if (owner == null || stats == null) return;
 
         var shieldable = owner as IShieldable;

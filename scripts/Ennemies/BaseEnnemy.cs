@@ -10,7 +10,7 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
     [Export] public float DetectionRange = 800f;
     [Export] public float ShootRange = 500f;
     [Export] public float ShootCooldown = 1.5f;
-    [Export] public float ExperienceReward = 150f;
+    [Export] public float ExperienceReward = 0f;
     protected float shootTimer = 0f;
     protected bool TargetLocked = false;
     protected CharacterBody2D player;
@@ -149,7 +149,6 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
     protected Vector2 GetSeparationForce()
     {
         Vector2 separation = Vector2.Zero;
-
         var enemies = GetTree().GetNodesInGroup("Hunntersa");
 
         foreach (Node node in enemies)

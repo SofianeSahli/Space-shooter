@@ -380,6 +380,7 @@ MinionScene = ExtResource("2_cw5tu")
 PrimaryLoadOut = ExtResource("3_x0at6")
 ShootRange = 1500.0
 ShootCooldown = 1.0
+ExperienceReward = 150.0
 timeScaleDeathAnimation = 0.9
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1231903065]

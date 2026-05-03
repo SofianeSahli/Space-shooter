@@ -31,6 +31,6 @@ public partial class ExperienceSystem : Node2D
     }
     private void UpdateXpRequirement()
     {
-        XpToNextLevel = 100 + CurrentLevel * 20;
+        XpToNextLevel = 100 + CurrentLevel * 200;
     }
 }

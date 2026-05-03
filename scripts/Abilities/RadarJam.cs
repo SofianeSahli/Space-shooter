@@ -16,7 +16,6 @@ public partial class RadarJam : Node2D
 
 	public void Play()
 	{
-		GD.Print(Duration);
 		var tween = CreateTween();
 		tween.SetParallel(true);
 		tween.TweenProperty(

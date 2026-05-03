@@ -36,6 +36,9 @@ public partial class PlayerEventBus : Node
     public static PlayerEventBus Instance { get; private set; }
     [Signal]
     public delegate void CounterMeasureLoadOutChangedEventHandler();
+
+    public event Action<AmmosRuntime> PrimaryAmmoRuntimeChanged;
+    public event Action<AmmosRuntime> SecondaryAmmoRuntimeChanged;
     public override void _Ready()
     {
         Instance = this;
@@ -106,5 +109,15 @@ public partial class PlayerEventBus : Node
     {
         EmitSignal(SignalName.AbilityUnlocked, Ability);
 
+    }
+
+    public void EmitPrimaryAmmoChanged(AmmosRuntime ammo)
+    {
+        PrimaryAmmoRuntimeChanged?.Invoke(ammo);
+}
+
+    public void EmitSecondaryAmmoChanged(AmmosRuntime ammo)
+    {
+        SecondaryAmmoRuntimeChanged?.Invoke(ammo);
     }
 }

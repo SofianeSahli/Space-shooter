@@ -6,14 +6,12 @@ public partial class Hunter : BaseEnnemy
     [Export] public float PreferredDistance;
     [Export] public float SlowRadius;
 
-    private RandomNumberGenerator rng = new RandomNumberGenerator();
 
     public override void _Ready()
     {
         base._Ready();
-
-        rng.Randomize();
-        
+        if (ExperienceReward == 0f)
+            ExperienceReward = 50f;
     }
 
     protected override void UpdateMovement(float dt)
@@ -27,15 +25,12 @@ public partial class Hunter : BaseEnnemy
         Rotation = direction.Angle() + Mathf.Pi / 2f;
         Vector2 targetVelocity = direction * Speed;
 
-        // 🔻 Slow down near player
         if (distance < SlowRadius)
         {
             float t = Mathf.Clamp(distance / SlowRadius, 0f, 1f);
             t *= t;
             targetVelocity *= t;
         }
-
-        // 🔻 Stop or back away
         if (distance < PreferredDistance)
         {
             Vector2 away = (GlobalPosition - player.GlobalPosition).Normalized();

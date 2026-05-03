@@ -126,7 +126,6 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 
 	private void SpawnFlash()
 	{
-		GD.Print("Blink flash!");
 	}
 
 
@@ -142,12 +141,10 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 
 	public void ApplyShield(float amount, float duration)
 	{
-		GD.Print(amount, duration);
 		DamageProcessor.ApplyShield(amount, duration);
 	}
 	public void BreakShield()
 	{
-		GD.Print("Shield broken!");
 		OnShieldBreak?.Invoke();
 	}
 }

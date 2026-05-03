@@ -12,8 +12,12 @@ public partial class InstantAmmoData : AmmoData
     {
     }
 
-    public override void OnShoot(Canon canon, float chargeTime)
+    public override void OnShoot(Canon canon, float chargeTime, PlayerStats playerStats)
     {
         canon.FireInstant(this);
+    }
+
+    public override void EmitStillReloading()
+    {
     }
 }

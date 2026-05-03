@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://c4tef86yk7wro"]
+
+[ext_resource type="StyleBox" uid="uid://cc3ksr8eallrj" path="res://Styles/BoxStyleContainer.tres" id="1_u42i4"]
+[ext_resource type="Script" uid="uid://d2fdirxuhac2l" path="res://scripts/General/HUD/BottomLeftStatusHUD.cs" id="2_74xp5"]
+[ext_resource type="Texture2D" uid="uid://eoidheai2uuh" path="res://arts/Menus/Icons/Health.png" id="2_ifvr4"]
+[ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="3_ilj8l"]
+[ext_resource type="Texture2D" uid="uid://c56lkdmmm4ybe" path="res://arts/Menus/Icons/Experience.png" id="4_ilj8l"]
+[ext_resource type="Texture2D" uid="uid://bmnmo61v3im0c" path="res://arts/Menus/Icons/Boost.png" id="5_ilj8l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_74xp5"]
+bg_color = Color(0.37342674, 0, 0, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 2.0
+expand_margin_top = 10.0
+expand_margin_right = 2.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sp8g6"]
+bg_color = Color(0.9882353, 0.003921569, 0.007843138, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_top = 8.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_668k0"]
+bg_color = Color(0.007843138, 0.06666667, 0.30588236, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 2.0
+expand_margin_top = 10.0
+expand_margin_right = 2.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wnes7"]
+bg_color = Color(0.15294118, 0.3372549, 0.4509804, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_top = 8.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2im0o"]
+bg_color = Color(0.46456212, 0.43493888, 0.00638156, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 10.0
+expand_margin_right = 2.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpmvm"]
+bg_color = Color(0.867977, 0.8231766, 0.00019598842, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_top = 8.0
+expand_margin_bottom = 8.0
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1796520716 node_paths=PackedStringArray("HealthBar", "ExperienceSlider", "BoostSlider", "HealthLabel", "ExperienceLabel", "BoostLabel")]
+custom_minimum_size = Vector2(350, 0)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("1_u42i4")
+script = ExtResource("2_74xp5")
+HealthBar = NodePath("MarginContainer/Box/HealthContainer/HealthBar")
+ExperienceSlider = NodePath("MarginContainer/Box/HealthContainer2/ExperienceBar")
+BoostSlider = NodePath("MarginContainer/Box/EngineBoostContainer/EngineBoost")
+HealthLabel = NodePath("MarginContainer/Box/HealthContainer/HealthBar/HealthLabel")
+ExperienceLabel = NodePath("MarginContainer/Box/HealthContainer2/ExperienceBar/ExperienceLabel")
+BoostLabel = NodePath("MarginContainer/Box/EngineBoostContainer/EngineBoost/BoostLabel")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2129244953]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Box" type="VBoxContainer" parent="MarginContainer" unique_id=1153837681]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="HealthContainer" type="HBoxContainer" parent="MarginContainer/Box" unique_id=1656420532]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/Box/HealthContainer" unique_id=223763776]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("2_ifvr4")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="HealthBar" type="HSlider" parent="MarginContainer/Box/HealthContainer" unique_id=1478303066]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("3_ilj8l")
+theme_override_styles/slider = SubResource("StyleBoxFlat_74xp5")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_sp8g6")
+value = 50.0
+
+[node name="HealthLabel" type="Label" parent="MarginContainer/Box/HealthContainer/HealthBar" unique_id=2093477333]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -10.5
+offset_right = 20.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "125/200"
+
+[node name="HealthContainer2" type="HBoxContainer" parent="MarginContainer/Box" unique_id=1310512522]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/Box/HealthContainer2" unique_id=584562386]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("4_ilj8l")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="ExperienceBar" type="HSlider" parent="MarginContainer/Box/HealthContainer2" unique_id=1555364788]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("3_ilj8l")
+theme_override_styles/slider = SubResource("StyleBoxFlat_668k0")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_wnes7")
+value = 100.0
+
+[node name="ExperienceLabel" type="Label" parent="MarginContainer/Box/HealthContainer2/ExperienceBar" unique_id=1152945059]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -10.5
+offset_right = 20.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Level 1 0/200"
+
+[node name="EngineBoostContainer" type="HBoxContainer" parent="MarginContainer/Box" unique_id=374594411]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 12
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/Box/EngineBoostContainer" unique_id=1714796725]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("5_ilj8l")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="EngineBoost" type="HSlider" parent="MarginContainer/Box/EngineBoostContainer" unique_id=1702036204]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxFlat_2im0o")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_gpmvm")
+value = 50.0
+
+[node name="BoostLabel" type="Label" parent="MarginContainer/Box/EngineBoostContainer/EngineBoost" unique_id=1113296400]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "100%"

@@ -27,17 +27,12 @@ public class DamageProcessor
     public float ProcessDamage(DamageData dmg)
     {
         float damage = dmg.Amount;
-
-        // 🔥 Crit
         damage *= dmg.CritMultiplier;
-
-        // 🔥 Shield
         if (shield > 0f && !dmg.IgnoreShield)
         {
             float absorbed = Mathf.Min(shield, damage);
             shield -= absorbed;
             damage -= absorbed;
-
             OnShieldHit?.Invoke(absorbed);
 
             if (shield <= 0f)
@@ -48,19 +43,15 @@ public class DamageProcessor
 
             if (damage <= 0f)
                 return 0f;
-        }
 
-        // 🔥 Armor
+        }
         if (!dmg.IgnoreArmor)
         {
             float effectiveArmor = Mathf.Max(0f, armor - dmg.ArmorPenetration);
             damage -= effectiveArmor;
             damage = Mathf.Max(1f, damage);
         }
-
-        // 🔥 Final damage event
         OnDamageTaken?.Invoke(damage);
-
         return damage;
     }
 

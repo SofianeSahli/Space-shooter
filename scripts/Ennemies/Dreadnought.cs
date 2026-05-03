@@ -19,6 +19,8 @@ public partial class Dreadnought : BaseEnnemy
 		base._Ready();
 		MinionScene = GD.Load<PackedScene>("res://Scenes/Ennemies/Hunter.tscn");
 		ShootRange = 700;
+		if (ExperienceReward == 0f)
+			ExperienceReward = 50f;
 	}
 
 	protected override void UpdateMovement(float dt)
@@ -66,6 +68,7 @@ public partial class Dreadnought : BaseEnnemy
 			return;
 
 		var minion = MinionScene.Instantiate<CharacterBody2D>();
+		(minion as BaseEnnemy).ExperienceReward = 1f;
 		minion.AddToGroup("RadarDetectable");
 		minion.AddToGroup("Hunntersa");
 		Vector2 offset = new Vector2(

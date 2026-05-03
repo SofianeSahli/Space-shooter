@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cwufyju3guxk1"]
+
+[ext_resource type="Script" uid="uid://brktt7sh03wcv" path="res://scripts/General/Ammos/ExplosionFx.cs" id="1_2psws"]
+[ext_resource type="Texture2D" uid="uid://dbwpsroih0wah" path="res://Ellipse 1.png" id="2_diumr"]
+
+[sub_resource type="Gradient" id="Gradient_diumr"]
+offsets = PackedFloat32Array(0, 0.14285715, 0.3617021, 0.81904763, 1)
+colors = PackedColorArray(3, 2.5, 1.5, 1, 1, 0.94509804, 0.4627451, 1, 2, 1.2, 0.5, 1, 2.698765, 0.808777, 0.6717873, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7bttw"]
+gradient = SubResource("Gradient_diumr")
+width = 32
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_54tm0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.28739002, 0.51740134), 0.0, 0.0, 0, 0, Vector2(0.67155427, 0.50986075), 0.0, 0.0, 0, 0, Vector2(0.98240465, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_cewve"]
+curve = SubResource("Curve_54tm0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7bttw"]
+particle_flag_align_y = true
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 39.6
+angle_min = 687.7
+angle_max = 687.7
+direction = Vector3(1, 1, 0)
+spread = 180.0
+initial_velocity_min = 344.96
+initial_velocity_max = 550.76
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = 136.77998
+gravity = Vector3(0, 0, 0)
+tangential_accel_min = 93.399994
+tangential_accel_max = 93.399994
+scale_min = 0.099999994
+scale_max = 0.29999998
+scale_curve = SubResource("CurveTexture_cewve")
+scale_over_velocity_max = 0.049999997
+color = Color(1.6197081, 1.6197081, 1.6197081, 1)
+color_ramp = SubResource("GradientTexture1D_7bttw")
+anim_speed_max = 0.63
+turbulence_noise_strength = 4.71
+turbulence_noise_speed = Vector3(0, 50, 0)
+turbulence_noise_speed_random = 4.0
+
+[node name="Node2D" type="Node2D" unique_id=372366787]
+script = ExtResource("1_2psws")
+
+[node name="Particles" type="GPUParticles2D" parent="." unique_id=657543155]
+amount = 150
+texture = ExtResource("2_diumr")
+lifetime = 0.44
+preprocess = 0.91
+explosiveness = 1.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_7bttw")

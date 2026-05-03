@@ -26,6 +26,11 @@ public partial class PlayerStats : Node
     public float MaxHealth = 1000000f;
     public float FlatDamageBonus = 0f;
     public float DamageMultiplier = 1f;
+
+    public float CritMultiplier { get; internal set; } =1f;
+    public float ArmorPenetration { get; internal set; } = 0f;
+
+
     public void Initialize(EngineData data)
     {
         EngineData = data;

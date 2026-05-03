@@ -16,10 +16,13 @@ public partial class ChargedAmmoData : AmmoData
 		currentCharge += delta;
 	}
 
-	public override void OnShoot(Canon canon, float chargeTime)
+	public override void OnShoot(Canon canon, float chargeTime, PlayerStats playerStats)
 	{
-	   canon.FireCharged(this, chargeTime);
+		canon.FireCharged(this, chargeTime);
 	}
 
+    public override void EmitStillReloading()
+    {
+    }
 
 }

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MinesData" format=3 uid="uid://m55x4mer1j5e"]
+
+[ext_resource type="PackedScene" uid="uid://divavqridh2n2" path="res://Scenes/Character/Ammos/Mines.tscn" id="1_5oyc6"]
+[ext_resource type="Script" uid="uid://crppqxk3rn41m" path="res://scripts/Resources/Ammos/MinesData.cs" id="1_b7ob0"]
+[ext_resource type="Texture2D" uid="uid://yy4xecl7ixjv" path="res://arts/Bullets/Mines/tile000.png" id="1_ldjws"]
+[ext_resource type="PackedScene" uid="uid://cwufyju3guxk1" path="res://Scenes/Character/Ammos/ExplosionFX.tscn" id="2_8f0qs"]
+
+[resource]
+script = ExtResource("1_b7ob0")
+ProjectileScene = ExtResource("1_5oyc6")
+ImpactScene = ExtResource("2_8f0qs")
+MaxAmmo = 5.0
+ReloadTime = 2.0
+MagazineSize = 1.0
+MaxReserveAmmo = 3.0
+Id = "MinesLoadout"
+Name = "Space Mines"
+Icon = ExtResource("1_ldjws")
+Description = "Space mine, what other description do you need ?"
+metadata/_custom_type_script = "uid://crppqxk3rn41m"

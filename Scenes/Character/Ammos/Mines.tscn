@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://divavqridh2n2"]
+
+[ext_resource type="Script" uid="uid://c0eb5iulmwtdd" path="res://scripts/General/Ammos/Mines.cs" id="1_41tg2"]
+[ext_resource type="Texture2D" uid="uid://yy4xecl7ixjv" path="res://arts/Bullets/Mines/tile000.png" id="2_iqv1h"]
+[ext_resource type="Texture2D" uid="uid://cs8a1yrvvavag" path="res://arts/Bullets/Mines/tile001.png" id="3_qfu3j"]
+[ext_resource type="Texture2D" uid="uid://c3fsnd6dbtqoy" path="res://arts/Bullets/Mines/tile002.png" id="4_07sbg"]
+[ext_resource type="Texture2D" uid="uid://ur1b1aogf3a2" path="res://arts/Bullets/Mines/tile003.png" id="5_rfram"]
+[ext_resource type="Texture2D" uid="uid://bt144ltjm7fdw" path="res://arts/Bullets/Mines/tile004.png" id="6_rl0uo"]
+[ext_resource type="Texture2D" uid="uid://0s1wgqpfxfv1" path="res://arts/Bullets/Mines/tile005.png" id="7_em7d1"]
+[ext_resource type="Texture2D" uid="uid://casfofifou35o" path="res://arts/Bullets/Mines/tile006.png" id="8_uqimn"]
+[ext_resource type="Texture2D" uid="uid://c3i82ojgpne8m" path="res://arts/Bullets/Mines/tile007.png" id="9_1knk7"]
+[ext_resource type="Texture2D" uid="uid://b8iw3f8oa5etg" path="res://arts/Bullets/Mines/tile008.png" id="10_f1ta4"]
+[ext_resource type="Texture2D" uid="uid://cvy1ylgk1c5vw" path="res://arts/Bullets/Mines/tile009.png" id="11_c7lrh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gwxdf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_iqv1h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qfu3j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_07sbg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rfram")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_rl0uo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_em7d1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_uqimn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_1knk7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_f1ta4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_c7lrh")
+}],
+"loop": true,
+"name": &"Default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iqv1h"]
+
+[node name="Mines" type="Area2D" unique_id=39805015]
+scale = Vector2(1.5, 1.5)
+collision_layer = 8
+collision_mask = 15
+script = ExtResource("1_41tg2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=528544177]
+sprite_frames = SubResource("SpriteFrames_gwxdf")
+animation = &"Default"
+autoplay = "Default"
+frame_progress = 0.81442624
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=49770382]
+shape = SubResource("CircleShape2D_iqv1h")

@@ -6,13 +6,13 @@ public partial class SkillTreeManager : Node2D
     [Export] private SkillDatabase SkillDatabase;
     [Export] private AbilitySystem AbilitySystem;
     [Export] private PlayerStats PlayerStats;
+    [Export]private ExperienceSystem ExperienceSystem;
     public HashSet<SkillNodeData> UnlockedNodes { get; private set; } = new();
     public HashSet<SkillNodeData> UnlockedPassives { get; private set; } = new();
     public HashSet<SkillNodeData> UnlockedAbilities { get; private set; } = new();
 
     public override void _Ready()
     {
-
         SkillDatabase?.Build();
     }
 
@@ -24,6 +24,9 @@ public partial class SkillTreeManager : Node2D
 
     public bool CanUnlock(SkillNodeData node)
     {
+        if (ExperienceSystem == null || ExperienceSystem.SkillPoint <= 0)
+            return false;
+
         if (node == null)
             return false;
 

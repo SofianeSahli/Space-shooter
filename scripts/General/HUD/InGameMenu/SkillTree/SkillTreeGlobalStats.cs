@@ -11,7 +11,6 @@ public partial class SkillTreeGlobalStats : MarginContainer
 		 PlayerEventBus.Instance.ExperienceUpdate += RefreshUi;
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public  void RefreshUi(float CurrentXp, float XpToNext, int Level, int SkillPoints)
 	{
 		PlayerLevel.Text = Level.ToString();

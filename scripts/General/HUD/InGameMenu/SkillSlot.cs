@@ -5,7 +5,7 @@ public partial class SkillSlot : PanelContainer
     private TextureRect Icon;
     [Export]
     private Texture2D defaultIcon;
-    private TextureRect CooldownOverlay;
+    private PanelContainer CooldownOverlay;
     private Label CooldownLabel;
 
     public CounterMeasureState Skill;
@@ -22,7 +22,7 @@ public partial class SkillSlot : PanelContainer
     public override void _Ready()
     {
         Icon = GetNode<TextureRect>("Icon");
-        CooldownOverlay = GetNode<TextureRect>("CoolDownOverlay");
+        CooldownOverlay = GetNode<PanelContainer>("CoolDownOverlay");
         CooldownLabel = GetNode<Label>("CooldownLabel");
         defaultStyle = GetThemeStylebox("panel") as StyleBoxFlat;
         CooldownOverlay.Material = (Material)CooldownOverlay.Material.Duplicate(true);
@@ -45,7 +45,7 @@ public partial class SkillSlot : PanelContainer
         {
             Icon.Texture = defaultIcon;
             Skill.SkillsData.Ability.StillOnCooldown -= TriggerAbilityCooldown;
-            Skill = null; 
+            Skill = null;
             return;
         }
         if (previousSkill != null)

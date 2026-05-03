@@ -1,15 +1,13 @@
 using Godot;
 using System;
 
-public partial class BottomLeftStatusHUD : Control
+public partial class BottomLeftStatusHUD : PanelContainer
 {
 	[Export]
-	private HSlider HealthBar;
+	private HSlider HealthBar, ExperienceSlider, BoostSlider;
 	[Export]
+	private Label HealthLabel, ExperienceLabel, BoostLabel;
 
-	private HSlider BoostSlider;
-	[Export]
-	private Label HealthLabel;
 	private float targetBoostValue = 100f;
 
 
@@ -27,7 +25,6 @@ public partial class BottomLeftStatusHUD : Control
 		var player = players[0];
 		var health = player.GetNodeOrNull<HealthIndicator>("HealthIndicator");
 
-		// ✔ Health
 		if (health != null)
 		{
 			health.Damaged += OnHealthChanged;
@@ -38,6 +35,7 @@ public partial class BottomLeftStatusHUD : Control
 		if (PlayerEventBus.Instance != null)
 		{
 			PlayerEventBus.Instance.BoostChanged += OnBoostChanged;
+			PlayerEventBus.Instance.ExperienceUpdate += ExperienceUpdate;
 		}
 	}
 
@@ -55,7 +53,6 @@ public partial class BottomLeftStatusHUD : Control
 		}
 	}
 
-	// ---------------- SIGNALS ----------------
 
 	private void OnHealthChanged(float current, float max)
 	{
@@ -63,7 +60,19 @@ public partial class BottomLeftStatusHUD : Control
 
 		HealthBar.MaxValue = max;
 		HealthBar.Value = current;
-		HealthLabel.Text = $"{current} / {max}";
+
+		if (IsInstanceValid(HealthLabel))
+			HealthLabel.Text = $"{Mathf.Round(current)} / {Mathf.Round(max)}";
+	}
+	public void ExperienceUpdate(float currentExperience, float xpToNextLevel, int currentLevel, int skillPoints)
+	{
+		if (!IsInstanceValid(ExperienceSlider)) return;
+
+		ExperienceSlider.MaxValue = xpToNextLevel;
+		ExperienceSlider.Value = currentExperience;
+
+		if (IsInstanceValid(ExperienceLabel))
+			ExperienceLabel.Text = $"Lv {currentLevel} - {Mathf.Round(currentExperience)}/{Mathf.Round(xpToNextLevel)}";
 	}
 
 
@@ -73,23 +82,12 @@ public partial class BottomLeftStatusHUD : Control
 
 		targetBoostValue = Mathf.Clamp(value, 0f, 1f) * 100f;
 
-		BoostSlider.Modulate = isCoolingDown
-			? new Color(1f, 0.5f, 0.5f)
-			: new Color(0.5f, 1f, 1f);
+		if (IsInstanceValid(BoostLabel))
+		{
+			string state = isCoolingDown ? "CD" : "Boost";
+			BoostLabel.Text = $"{state} {Mathf.Round(value * 100f)}%";
+		}
 	}
-/*
-	public void OnExperienceUpdate(float CurrentExperience, float XpToNextLevel, int CurrentLevel, int SkillPoint)
-	{
-		if (!IsInstanceValid(ExperienceSlider) || !IsInstanceValid(ExperienceLabel))
-			return;
-
-		ExperienceSlider.MaxValue = XpToNextLevel;
-		ExperienceSlider.Value = CurrentExperience;
-
-		ExperienceLabel.Text = $"Level {CurrentLevel} {CurrentExperience} / {XpToNextLevel}";
-	}
-*/
-	// ---------------- CLEANUP ----------------
 
 	public override void _ExitTree()
 	{
