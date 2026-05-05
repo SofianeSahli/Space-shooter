@@ -5,10 +5,10 @@ public partial class HoverablePanel : PanelContainer
 {
     [Export] protected StyleBoxFlat NormalStyle;
     [Export] protected StyleBoxFlat HoveredStyle;
-
+    [Export] protected bool NeedLabel = false; 
     [Export] protected float ScaleAmount = 1.03f;
     [Export] protected float Duration = 0.12f;
-
+    [Export] public Label Label;
     public event Action<HoverablePanel> Clicked;
 
     protected StyleBoxFlat runtimeStyle;
@@ -23,6 +23,7 @@ public partial class HoverablePanel : PanelContainer
         MouseExited += OnHoverExit;
         GuiInput += OnGuiInput;
         OnHoverExit();
+        Label.Visible = NeedLabel;
     }
 
     public void SetUpIcon(Texture2D icon)

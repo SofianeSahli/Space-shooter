@@ -62,7 +62,7 @@ public partial class Mines : Area2D
             Transform = new Transform2D(0, GlobalPosition),
             CollideWithBodies = true,
             CollideWithAreas = false,
-            Exclude = new Godot.Collections.Array<Rid> { GetRid() } // ✅ avoid self hit
+            Exclude = new Godot.Collections.Array<Rid> { GetRid() }
         };
 
         var results = space.IntersectShape(query);

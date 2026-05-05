@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://b75e7ou8c41mh"]
+
+[ext_resource type="Texture2D" uid="uid://cbvhqfi5e7ydu" path="res://arts/Character/ShopBackground.png" id="1_btioo"]
+[ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="1_qw2u0"]
+[ext_resource type="Script" uid="uid://6esbp2ylgsd6" path="res://scripts/General/HUD/InGameMenu/Shop/ShopMain.cs" id="2_bifbt"]
+[ext_resource type="Texture2D" uid="uid://cpnjkd4uxdrk3" path="res://arts/Character/ShopKeeper.png" id="2_gl8ac"]
+[ext_resource type="Texture2D" uid="uid://wwrpk3i8nd4a" path="res://arts/Menus/Icons/Purchase.png" id="3_bifbt"]
+[ext_resource type="StyleBox" uid="uid://cc3ksr8eallrj" path="res://Styles/BoxStyleContainer.tres" id="3_gl8ac"]
+[ext_resource type="Texture2D" uid="uid://du2kd70x0qiam" path="res://arts/Menus/Icons/Sell.png" id="4_81bn7"]
+[ext_resource type="PackedScene" uid="uid://cf7jww8gtng3e" path="res://Scenes/UI/Widgets/HoverablePanel.tscn" id="4_sqq46"]
+[ext_resource type="Texture2D" uid="uid://bqa6nldl8swmk" path="res://arts/Menus/Icons/Exit.png" id="5_wbnan"]
+[ext_resource type="PackedScene" uid="uid://bhoj4h1f02my5" path="res://Scenes/UI/Shop/ShopPanel.tscn" id="6_wbnan"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbnan"]
+bg_color = Color(0.09320182, 0.16409835, 0.30153242, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.106126174, 0.18281268, 0.34064347, 0.58400005)
+border_blend = true
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 20
+
+[node name="Control" type="Control" unique_id=975500267 node_paths=PackedStringArray("BuyPanel", "SellPanel", "ExitShopPanel", "ShopDialog", "RootContainer")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_qw2u0")
+script = ExtResource("2_bifbt")
+BuyPanel = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Purchase")
+SellPanel = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Sell")
+ExitShopPanel = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Exit")
+ShopIcons = Array[Texture]([ExtResource("3_bifbt"), ExtResource("4_81bn7"), ExtResource("5_wbnan")])
+ShopPanelScene = ExtResource("6_wbnan")
+ShopDialog = NodePath("Window")
+RootContainer = NodePath("Window/PanelContainer")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1941192981]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_btioo")
+expand_mode = 2
+
+[node name="ShopKeeper" type="TextureRect" parent="." unique_id=228882488]
+layout_mode = 0
+offset_left = 595.0
+offset_top = 249.00002
+offset_right = 634.1294
+offset_bottom = 288.12946
+scale = Vector2(5.74613, 4.9067917)
+texture = ExtResource("2_gl8ac")
+expand_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1133494454]
+layout_mode = 0
+offset_left = 113.0
+offset_top = 165.0
+offset_right = 650.0
+offset_bottom = 405.0
+theme_override_styles/panel = ExtResource("3_gl8ac")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=918311403]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=163882968]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1408512833]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=624791110]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1727504438]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.62100005)
+theme_override_font_sizes/font_size = 14
+text = "Nesrine The shopekeeper : "
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1115587720]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Welcome customer, how may i help you ?"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2033024629]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Purchase" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1409160584 instance=ExtResource("4_sqq46")]
+layout_mode = 2
+NeedLabel = true
+
+[node name="Sell" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=934289589 instance=ExtResource("4_sqq46")]
+layout_mode = 2
+NeedLabel = true
+
+[node name="Exit" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=650787551 instance=ExtResource("4_sqq46")]
+layout_mode = 2
+NeedLabel = true
+
+[node name="Window" type="Window" parent="." unique_id=601192599]
+transparent_bg = true
+snap_2d_transforms_to_pixel = true
+oversampling_override = 1.0
+mode = 3
+initial_position = 1
+nonclient_area = Rect2i(1, 0, 0, 0)
+visible = false
+
+[node name="PanelContainer" type="PanelContainer" parent="Window" unique_id=1211872623]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wbnan")

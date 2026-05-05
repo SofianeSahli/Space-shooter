@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BeamShotData" format=3 uid="uid://chsitbfcibyvo"]
+
+[ext_resource type="Texture2D" uid="uid://dkrhng6lpg57a" path="res://arts/Needle.png" id="1_1mt02"]
+[ext_resource type="Script" uid="uid://bw4tnurr7frr7" path="res://scripts/Resources/Ammos/BeamShotData.cs" id="1_xabxy"]
+[ext_resource type="PackedScene" uid="uid://dgmwnfupaujhx" path="res://Scenes/Character/Ammos/BulletImpact.tscn" id="2_djt0o"]
+[ext_resource type="PackedScene" uid="uid://bb6dgxfq4fja7" path="res://Scenes/Character/Ammos/LaserBeam.tscn" id="2_wig01"]
+
+[resource]
+script = ExtResource("1_xabxy")
+ProjectileScene = ExtResource("2_wig01")
+ImpactScene = ExtResource("2_djt0o")
+ReloadTime = 0.5
+MagazineSize = 200.0
+MaxReserveAmmo = 1000.0
+Id = "BeamShot"
+Name = "BeamShot"
+Icon = ExtResource("1_1mt02")
+Description = "Beamshot"
+metadata/_custom_type_script = "uid://bw4tnurr7frr7"

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bb6dgxfq4fja7"]
+
+[ext_resource type="Script" uid="uid://b3kcpof4o8a8g" path="res://scripts/General/Ammos/LaserBeam.cs" id="1_50tmy"]
+
+[sub_resource type="Curve" id="Curve_40nq5"]
+_data = [Vector2(0.0101781115, 0.98084474), 0.0, 0.0, 0, 0, Vector2(0.98218817, 0.02946961), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_50tmy"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0.008797653, 148.72389), 0.0, 0.0, 0, 0, Vector2(0.35483867, 91.41531), 0.0, 0.0, 0, 0, Vector2(1, -5.1044006), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_40nq5"]
+curve = SubResource("Curve_50tmy")
+
+[sub_resource type="Curve" id="Curve_p6vfi"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.48973608, 0.6983758), 0.0, 0.0, 0, 0, Vector2(0.97653955, 0.50986075), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_q145t"]
+curve = SubResource("Curve_p6vfi")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_50tmy"]
+lifetime_randomness = 1.0
+particle_flag_align_y = true
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+emission_shape = 4
+emission_point_count = 1
+direction = Vector3(0, 1, 0)
+spread = 30.0
+initial_velocity_min = 15.44
+initial_velocity_max = 437.21
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 9.49949e-08
+gravity = Vector3(0, 0, 0)
+radial_accel_curve = SubResource("CurveTexture_40nq5")
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = -2.2351742e-06
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_q145t")
+color = Color(1.6197081, 1.6197081, 0.46360356, 1)
+
+[node name="Node2D" type="Node2D" unique_id=945156486 node_paths=PackedStringArray("beamLine", "impact")]
+script = ExtResource("1_50tmy")
+beamLine = NodePath("Line2D")
+impact = NodePath("Node2D")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=442940894]
+width_curve = SubResource("Curve_40nq5")
+default_color = Color(1.8247963, 0.5311358, 0.5390678, 1)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=180958906]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Node2D" unique_id=1227131533]
+amount = 360
+lifetime = 0.15000000000000002
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_50tmy")

@@ -93,4 +93,20 @@ public class AmmosRuntime
     {
         return CurrentAmmo <= 0f && ReserveAmmo <= 0f;
     }
+
+    public bool ConsumeOverTime(float amount)
+    {
+        if (IsReloading)
+            return false;
+
+        CurrentAmmo -= amount;
+
+        if (CurrentAmmo <= 0f)
+        {
+            CurrentAmmo = 0f;
+            return false;
+        }
+
+        return true;
+    }
 }

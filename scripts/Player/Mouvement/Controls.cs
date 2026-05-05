@@ -48,19 +48,11 @@ public partial class Controls : Node2D
 
 		if (Input.IsActionPressed("ui_accept"))
 		{
-			if (PlayerStats.CanChargeAttack)
-			{
-				isCharging = true;
-				currentCharge += (float)delta;
-				float chargePercent = currentCharge / maxChargeTime;
-				PlayerEventBus.Instance?.EmitChargeUpdated(chargePercent);
-			}
-			else
-			{
-				isCharging = true;
-				PlayerEventBus.Instance?.EmitChargeUpdated(0f);
-				ReleaseAttack();
-			}
+
+			isCharging = true;
+			currentCharge += (float)delta;
+			float chargePercent = currentCharge / maxChargeTime;
+			PlayerEventBus.Instance?.EmitChargeUpdated(chargePercent);
 		}
 
 		if (Input.IsActionJustReleased("ui_accept"))

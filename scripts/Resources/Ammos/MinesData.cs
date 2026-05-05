@@ -18,10 +18,9 @@ public partial class MinesData : AmmoData
         var player = canon.GetParent<PlayerObject>();
         if (player == null) return;
 
-        // 🔥 Build proper damage data
         var dmg = new DamageData
         {
-            Amount = Damage * playerStats.DamageMultiplier, // or however you scale
+            Amount = Damage * playerStats.DamageMultiplier, 
             CritMultiplier = playerStats.CritMultiplier,
             ArmorPenetration = playerStats.ArmorPenetration,
             IgnoreArmor = false,
@@ -30,18 +29,14 @@ public partial class MinesData : AmmoData
             Type = DamageType.Explosion
         };
 
-        mine.DamageData = dmg; // ✅ pass full data instead of float
+        mine.DamageData = dmg;
         mine.ExplosionFXScene = ImpactScene;
         mine.ExplosionRadius = ExplosionRadius;
-
         float t = Mathf.Clamp(chargeTime, 0f, 1f);
         float dropDistance = Mathf.Lerp(MinDropRange, MaxDropRange, t);
-
         Vector2 direction = Vector2.Down.Rotated(player.Rotation);
-
         mine.GlobalPosition = player.GlobalPosition + direction * dropDistance;
         mine.Rotation = player.Rotation;
-
         canon.GetTree().CurrentScene.AddChild(mine);
     }
 
@@ -52,7 +47,6 @@ public partial class MinesData : AmmoData
 
     public override void EmitStillReloading()
     {
-        GD.Print("Mine still on charge, emitting signal...");
         EmitSignal(SignalName.StillOnCharge);
     }
 

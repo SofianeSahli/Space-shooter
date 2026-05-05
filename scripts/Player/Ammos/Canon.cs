@@ -14,7 +14,8 @@ public partial class Canon : Marker2D
 	public AmmoData PrimaryAmmo;
 	[Export]
 	private PlayerStats PlayerStats;
-	
+	private bool IsBeamActive = false;
+	private LaserBeam ActiveBeam;
 	public override void _Ready()
 	{
 		ShootTimer = GetNode<Timer>("BaseShotTimer");
@@ -52,9 +53,12 @@ public partial class Canon : Marker2D
 
 	public void UpdateAimingLine(float chargePercent)
 	{
-		if (PrimaryLoadOut == null || PrimaryLoadOut.AmmoData == null || PrimaryLoadOut.AmmoData is not ChargedAmmoData)
+		if (PrimaryLoadOut?.AmmoData == null)
+			return;
+
+		if (PrimaryLoadOut.AmmoData is BeamShotData beamAmmo)
 		{
-			AimingLine.Visible = false;
+			HandleBeam(beamAmmo, chargePercent);
 			return;
 		}
 
@@ -64,8 +68,15 @@ public partial class Canon : Marker2D
 			return;
 		}
 
+		if (PrimaryLoadOut.AmmoData is ChargedAmmoData)
+		{
+			HandleAimingLine();
+		}
+	}
+
+	private void HandleAimingLine()
+	{
 		AimingLine.Visible = true;
-		Vector2 start = Vector2.Zero;
 		Vector2 direction = Vector2.Up.Rotated(Rotation);
 		float length = 600f;
 		var space = GetWorld2D().DirectSpaceState;
@@ -78,14 +89,52 @@ public partial class Canon : Marker2D
 			? ToLocal((Vector2)result["position"])
 			: direction * length;
 
-		AimingLine.Points = new Vector2[] { start, end };
+		AimingLine.Points = new Vector2[] { Vector2.Zero, end };
+	}
+	
+	private void HandleBeam(BeamShotData ammo, float chargePercent)
+	{
+		float delta = (float)GetProcessDeltaTime();
+
+		if (chargePercent <= 0f || !PrimaryLoadOut.CanShoot())
+		{
+			StopBeam();
+			return;
+		}
+
+		if (ActiveBeam == null)
+		{
+			ActiveBeam = ammo.ProjectileScene.Instantiate<LaserBeam>();
+			GetTree().Root.AddChild(ActiveBeam);
+			ActiveBeam.SetFiringSource(this);
+			ActiveBeam.DamagePerSecond = ammo.DamagePerSecond;
+			ActiveBeam.AmmoConsumptionPerSecond = ammo.AmmoConsumptionPerSecond;
+		}
+		ActiveBeam.IsFiring = true;
+		float cost = ammo.AmmoConsumptionPerSecond * delta;
+		bool hasAmmo = PrimaryLoadOut.ConsumeOverTime(cost);
+
+		if (!hasAmmo)
+		{
+			StopBeam();
+		}
+	}
+
+	private void StopBeam()
+	{
+		if (ActiveBeam != null)
+		{
+			ActiveBeam.IsFiring = false;
+		}
 	}
 
 	public void OnBaseShoot(float chargeValue)
 	{
-		if (!ShootTimer.IsStopped())
+		if (PrimaryLoadOut?.AmmoData is BeamShotData)
 			return;
 
+		if (!ShootTimer.IsStopped())
+			return;
 
 		if (PrimaryLoadOut == null || !PrimaryLoadOut.CanShoot())
 			return;

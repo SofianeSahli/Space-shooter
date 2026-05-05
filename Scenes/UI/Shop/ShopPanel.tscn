@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bhoj4h1f02my5"]
+
+[ext_resource type="Script" uid="uid://c714l1ui6k4t4" path="res://scripts/General/HUD/InGameMenu/Shop/ShopPanel.cs" id="1_ic6h3"]
+[ext_resource type="PackedScene" uid="uid://cf7jww8gtng3e" path="res://Scenes/UI/Widgets/HoverablePanel.tscn" id="2_ic6h3"]
+
+[node name="ShopPanel" type="Control" unique_id=2092273879]
+clip_contents = true
+custom_minimum_size = Vector2(900, 600)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 900.0
+offset_bottom = 600.0
+script = ExtResource("1_ic6h3")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=199511500]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 898.0
+offset_bottom = 598.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=933179996]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=93437642]
+layout_mode = 2
+text = "Available items"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer" unique_id=1122233724]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 5
+
+[node name="ClickableArea" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1409160584 instance=ExtResource("2_ic6h3")]
+layout_mode = 2
+
+[node name="ClickableArea2" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=67492011 instance=ExtResource("2_ic6h3")]
+layout_mode = 2
+
+[node name="ClickableArea3" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=2085540411 instance=ExtResource("2_ic6h3")]
+layout_mode = 2
+
+[node name="ClickableArea4" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=375653232 instance=ExtResource("2_ic6h3")]
+layout_mode = 2
+
+[node name="ClickableArea5" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1343780901 instance=ExtResource("2_ic6h3")]
+layout_mode = 2
+
+[node name="ClickableArea6" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=69782523 instance=ExtResource("2_ic6h3")]
+layout_mode = 2
+
+[node name="ClickableArea7" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1577180355 instance=ExtResource("2_ic6h3")]
+layout_mode = 2
+
+[node name="ClickableArea8" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1035026242 instance=ExtResource("2_ic6h3")]
+layout_mode = 2
+
+[node name="ClickableArea9" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1483002842 instance=ExtResource("2_ic6h3")]
+layout_mode = 2
+
+[node name="ClickableArea10" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=297729028 instance=ExtResource("2_ic6h3")]
+layout_mode = 2
