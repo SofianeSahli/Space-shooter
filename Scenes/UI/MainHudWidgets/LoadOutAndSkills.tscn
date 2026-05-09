@@ -19,9 +19,11 @@ corner_radius_bottom_left = 12
 corner_detail = 20
 
 [node name="MarginContainer" type="MarginContainer" unique_id=1939235222]
-offset_top = 106.0
-offset_right = 300.0
+offset_top = 113.0
+offset_right = 508.0
 offset_bottom = 344.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
@@ -29,18 +31,25 @@ theme_override_constants/margin_bottom = 16
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1475539326]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_xq4qh")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1131620425]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1527534401]
+[node name="VBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=945458524]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_constants/separation = 12
+alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1116684399]
 layout_mode = 2
@@ -51,39 +60,30 @@ alignment = 1
 layout_mode = 2
 IsPrimary = true
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1023031469]
-layout_mode = 2
-
 [node name="VBoxContainer2" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=352312150 instance=ExtResource("1_xycwn")]
 layout_mode = 2
 IsPrimary = null
 
-[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1369962126]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1023031469]
 layout_mode = 2
 
-[node name="SkillsBar" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=928224737]
+[node name="SkillsBar" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=771773299]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 16
-alignment = 1
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+columns = 2
 script = ExtResource("1_l1gru")
 
 [node name="SkillSlotUI" parent="PanelContainer/MarginContainer/VBoxContainer/SkillsBar" unique_id=695534857 instance=ExtResource("2_vwygp")]
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
 
 [node name="SkillSlotUI2" parent="PanelContainer/MarginContainer/VBoxContainer/SkillsBar" unique_id=515410843 instance=ExtResource("2_vwygp")]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
 
 [node name="SkillSlotUI3" parent="PanelContainer/MarginContainer/VBoxContainer/SkillsBar" unique_id=533228787 instance=ExtResource("2_vwygp")]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
 
 [node name="SkillSlotUI4" parent="PanelContainer/MarginContainer/VBoxContainer/SkillsBar" unique_id=1867240177 instance=ExtResource("2_vwygp")]
+clip_contents = false
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4

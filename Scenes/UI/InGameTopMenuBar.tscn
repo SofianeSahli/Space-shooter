@@ -1,0 +1,278 @@
+[gd_scene format=3 uid="uid://bayo0djbbsmvj"]
+
+[ext_resource type="Script" uid="uid://cuw7qxlryoijp" path="res://scripts/General/HUD/InGameMenu/MainMenuTopBar.cs" id="2_m5u4q"]
+[ext_resource type="PackedScene" uid="uid://dyij5q3cbwejq" path="res://Scenes/UI/Widgets/NavbarButton.tscn" id="3_hj007"]
+[ext_resource type="Texture2D" uid="uid://fk3eijsr8tpp" path="res://arts/Menus/Icons/Map.png" id="5_2eicm"]
+[ext_resource type="Texture2D" uid="uid://yhsmxluswj0h" path="res://arts/Menus/Icons/Cash.png" id="6_4voo2"]
+[ext_resource type="Texture2D" uid="uid://drq372bj46eq1" path="res://arts/Menus/Icons/SkillTree.png" id="6_m867v"]
+[ext_resource type="Texture2D" uid="uid://cf76jp8ok1m28" path="res://arts/Menus/Icons/Stats.png" id="7_n5p3e"]
+[ext_resource type="Texture2D" uid="uid://b2xiwpkrs1pd3" path="res://arts/Menus/Icons/Inventory.png" id="8_m5u4q"]
+[ext_resource type="Texture2D" uid="uid://dbu4wbtko5sy7" path="res://arts/Transparent.png" id="9_4voo2"]
+[ext_resource type="FontFile" uid="uid://c0onw1j6fwv65" path="res://arts/Fonts/Codex-yYVPV.ttf" id="10_pyvaa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n5p3e"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.22745098, 0.43137255, 0.64705884, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24705882, 0.49803922, 0.75686276, 1)
+border_blend = true
+shadow_color = Color(0, 0.65882355, 0.9098039, 0.2)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fcarx"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_txn4c"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.23137255, 0.9098039, 1, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mapfc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kishr"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dntom"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_knfki"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2nxiq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_color = Color(0.99623555, 0.9368107, 0.92794985, 1)
+border_blend = true
+corner_radius_top_left = 150
+corner_radius_top_right = 150
+corner_radius_bottom_right = 150
+corner_radius_bottom_left = 150
+corner_detail = 5
+
+[sub_resource type="Theme" id="Theme_7kyjv"]
+resource_local_to_scene = true
+default_font = ExtResource("10_pyvaa")
+Button/colors/font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.043137256, 0.05882353, 0.101960786, 1)
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 4
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 16
+Button/styles/disabled = SubResource("StyleBoxFlat_fcarx")
+Button/styles/focus = SubResource("StyleBoxFlat_txn4c")
+Button/styles/hover = SubResource("StyleBoxFlat_mapfc")
+Button/styles/normal = SubResource("StyleBoxFlat_kishr")
+Button/styles/pressed = SubResource("StyleBoxFlat_dntom")
+HSlider/constants/center_grabber = 0
+HSlider/constants/grabber_offset = 0
+HSlider/constants/tick_offset = 0
+HSlider/icons/grabber = ExtResource("9_4voo2")
+HSlider/icons/grabber_disabled = ExtResource("9_4voo2")
+HSlider/icons/grabber_highlight = ExtResource("9_4voo2")
+HSlider/icons/tick = ExtResource("9_4voo2")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_knfki")
+HSlider/styles/slider = null
+Panel/styles/panel = SubResource("StyleBoxFlat_2nxiq")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_052xd"]
+bg_color = Color(0.007843138, 0.06666667, 0.30588236, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 2.0
+expand_margin_top = 10.0
+expand_margin_right = 2.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1jnh5"]
+bg_color = Color(0.15294118, 0.3372549, 0.4509804, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_top = 8.0
+expand_margin_bottom = 8.0
+
+[node name="MenuTopBar" type="PanelContainer" unique_id=1599743153 node_paths=PackedStringArray("MapButton", "SkillTreeButton", "InventoryButton", "CharacterButton", "ExperienceSlider", "ExperienceLabel", "LevelLabel")]
+z_index = 15
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 1277.0
+offset_bottom = 94.0
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_n5p3e")
+script = ExtResource("2_m5u4q")
+MapButton = NodePath("MenuActions/HBoxContainer/MapContainerAction")
+SkillTreeButton = NodePath("MenuActions/HBoxContainer/SkillTree")
+InventoryButton = NodePath("MenuActions/HBoxContainer/Inventory")
+CharacterButton = NodePath("MenuActions/HBoxContainer/CharacterView")
+ExperienceSlider = NodePath("MenuActions/VBoxContainer/LevelContainer/ExperienceBar")
+ExperienceLabel = NodePath("MenuActions/VBoxContainer/LevelContainer/ExperienceLabel")
+LevelLabel = NodePath("MenuActions/VBoxContainer/LevelLabel")
+metadata/_edit_use_anchors_ = true
+
+[node name="MenuActions" type="HBoxContainer" parent="." unique_id=918631843]
+z_index = 16
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuActions" unique_id=254371930]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="MenuActions/VBoxContainer" unique_id=1934652604]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7019608, 0.83137256, 0.9137255, 1)
+text = "Level 1"
+
+[node name="LevelContainer" type="HBoxContainer" parent="MenuActions/VBoxContainer" unique_id=986238263]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ExperienceBar" type="HSlider" parent="MenuActions/VBoxContainer/LevelContainer" unique_id=2086406517]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = SubResource("Theme_7kyjv")
+theme_override_styles/slider = SubResource("StyleBoxFlat_052xd")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_1jnh5")
+value = 100.0
+editable = false
+scrollable = false
+
+[node name="ExperienceLabel" type="Label" parent="MenuActions/VBoxContainer/LevelContainer" unique_id=1845641184]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44705883, 0.5019608, 0.5764706, 1)
+text = " 0/200 XP"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuActions" unique_id=1640999644]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MapContainerAction" parent="MenuActions/HBoxContainer" unique_id=1048608328 instance=ExtResource("3_hj007")]
+layout_mode = 2
+icon = ExtResource("5_2eicm")
+Text = "Map"
+
+[node name="SkillTree" parent="MenuActions/HBoxContainer" unique_id=1092938901 instance=ExtResource("3_hj007")]
+layout_mode = 2
+icon = ExtResource("6_m867v")
+Text = "Skill Tree"
+Tab = 1
+
+[node name="CharacterView" parent="MenuActions/HBoxContainer" unique_id=1312847416 instance=ExtResource("3_hj007")]
+layout_mode = 2
+icon = ExtResource("7_n5p3e")
+Text = "Stats & loadout"
+Tab = 3
+
+[node name="Inventory" parent="MenuActions/HBoxContainer" unique_id=182955538 instance=ExtResource("3_hj007")]
+layout_mode = 2
+icon = ExtResource("8_m5u4q")
+Text = "Inventory"
+Tab = 2
+
+[node name="Margin" type="MarginContainer" parent="MenuActions" unique_id=386443909]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuActions/Margin" unique_id=569238346]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="MenuActions/Margin/HBoxContainer" unique_id=571592017]
+layout_mode = 2
+text = "Cash"
+
+[node name="CashAmount" type="Label" parent="MenuActions/Margin/HBoxContainer" unique_id=1081931914]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8227463, 0.8227464, 0, 1)
+text = "25000 DT"
+
+[node name="TextureRect" type="TextureRect" parent="MenuActions/Margin/HBoxContainer" unique_id=949509628]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("6_4voo2")
+expand_mode = 2

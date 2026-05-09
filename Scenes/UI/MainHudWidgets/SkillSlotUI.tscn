@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://kwatdlxb3j2" path="res://scripts/General/HUD/InGameMenu/SkillSlot.cs" id="1_gsy7k"]
 [ext_resource type="StyleBox" uid="uid://dpkbsry5d2hvf" path="res://Styles/ItemEquipedSpriteContainer.tres" id="1_hsxlp"]
-[ext_resource type="Texture2D" uid="uid://4il378u8u4fr" path="res://arts/Menus/Icons/none.png" id="2_881ar"]
 [ext_resource type="Shader" uid="uid://w2mbll66y7xb" path="res://Shaders/SkillSlotUIOverlay.gdshader" id="3_g0s2l"]
+[ext_resource type="Texture2D" uid="uid://bxncgxjgcsw8b" path="res://arts/Menus/Icons/Empty.png" id="3_o7g6v"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g0s2l"]
 shader = ExtResource("3_g0s2l")
@@ -20,24 +20,29 @@ corner_radius_bottom_left = 12
 
 [node name="SkillSlotUI" type="PanelContainer" unique_id=695534857]
 clip_contents = true
-custom_minimum_size = Vector2(48, 48)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 8.0
-offset_right = 8.0
-offset_bottom = -5.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -34.0
+offset_right = 50.0
+offset_bottom = 66.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_styles/panel = ExtResource("1_hsxlp")
 script = ExtResource("1_gsy7k")
-defaultIcon = ExtResource("2_881ar")
+defaultIcon = ExtResource("3_o7g6v")
 
 [node name="Icon" type="TextureRect" parent="." unique_id=224307861]
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-texture = ExtResource("2_881ar")
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_o7g6v")
 expand_mode = 3
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true

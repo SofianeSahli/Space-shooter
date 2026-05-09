@@ -19,10 +19,10 @@ public partial class BottomLeftStatusHUD : PanelContainer
 
 	private void ConnectToPlayer()
 	{
-		var players = GetTree().GetNodesInGroup("PlayerObject");
-		if (players.Count == 0) return;
+		var player = PlayerEventBus.Instance?.GetPlayerObject();
+		if (player == null)
+			return;
 
-		var player = players[0];
 		var health = player.GetNodeOrNull<HealthIndicator>("HealthIndicator");
 
 		if (health != null)
@@ -91,11 +91,9 @@ public partial class BottomLeftStatusHUD : PanelContainer
 
 	public override void _ExitTree()
 	{
-		var players = GetTree().GetNodesInGroup("PlayerObject");
-
-		if (players.Count > 0)
+		var player = PlayerEventBus.Instance?.GetPlayerObject();
+		if (player != null)
 		{
-			var player = players[0];
 			var health = player.GetNodeOrNull<HealthIndicator>("HealthIndicator");
 
 			if (health != null)

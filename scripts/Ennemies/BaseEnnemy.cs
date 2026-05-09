@@ -31,9 +31,7 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
         Animator = GetNodeOrNull<AnimatedSprite2D>("Animator");
         Animator.AnimationFinished += OnAnimationFinished;
         HealthManager = DamageableHelper.Setup(this, OnShouldDie, OnTookDamage);
-        var players = GetTree().GetNodesInGroup("PlayerObject");
-        if (players.Count > 0)
-            player = players[0] as CharacterBody2D;
+        player = PlayerEventBus.Instance?.GetPlayerObject() as CharacterBody2D;
         var radar = GetTree().GetFirstNodeInGroup("Radar") as Radar;
         radar?.RegisterTarget(this);
 

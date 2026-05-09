@@ -61,8 +61,8 @@ repeat_size = Vector2(1280, 720)
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=188526203]
 show_behind_parent = true
 material = SubResource("ShaderMaterial_nam1v")
-position = Vector2(32.44336, 33.00876)
-scale = Vector2(5000, 5000)
+position = Vector2(-9982, -7963)
+scale = Vector2(25387, 20711)
 texture = ExtResource("2_nam1v")
 
 [node name="Parallax2D2" type="Parallax2D" parent="." unique_id=973471652]

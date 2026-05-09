@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://7ogxc8faitf7"]
+
+[ext_resource type="Texture2D" uid="uid://d0sdoq0jj4mwb" path="res://arts/Bullets/Mines/MinesAmmos.png" id="1_66wi5"]
+[ext_resource type="Script" uid="uid://bxysd1ive2npl" path="res://scripts/Resources/Items/ItemData.cs" id="2_olbr1"]
+
+[resource]
+script = ExtResource("2_olbr1")
+SellPrice = 1500
+PurchasePrice = 100
+Modifiers = null
+EffectType = 1
+Value = 5
+TargetAmmoId = "MinesLoadout"
+Id = "MinesLoadoutAmmos"
+Name = "MinesLoadoutAmmos"
+Icon = ExtResource("1_66wi5")
+Description = "MinesLoadoutAmmos"
+metadata/_custom_type_script = "uid://bxysd1ive2npl"

@@ -9,7 +9,7 @@ public partial class PlayerStatsView : VBoxContainer
 
 	public override void _Ready()
 	{
-		var player = GetTree().GetFirstNodeInGroup("PlayerObject") as PlayerObject;
+		var player = PlayerEventBus.Instance.GetPlayerObject();
 		if (player == null)
 		{
 			return;

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cgl4wrwp1tq6v"]
+
+[ext_resource type="Script" uid="uid://bxysd1ive2npl" path="res://scripts/Resources/Items/ItemData.cs" id="1_1oq1p"]
+[ext_resource type="Texture2D" uid="uid://wupemg8d8guv" path="res://arts/Menus/Icons/wrench.png" id="1_uds5r"]
+
+[resource]
+script = ExtResource("1_1oq1p")
+SellPrice = 500
+PurchasePrice = 50
+Modifiers = null
+EffectType = 2
+Value = 50
+Id = "HealthRecovery"
+Name = "Repration module"
+Icon = ExtResource("1_uds5r")
+Description = "Repration module"
+metadata/_custom_type_script = "uid://bxysd1ive2npl"

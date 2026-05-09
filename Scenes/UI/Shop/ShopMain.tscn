@@ -3,13 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://cbvhqfi5e7ydu" path="res://arts/Character/ShopBackground.png" id="1_btioo"]
 [ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="1_qw2u0"]
 [ext_resource type="Script" uid="uid://6esbp2ylgsd6" path="res://scripts/General/HUD/InGameMenu/Shop/ShopMain.cs" id="2_bifbt"]
-[ext_resource type="Texture2D" uid="uid://cpnjkd4uxdrk3" path="res://arts/Character/ShopKeeper.png" id="2_gl8ac"]
 [ext_resource type="Texture2D" uid="uid://wwrpk3i8nd4a" path="res://arts/Menus/Icons/Purchase.png" id="3_bifbt"]
 [ext_resource type="StyleBox" uid="uid://cc3ksr8eallrj" path="res://Styles/BoxStyleContainer.tres" id="3_gl8ac"]
 [ext_resource type="Texture2D" uid="uid://du2kd70x0qiam" path="res://arts/Menus/Icons/Sell.png" id="4_81bn7"]
 [ext_resource type="PackedScene" uid="uid://cf7jww8gtng3e" path="res://Scenes/UI/Widgets/HoverablePanel.tscn" id="4_sqq46"]
 [ext_resource type="Texture2D" uid="uid://bqa6nldl8swmk" path="res://arts/Menus/Icons/Exit.png" id="5_wbnan"]
 [ext_resource type="PackedScene" uid="uid://bhoj4h1f02my5" path="res://Scenes/UI/Shop/ShopPanel.tscn" id="6_wbnan"]
+[ext_resource type="Texture2D" uid="uid://c5j0gnknmjhbg" path="res://arts/Character/Shopkeeper.png" id="8_wbnan"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbnan"]
 bg_color = Color(0.09320182, 0.16409835, 0.30153242, 1)
@@ -54,12 +54,12 @@ expand_mode = 2
 
 [node name="ShopKeeper" type="TextureRect" parent="." unique_id=228882488]
 layout_mode = 0
-offset_left = 595.0
-offset_top = 249.00002
-offset_right = 634.1294
-offset_bottom = 288.12946
+offset_left = 606.99994
+offset_top = 248.0
+offset_right = 646.1294
+offset_bottom = 287.12946
 scale = Vector2(5.74613, 4.9067917)
-texture = ExtResource("2_gl8ac")
+texture = ExtResource("8_wbnan")
 expand_mode = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1133494454]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpnjkd4uxdrk3"
-path="res://.godot/imported/ShopKeeper.png-2c6070a7212370b0f6a86d3c1415bf3f.ctex"
+uid="uid://c5j0gnknmjhbg"
+path="res://.godot/imported/Shopkeeper.png-4a406d17a6219e7653d19c78ad3b1afe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arts/Character/ShopKeeper.png"
-dest_files=["res://.godot/imported/ShopKeeper.png-2c6070a7212370b0f6a86d3c1415bf3f.ctex"]
+source_file="res://arts/Character/Shopkeeper.png"
+dest_files=["res://.godot/imported/Shopkeeper.png-4a406d17a6219e7653d19c78ad3b1afe.ctex"]
 
 [params]
 

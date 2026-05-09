@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dyij5q3cbwejq"]
+
+[ext_resource type="Texture2D" uid="uid://fk3eijsr8tpp" path="res://arts/Menus/Icons/Map.png" id="3_4k37w"]
+[ext_resource type="Script" uid="uid://bloibcni6pn1n" path="res://scripts/General/HUD/InGameMenu/NavbarButton.cs" id="3_5bu2l"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pv22x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pv22x"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4k37w"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.368734, 0.5545022, 0.86076874, 1)
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4345622, 0.6952364, 1.0440222, 1)
+
+[node name="MapContainerAction" type="PanelContainer" unique_id=1048608328 node_paths=PackedStringArray("label", "IconTexture")]
+anchors_preset = -1
+anchor_right = 0.078
+anchor_bottom = 0.075
+offset_left = 2.0
+offset_top = 3.0
+offset_right = -3.840004
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_styles/panel = SubResource("StyleBoxEmpty_pv22x")
+script = ExtResource("3_5bu2l")
+SelectedColorLabel = Color(3.8147569, 3.8147569, 3.8147569, 1)
+BaseColorLabel = Color(0.39607844, 0.47843137, 0.60784316, 1)
+AnimationDuration = 0.3
+label = NodePath("HBox/Label")
+IconTexture = NodePath("HBox/Map")
+BasePanelStyle = SubResource("StyleBoxFlat_pv22x")
+HoverPanelStyle = SubResource("StyleBoxFlat_4k37w")
+SelectedPanelStyle = SubResource("StyleBoxFlat_4k37w")
+
+[node name="HBox" type="HBoxContainer" parent="." unique_id=797706094]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Map" type="TextureRect" parent="HBox" unique_id=876154407]
+z_index = 16
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_4k37w")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HBox" unique_id=936062193]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.36078432, 0.42745098, 0.5568628, 1)
+text = "Label"

@@ -1,41 +1,40 @@
 using Godot;
 using System.Linq;
 
-public partial class SkillsBar : HBoxContainer
+public partial class SkillsBar : GridContainer
 {
-    private SkillSlot[] slots;
-    private AbilitySystem abilitySystem;
+	private SkillSlot[] slots;
+	private AbilitySystem abilitySystem;
 
-    public override void _Ready()
-    {
-        slots = GetChildren()
-            .OfType<SkillSlot>()
-            .ToArray();
+	public override void _Ready()
+	{
+		slots = GetChildren()
+			.OfType<SkillSlot>()
+			.ToArray();
 
-        abilitySystem = GetTree()
-            .GetFirstNodeInGroup("PlayerObject")?
-            .GetNode<AbilitySystem>("AbilitySystem");
+		abilitySystem = PlayerEventBus.Instance.GetPlayerObject()?
+			.GetNode<AbilitySystem>("AbilitySystem");
 
-        CallDeferred(nameof(SetupSlots), []);
-        PlayerEventBus.Instance.CounterMeasureLoadOutChanged += SetupSlots;
-    }
+		CallDeferred(nameof(SetupSlots), []);
+		PlayerEventBus.Instance.CounterMeasureLoadOutChanged += SetupSlots;
+	}
 
-    private void SetupSlots()
-    {
-        if (abilitySystem?.States == null)
-            return;
+	private void SetupSlots()
+	{
+		if (abilitySystem?.States == null)
+			return;
 
-        int count = Mathf.Min(slots.Length, abilitySystem.States.Length);
+		int count = Mathf.Min(slots.Length, abilitySystem.States.Length);
 
-        for (int i = 0; i < count; i++)
-        {
+		for (int i = 0; i < count; i++)
+		{
 
 
-            slots[i].SetSkill(abilitySystem.States[i]);
-        }
-    }
-    private void SetupSlots(SkillsData[] _)
-    {
-        SetupSlots();
-    }
+			slots[i].SetSkill(abilitySystem.States[i]);
+		}
+	}
+	private void SetupSlots(SkillsData[] _)
+	{
+		SetupSlots();
+	}
 }

@@ -13,8 +13,7 @@ public partial class LoadOutContainers : HBoxContainer
 	AbilitySystem AbilitySystem;
 	public override void _Ready()
 	{
-		var player = GetTree()
-		.GetFirstNodeInGroup("PlayerObject");
+		var player = PlayerEventBus.Instance.GetPlayerObject();
 		if (player == null)
 			return;
 		SkillTreeManager = player.GetNode<SkillTreeManager>("SkillTreeManager");

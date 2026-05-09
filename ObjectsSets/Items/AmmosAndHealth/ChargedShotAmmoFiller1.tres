@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bwlw5jw8cqhi6"]
+
+[ext_resource type="Texture2D" uid="uid://bljpg2n33abvf" path="res://arts/Bullets/BullRedAmmo.png" id="1_huv8v"]
+[ext_resource type="Script" uid="uid://bxysd1ive2npl" path="res://scripts/Resources/Items/ItemData.cs" id="2_o6odh"]
+
+[resource]
+script = ExtResource("2_o6odh")
+SellPrice = 600
+PurchasePrice = 100
+Modifiers = null
+EffectType = 1
+Value = 50
+TargetAmmoId = "ChargedBaseShot"
+Id = "ChargedShotAmmoFiller1"
+Name = "ChargedShotAmmoFiller1"
+Icon = ExtResource("1_huv8v")
+Description = "ChargedShotAmmoFiller1"
+metadata/_custom_type_script = "uid://bxysd1ive2npl"

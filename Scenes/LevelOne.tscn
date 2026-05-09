@@ -133,7 +133,9 @@ Panel/styles/panel = SubResource("StyleBoxFlat_2nxiq")
 
 [sub_resource type="Environment" id="Environment_vhmom"]
 background_mode = 3
-background_energy_multiplier = 2.0
+background_energy_multiplier = 7.15
+background_canvas_max_layer = 50
+tonemap_mode = 3
 glow_enabled = true
 glow_levels/1 = 2.0
 glow_levels/2 = 2.0
@@ -142,7 +144,10 @@ glow_levels/4 = 2.0
 glow_levels/5 = 2.0
 glow_levels/6 = 2.0
 glow_levels/7 = 2.0
-glow_intensity = 0.5
+glow_normalized = true
+glow_intensity = 1.5
+glow_bloom = 0.06
+glow_hdr_threshold = 0.8
 
 [node name="RootLevel" type="Node2D" unique_id=1689617371]
 top_level = true
@@ -161,11 +166,11 @@ color = Color(0.37100083, 0.501479, 0.25678688, 1)
 [node name="Control" parent="HudLayer" unique_id=1141076350 instance=ExtResource("8_vhmom")]
 theme = SubResource("Theme_86mp4")
 
+[node name="InGameMenu" parent="." unique_id=266350271 instance=ExtResource("8_86mp4")]
+follow_viewport_enabled = false
+
 [node name="MeteorFallsArea" parent="." unique_id=198403118 instance=ExtResource("7_cvavm")]
 position = Vector2(439, -811)
-
-[node name="Map" parent="." unique_id=266350271 instance=ExtResource("8_86mp4")]
-follow_viewport_enabled = false
 
 [node name="PlayerObject" parent="." unique_id=833827351 instance=ExtResource("1_pkd3b")]
 position = Vector2(3627, 1290)
@@ -180,8 +185,8 @@ editor_draw_limits = true
 editor_draw_drag_margin = true
 script = ExtResource("7_vhmom")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1487283308]
-environment = SubResource("Environment_vhmom")
-
 [node name="Dreadnought" parent="." unique_id=1566359011 instance=ExtResource("9_ufbp1")]
 position = Vector2(3604, 1073)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1487283308]
+environment = SubResource("Environment_vhmom")

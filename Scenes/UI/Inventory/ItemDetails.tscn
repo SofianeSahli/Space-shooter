@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://47xbsgc6oj5"]
+
+[ext_resource type="StyleBox" uid="uid://crmg12f4d1xyu" path="res://Styles/InventoryBoxDetails.tres" id="1_47efl"]
+[ext_resource type="Script" uid="uid://cp1tdb274b82w" path="res://scripts/General/HUD/InGameMenu/Inventory/ItemDetails.cs" id="1_jn2nd"]
+[ext_resource type="Texture2D" uid="uid://pb7uwf8dkn1b" path="res://arts/Menus/Icons/EmptyBox.png" id="1_yo211"]
+[ext_resource type="Texture2D" uid="uid://duwf4vqjg7hpk" path="res://arts/Menus/Icons/info.png" id="3_4788g"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_47efl"]
+color = Color(0.047058824, 0.09019608, 0.15686275, 1)
+thickness = 3
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_47efl"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_4788g"]
+color = Color(0.05490196, 0.09411765, 0.15294118, 1)
+thickness = 2
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_jn2nd"]
+color = Color(0.05490196, 0.09411765, 0.15294118, 1)
+thickness = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_47efl"]
+bg_color = Color(0.078431375, 0.13333334, 0.20784314, 1)
+border_width_top = 2
+border_color = Color(0.078431375, 0.1254902, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 2.0
+
+[node name="ItemDetails" type="VBoxContainer" unique_id=223101064 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "SellPriceLabel", "panel", "IconTextureRect")]
+custom_minimum_size = Vector2(256, 0)
+offset_right = 297.0
+offset_bottom = 414.0
+size_flags_horizontal = 3
+script = ExtResource("1_jn2nd")
+NameLabel = NodePath("PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/NamBoxContainer/NameValue")
+DescriptionLabel = NodePath("PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/DescriptionBoxContainer/DescriptionValue")
+SellPriceLabel = NodePath("PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/SellPrice/SellPrice")
+panel = NodePath("PanelContainer/VBoxContainer/PanelContainer")
+IconTextureRect = NodePath("SelectedItemDetails/MarginContainer/VBoxContainer/TextureRect")
+
+[node name="SelectedItemDetails" type="PanelContainer" parent="." unique_id=1256416301]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("1_47efl")
+
+[node name="MarginContainer" type="MarginContainer" parent="SelectedItemDetails" unique_id=2066710784]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectedItemDetails/MarginContainer" unique_id=1464000871]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="SelectedItemDetails/MarginContainer/VBoxContainer" unique_id=146035662]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("1_yo211")
+expand_mode = 2
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="SelectedItemDetails/MarginContainer/VBoxContainer" unique_id=1741830523]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.32156864, 0.37254903, 0.44705883, 1)
+text = "No Item selected"
+horizontal_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=455919371]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("1_47efl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1400161284]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=940103370]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/MarginContainer" unique_id=173460259]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1397307342]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2784314, 0.5764706, 0.9019608, 1)
+text = "Item details"
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1345249970]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_47efl")
+
+[node name="NamBoxContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=90776739]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_47efl")
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/NamBoxContainer" unique_id=382519784]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.5764706, 0.627451, 0.6862745, 1)
+theme_override_font_sizes/font_size = 10
+text = "Name"
+
+[node name="NameValue" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/NamBoxContainer" unique_id=1822578722]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 10
+text = "-"
+
+[node name="HSeparator4" type="HSeparator" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1087877759]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_4788g")
+
+[node name="TypeBoxContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1460802666]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_47efl")
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/TypeBoxContainer" unique_id=699606222]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.5764706, 0.627451, 0.6862745, 1)
+theme_override_font_sizes/font_size = 10
+text = "Type"
+
+[node name="TypeValue" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/TypeBoxContainer" unique_id=1427457359]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 10
+text = "-"
+
+[node name="HSeparator2" type="HSeparator" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1552920819]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_4788g")
+
+[node name="SellPrice" type="PanelContainer" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=2144021043]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_47efl")
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/SellPrice" unique_id=1394137415]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.5764706, 0.627451, 0.6862745, 1)
+theme_override_font_sizes/font_size = 10
+text = "Sell Price"
+
+[node name="SellPrice" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/SellPrice" unique_id=460179336]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 10
+text = "-"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="HSeparator3" type="HSeparator" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=2097330792]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_jn2nd")
+
+[node name="DescriptionBoxContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1300732428]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_47efl")
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/DescriptionBoxContainer" unique_id=1656822521]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.5764706, 0.627451, 0.6862745, 1)
+theme_override_font_sizes/font_size = 10
+text = "Description"
+
+[node name="DescriptionValue" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/DescriptionBoxContainer" unique_id=1184056715]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 10
+text = "-"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=166508490]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_47efl")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/PanelContainer" unique_id=833304612]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 24
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1488109420]
+modulate = Color(0.54588866, 0.46254948, 0.1897483, 1)
+self_modulate = Color(0.96489865, 0.98130625, 0.8198382, 1)
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("3_4788g")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1918662776]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.3019608, 0.3529412, 0.42352942, 1)
+theme_override_font_sizes/font_size = 12
+text = "Select an Item to see details "

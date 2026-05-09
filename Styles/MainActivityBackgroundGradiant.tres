@@ -1,0 +1,13 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://d08bjlkqtn8xl"]
+
+[sub_resource type="Gradient" id="Gradient_uhwid"]
+offsets = PackedFloat32Array(0, 0.4653179, 1)
+colors = PackedColorArray(0.11764706, 0.22745098, 0.37254903, 1, 0.14509805, 0.2784314, 0.43529412, 1, 0.17254902, 0.3372549, 0.52156866, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hvyek"]
+gradient = SubResource("Gradient_uhwid")
+fill_from = Vector2(0.4957265, 0.021367522)
+fill_to = Vector2(0.525641, 1)
+
+[resource]
+texture = SubResource("GradientTexture2D_hvyek")

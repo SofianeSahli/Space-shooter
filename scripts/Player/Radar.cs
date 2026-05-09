@@ -30,7 +30,7 @@ public partial class Radar : Panel
     public override void _Ready()
     {
         if (Player == null)
-            Player = GetTree().GetFirstNodeInGroup("PlayerObject") as Node2D;
+            Player = PlayerEventBus.Instance.GetPlayerObject() as Node2D;
 
         Compass = GetNodeOrNull<Control>("Compass");
         Background = GetNode<ColorRect>("Radar");

@@ -1,0 +1,16 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://ckhxwwb0yufx6"]
+
+[sub_resource type="Gradient" id="Gradient_hq7ig"]
+colors = PackedColorArray(0.101960786, 0.18431373, 0.2901961, 1, 0.05882353, 0.13333334, 0.21960784, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tghox"]
+gradient = SubResource("Gradient_hq7ig")
+fill_from = Vector2(1, 0.2863248)
+fill_to = Vector2(0.6282051, 0.44017094)
+
+[resource]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+texture = SubResource("GradientTexture2D_tghox")

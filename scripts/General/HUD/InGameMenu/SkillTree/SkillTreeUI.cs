@@ -32,7 +32,7 @@ public partial class SkillTreeUI : Node2D
 	{
 		Camera2D.MakeCurrent();
 
-		var player = GetTree().GetFirstNodeInGroup("PlayerObject") as PlayerObject;
+		var player = PlayerEventBus.Instance.GetPlayerObject();
 		if (player == null)
 		{
 			return;

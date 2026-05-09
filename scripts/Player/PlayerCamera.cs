@@ -13,7 +13,7 @@ public partial class PlayerCamera : Camera2D
 		PositionSmoothingSpeed = 5f;
 		MakeCurrent();
 
-		Player = GetTree().GetFirstNodeInGroup("PlayerObject") as PlayerObject;
+		Player = PlayerEventBus.Instance.GetPlayerObject();
 
 		if (Player == null)
 		{

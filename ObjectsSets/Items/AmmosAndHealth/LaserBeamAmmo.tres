@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cuc0ltvgpw711"]
+
+[ext_resource type="Script" uid="uid://bxysd1ive2npl" path="res://scripts/Resources/Items/ItemData.cs" id="1_5lgtl"]
+[ext_resource type="Texture2D" uid="uid://bbbcanqk2l6y6" path="res://arts/Bullets/LaserBeam/LaserBeam.png" id="1_5mhim"]
+
+[resource]
+script = ExtResource("1_5lgtl")
+SellPrice = 2000
+PurchasePrice = 100
+Modifiers = null
+EffectType = 1
+Value = 250
+TargetAmmoId = "BeamShot"
+Id = "BeamShotAmmos"
+Name = "BeamShotAmmos"
+Icon = ExtResource("1_5mhim")
+Description = "BeamShotAmmos"
+metadata/_custom_type_script = "uid://bxysd1ive2npl"

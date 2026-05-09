@@ -36,6 +36,8 @@ public partial class PlayerEventBus : Node
     public static PlayerEventBus Instance { get; private set; }
     [Signal]
     public delegate void CounterMeasureLoadOutChangedEventHandler();
+    [Signal]
+    public delegate void InventoryChangedEventHandler();
 
     public event Action<AmmosRuntime> PrimaryAmmoRuntimeChanged;
     public event Action<AmmosRuntime> SecondaryAmmoRuntimeChanged;
@@ -114,10 +116,20 @@ public partial class PlayerEventBus : Node
     public void EmitPrimaryAmmoChanged(AmmosRuntime ammo)
     {
         PrimaryAmmoRuntimeChanged?.Invoke(ammo);
-}
+    }
 
     public void EmitSecondaryAmmoChanged(AmmosRuntime ammo)
     {
         SecondaryAmmoRuntimeChanged?.Invoke(ammo);
+    }
+
+    public void EmitInventoryChanged()
+    {
+        EmitSignal(SignalName.InventoryChanged);
+    }
+    public PlayerObject GetPlayerObject()
+    {
+        return GetTree()
+           .GetFirstNodeInGroup("PlayerObject") as PlayerObject;
     }
 }

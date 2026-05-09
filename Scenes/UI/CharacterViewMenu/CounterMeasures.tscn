@@ -2,7 +2,7 @@
 
 [ext_resource type="StyleBox" uid="uid://cc3ksr8eallrj" path="res://Styles/BoxStyleContainer.tres" id="1_1f8ju"]
 [ext_resource type="Script" uid="uid://cpojtdix3qr16" path="res://scripts/General/HUD/InGameMenu/CharacterPage/CounterMeasuresLoadOut.cs" id="1_rxxlh"]
-[ext_resource type="Texture2D" uid="uid://4il378u8u4fr" path="res://arts/Menus/Icons/none.png" id="2_rxxlh"]
+[ext_resource type="Texture2D" uid="uid://bxncgxjgcsw8b" path="res://arts/Menus/Icons/Empty.png" id="3_sqdon"]
 [ext_resource type="PackedScene" uid="uid://cf7jww8gtng3e" path="res://Scenes/UI/Widgets/HoverablePanel.tscn" id="4_sqdon"]
 
 [node name="PanelContainer" type="PanelContainer" unique_id=869827172 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "CooldownBox", "DamageBox", "DurationBox", "DistanceBox", "ClickArea")]
@@ -18,7 +18,7 @@ CooldownBox = NodePath("MarginContainer/CounterMeasures/CounterMeasuresLoadout/L
 DamageBox = NodePath("MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Damage")
 DurationBox = NodePath("MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Duration")
 DistanceBox = NodePath("MarginContainer/CounterMeasures/CounterMeasuresLoadout/LoadOutStats/Distance")
-DefaultIcon = ExtResource("2_rxxlh")
+DefaultIcon = ExtResource("3_sqdon")
 ClickArea = NodePath("MarginContainer/CounterMeasures/CounterMeasuresLoadout/ClickableArea")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=94305989]

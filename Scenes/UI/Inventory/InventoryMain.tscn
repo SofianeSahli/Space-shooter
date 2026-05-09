@@ -1,0 +1,250 @@
+[gd_scene format=3 uid="uid://l0nyetip11wa"]
+
+[ext_resource type="StyleBox" uid="uid://d08bjlkqtn8xl" path="res://Styles/MainActivityBackgroundGradiant.tres" id="1_hvyek"]
+[ext_resource type="Script" uid="uid://lwf1aplel6up" path="res://scripts/General/HUD/InGameMenu/Inventory/InventoryMain.cs" id="1_kje2d"]
+[ext_resource type="StyleBox" uid="uid://cc3ksr8eallrj" path="res://Styles/BoxStyleContainer.tres" id="1_vu1ut"]
+[ext_resource type="PackedScene" uid="uid://cf7jww8gtng3e" path="res://Scenes/UI/Widgets/HoverablePanel.tscn" id="2_y6p21"]
+[ext_resource type="StyleBox" uid="uid://fls37ylgb42w" path="res://Styles/InventoryFilterButtons.tres" id="4_eyi3u"]
+[ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="7_e5aps"]
+[ext_resource type="PackedScene" uid="uid://47xbsgc6oj5" path="res://Scenes/UI/Inventory/ItemDetails.tscn" id="8_e5aps"]
+[ext_resource type="Texture2D" uid="uid://b2xiwpkrs1pd3" path="res://arts/Menus/Icons/Inventory.png" id="8_qsrth"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hvyek"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ldgcs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qsrth"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.0627451, 0.11372549, 0.18431373, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.09019608, 0.16470589, 0.2627451, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3itse"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9593466, 0.3749751, 0.43790504, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16078432, 0.21960784, 0.30980393, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 1.0
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e5aps"]
+bg_color = Color(0.16078432, 0.21960784, 0.30980393, 1)
+border_color = Color(1, 1, 1, 0)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="Inventory" type="PanelContainer" unique_id=123445645 node_paths=PackedStringArray("Grid", "DetailsPanel")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = ExtResource("1_hvyek")
+script = ExtResource("1_kje2d")
+Grid = NodePath("VBoxContainer/MainContent/HBoxContainer/ScrollContainer/MarginContainer/GridContainer")
+SlotPrefab = ExtResource("2_y6p21")
+DetailsPanel = NodePath("VBoxContainer/MainContent/HBoxContainer/RightSide")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1461272442]
+layout_mode = 2
+alignment = 1
+
+[node name="FilterButtons" type="PanelContainer" parent="VBoxContainer" unique_id=1006142712]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hvyek")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/FilterButtons" unique_id=1896559180]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/FilterButtons/MarginContainer" unique_id=1408633992]
+layout_mode = 2
+size_flags_horizontal = 0
+alignment = 1
+
+[node name="TextureButton" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1139785628]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = ExtResource("4_eyi3u")
+text = "All"
+
+[node name="TextureButton2" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1978566702]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = ExtResource("4_eyi3u")
+text = "Weapon"
+
+[node name="TextureButton3" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=282469593]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = ExtResource("4_eyi3u")
+text = "Ammo"
+
+[node name="TextureButton4" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1591588025]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = ExtResource("4_eyi3u")
+text = "Items"
+
+[node name="TextureButton5" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1122785379]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = ExtResource("4_eyi3u")
+text = "Junk"
+
+[node name="MainContent" type="MarginContainer" parent="VBoxContainer" unique_id=163652191]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="Control" parent="VBoxContainer/MainContent" unique_id=1770342977]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/MainContent/HBoxContainer" unique_id=1251458682]
+clip_contents = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.78000003
+anchor_bottom = 1.0
+offset_right = 0.5199585
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("1_vu1ut")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MainContent/HBoxContainer/ScrollContainer" unique_id=1995030229]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/MainContent/HBoxContainer/ScrollContainer/MarginContainer" unique_id=1149942482]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 6
+
+[node name="RightSide" parent="VBoxContainer/MainContent/HBoxContainer" unique_id=223101064 instance=ExtResource("8_e5aps")]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.83500004
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.3600464
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 10
+
+[node name="BottomSide" type="PanelContainer" parent="VBoxContainer" unique_id=605834953]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ldgcs")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/BottomSide" unique_id=28696288]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/BottomSide/MarginContainer" unique_id=305396743]
+layout_mode = 2
+
+[node name="PanelContainer" type="HBoxContainer" parent="VBoxContainer/BottomSide/MarginContainer" unique_id=1334924129]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer" unique_id=1165395537]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qsrth")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/PanelContainer" unique_id=1012620068]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+theme = ExtResource("7_e5aps")
+texture = ExtResource("8_qsrth")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer" unique_id=135336633]
+layout_mode = 2
+
+[node name="SlotsUsedLabel" type="Label" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/VBoxContainer" unique_id=1341830707]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75686276, 0.78431374, 0.8117647, 1)
+theme_override_font_sizes/font_size = 9
+text = "0/20 Slots used"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/VBoxContainer" unique_id=1793934305]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxFlat_3itse")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_e5aps")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer" unique_id=475620364]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+theme_override_constants/margin_right = 32
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer" unique_id=1673054052]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Discard" type="Button" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=256594321]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = ExtResource("4_eyi3u")
+text = "Discard"
+
+[node name="Sort" type="Button" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1158214474]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = ExtResource("4_eyi3u")
+text = "Discard"

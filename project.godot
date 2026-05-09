@@ -143,3 +143,7 @@ Ability_4={
 
 rendering_device/driver.windows="d3d12"
 viewport/hdr_2d=true
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+viewport/snap/snap_2d_transforms_to_pixel=false
+viewport/snap/snap_2d_vertices_to_pixel=false

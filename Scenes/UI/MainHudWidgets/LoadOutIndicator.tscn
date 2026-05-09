@@ -5,12 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://yy4xecl7ixjv" path="res://arts/Bullets/Mines/tile000.png" id="2_cko8g"]
 [ext_resource type="Shader" uid="uid://w2mbll66y7xb" path="res://Shaders/SkillSlotUIOverlay.gdshader" id="4_7flcu"]
 
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_7flcu"]
-color = Color(0.5689727, 0.56897277, 0.5689727, 1)
-grow_begin = -5.0
-grow_end = -2.0
-vertical = true
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_drhbe"]
 shader = ExtResource("4_7flcu")
 shader_parameter/fill = 1.0
@@ -25,6 +19,8 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [node name="VBoxContainer" type="VBoxContainer" unique_id=1742843829 node_paths=PackedStringArray("CurrentAmmo", "TotalAmmo", "OverlayPanel")]
+size_flags_horizontal = 4
+size_flags_vertical = 4
 script = ExtResource("1_7flcu")
 CurrentAmmo = NodePath("VBoxContainer/HBoxContainer/Label")
 TotalAmmo = NodePath("VBoxContainer/HBoxContainer/Label2")
@@ -36,19 +32,20 @@ layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=893775019]
 layout_mode = 2
+alignment = 1
 
 [node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1330709479]
 layout_mode = 2
-text = "Primary "
+text = "0"
 
-[node name="VSeparator" type="VSeparator" parent="VBoxContainer/HBoxContainer" unique_id=98704721]
+[node name="VSeparator" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=145106364]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/separator = SubResource("StyleBoxLine_7flcu")
+text = "/"
 
 [node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=224828100]
 layout_mode = 2
-text = "125 / 200"
+text = "0"
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1717338024]
 custom_minimum_size = Vector2(48, 48)

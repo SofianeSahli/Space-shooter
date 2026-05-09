@@ -30,9 +30,7 @@ public partial class Map : MarginContainer
 	{
 		ProcessMode = ProcessModeEnum.Always;
 
-		var players = GetTree().GetNodesInGroup("PlayerObject");
-		if (players.Count > 0)
-			Player = players[0] as PlayerObject;
+		Player = PlayerEventBus.Instance?.GetPlayerObject();
 
 		WorldBound = GameManager.Instance.WorldBounds;
 
