@@ -13,7 +13,17 @@ public partial class StatModifier : Resource
     [Export] public string UpdatableAbilityId;
 }
 
+public class RuntimeModifier
+{
+    public StatModifier Modifier;
+    public Timer Timer;
 
+
+    public RuntimeModifier(StatModifier modifier)
+    {
+        Modifier = modifier;
+    }
+}
 public enum SourcesIds
 {
     Skills, buffs, debuffs

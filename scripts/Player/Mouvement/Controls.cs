@@ -119,6 +119,7 @@ public partial class Controls : Node2D
 
 	private void BoostNotifier()
 	{
+
 		float value = PlayerStats.BoostEnergy / PlayerStats.MaxBoostEnergy;
 		bool cooling = PlayerStats.CooldownTimer > 0;
 

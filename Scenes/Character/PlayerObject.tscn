@@ -11,10 +11,12 @@
 [ext_resource type="Script" uid="uid://p8fvvexievw0" path="res://scripts/Player/Ammos/Canon.cs" id="6_alcsi"]
 [ext_resource type="Script" uid="uid://fnwvgru5l7da" path="res://scripts/Player/PlayerStats.cs" id="6_xpn8v"]
 [ext_resource type="PackedScene" uid="uid://cilqcxylo3v85" path="res://Scenes/Character/BaseEngine.tscn" id="7_5a1qa"]
-[ext_resource type="Resource" uid="uid://m55x4mer1j5e" path="res://ObjectsSets/Ammos/MinesDrop.tres" id="8_ru8vj"]
+[ext_resource type="Resource" uid="uid://chsitbfcibyvo" path="res://ObjectsSets/Ammos/BeamShot.tres" id="8_fhi1l"]
 [ext_resource type="Texture2D" uid="uid://2djlg7g3aa0v" path="res://arts/Explosion/00_explosion.png" id="9_7t5y5"]
 [ext_resource type="Texture2D" uid="uid://brf41oss34b5a" path="res://arts/Explosion/01_explosion.png" id="10_omxeo"]
+[ext_resource type="Texture2D" uid="uid://cgygqqyd4k4qu" path="res://arts/MainShip/Engine/BaseEngine/Main Ship - Engines - Base Engine.png" id="11_3vj3c"]
 [ext_resource type="Texture2D" uid="uid://bdebxmidhixod" path="res://arts/Explosion/02_explosion.png" id="11_5a1qa"]
+[ext_resource type="Script" uid="uid://d10iglnkdck5e" path="res://scripts/Resources/Engine/EngineData.cs" id="12_a81bd"]
 [ext_resource type="Texture2D" uid="uid://du160m1y5idjs" path="res://arts/Explosion/03_explosion.png" id="12_alcsi"]
 [ext_resource type="PackedScene" uid="uid://0o5v8tgl7nnp" path="res://ParticlesSystem/chargin_canon_particles.tscn" id="12_fbssk"]
 [ext_resource type="Texture2D" uid="uid://cajykxmfedivj" path="res://arts/Explosion/04_explosion.png" id="13_j205e"]
@@ -41,8 +43,11 @@
 [ext_resource type="Script" uid="uid://0oqh35y2mfxe" path="res://scripts/Player/Mouvement/PlayerMotor.cs" id="39_7rj64"]
 [ext_resource type="Script" uid="uid://cn4gyckihfvjk" path="res://scripts/Player/Inventory.cs" id="41_45p8f"]
 [ext_resource type="Resource" uid="uid://gwtrckq76alg" path="res://ObjectsSets/Skills/SkillsDatabase.tres" id="41_fbssk"]
-[ext_resource type="Resource" uid="uid://cgl4wrwp1tq6v" path="res://ObjectsSets/Items/AmmosAndHealth/HealthPotion.tres" id="42_fbssk"]
+[ext_resource type="Resource" uid="uid://cgl4wrwp1tq6v" path="res://ObjectsSets/Items/Consumable/HealthPotion.tres" id="42_fbssk"]
 [ext_resource type="Script" uid="uid://cvdcp023sj4si" path="res://scripts/Resources/Items/InventorySlotData.cs" id="43_k6xa4"]
+[ext_resource type="Resource" uid="uid://7ogxc8faitf7" path="res://ObjectsSets/Items/Consumable/MinesAmmoFiller.tres" id="46_a81bd"]
+[ext_resource type="Resource" uid="uid://c4dcgopvev8ok" path="res://ObjectsSets/Items/Equipement/LaserBeamItem.tres" id="47_fhi1l"]
+[ext_resource type="Resource" uid="uid://5akanwmn257o" path="res://ObjectsSets/Items/Equipement/MinesItem.tres" id="48_p8uxt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y4tio"]
 shader = ExtResource("1_y4tio")
@@ -51,6 +56,18 @@ shader_parameter/direction = 0.0
 shader_parameter/distortion_strength = 0.02
 shader_parameter/glow_strength = 0.6
 shader_parameter/glow_color = Color(0.3, 0.8, 1, 1)
+
+[sub_resource type="Resource" id="Resource_fhi1l"]
+resource_name = "Stats"
+script = ExtResource("12_a81bd")
+Speed = 400.0
+Acceleration = 250.0
+RotationSpeed = 2.0
+Id = "BaseEngine"
+Name = "Base Engine"
+Icon = ExtResource("11_3vj3c")
+Description = "Base engine just nice enough to roll out. Nothing too fancy"
+metadata/_custom_type_script = "uid://d10iglnkdck5e"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4lkub"]
 animations = [{
@@ -129,7 +146,25 @@ animations = [{
 [sub_resource type="Resource" id="Resource_3vj3c"]
 script = ExtResource("43_k6xa4")
 Item = ExtResource("42_fbssk")
-Quantity = 2
+Quantity = 1
+metadata/_custom_type_script = "uid://cvdcp023sj4si"
+
+[sub_resource type="Resource" id="Resource_p8uxt"]
+script = ExtResource("43_k6xa4")
+Item = ExtResource("46_a81bd")
+Quantity = 1
+metadata/_custom_type_script = "uid://cvdcp023sj4si"
+
+[sub_resource type="Resource" id="Resource_k7ep6"]
+script = ExtResource("43_k6xa4")
+Item = ExtResource("47_fhi1l")
+Quantity = 1
+metadata/_custom_type_script = "uid://cvdcp023sj4si"
+
+[sub_resource type="Resource" id="Resource_l87ni"]
+script = ExtResource("43_k6xa4")
+Item = ExtResource("48_p8uxt")
+Quantity = 1
 metadata/_custom_type_script = "uid://cvdcp023sj4si"
 
 [node name="PlayerObject" type="CharacterBody2D" unique_id=833827351 groups=["PlayerObject"]]
@@ -150,7 +185,7 @@ texture = ExtResource("3_8b8mw")
 [node name="Canon" type="Marker2D" parent="." unique_id=1491459631 node_paths=PackedStringArray("PlayerStats")]
 position = Vector2(0, -13.793103)
 script = ExtResource("6_alcsi")
-PrimaryAmmo = ExtResource("8_ru8vj")
+PrimaryAmmo = ExtResource("8_fhi1l")
 PlayerStats = NodePath("../PlayerStats")
 
 [node name="BaseShotTimer" type="Timer" parent="Canon" unique_id=1677743442]
@@ -175,6 +210,7 @@ polygon = PackedVector2Array(0.57471263, -10.425287, -2.4252872, -8.425287, -5.4
 position = Vector2(-0.57471263, 10.91954)
 
 [node name="BaseEngine" parent="EngineMarker" unique_id=1234698946 instance=ExtResource("7_5a1qa")]
+Stats = SubResource("Resource_fhi1l")
 
 [node name="ControlNode" type="Node2D" parent="." unique_id=1570221039 node_paths=PackedStringArray("AbilitySystem", "PlayerStats", "PlayerMotor", "healthIndicator", "ChargingCannon")]
 script = ExtResource("1_dnrfy")
@@ -216,6 +252,6 @@ script = ExtResource("6_xpn8v")
 
 [node name="Inventory" type="Node" parent="." unique_id=102190088]
 script = ExtResource("41_45p8f")
-Slots = [SubResource("Resource_3vj3c"), null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
+Slots = [SubResource("Resource_3vj3c"), SubResource("Resource_p8uxt"), SubResource("Resource_k7ep6"), SubResource("Resource_l87ni"), null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
 
 [connection signal="timeout" from="Canon/BaseShotTimer" to="Canon" method="CansShootAgain"]

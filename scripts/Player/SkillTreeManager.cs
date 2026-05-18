@@ -82,25 +82,7 @@ public partial class SkillTreeManager : Node2D
 
     private void ApplyModifier(StatModifier mod)
     {
-        switch (mod.Stat)
-        {
-            case StatType.MaxHealth:
-                PlayerStats.MaxHealth += mod.Value;
-                PlayerEventBus.Instance.EmitMaxHealthChanged(PlayerStats.MaxHealth);
-                break;
+        PlayerStats.AddModifier(mod);
 
-            case StatType.Speed:
-                PlayerStats.Speed += mod.Value;
-                break;
-
-            case StatType.Acceleration:
-                PlayerStats.Acceleration += mod.Value;
-                break;
-            case StatType.EnableChargedShot:
-                PlayerStats.CanChargeAttack = true;
-                break;
-
-        }
-        PlayerEventBus.Instance.EmitPlayerStatsChanged();
     }
 }

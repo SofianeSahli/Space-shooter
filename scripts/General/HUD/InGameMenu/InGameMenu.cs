@@ -80,7 +80,6 @@ public partial class InGameMenu : CanvasLayer
 
 	public void OpenTab(int index)
 	{
-		GD.Print($"Opening tab {index}");
 		if (index < 0 || index >= contents.Length)
 			return;
 

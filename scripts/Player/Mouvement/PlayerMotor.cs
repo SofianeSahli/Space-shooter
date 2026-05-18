@@ -62,8 +62,6 @@ public partial class PlayerMotor : Node2D
             Vector2 right = Player.Transform.X;
             Vector2 moveDir = forward * input.Y + right * input.X;
             Vector2 targetVelocity = moveDir * currentMaxSpeed;
-
-            // Calculate acceleration force (units/sec²)
             Vector2 accelerationForce = moveDir * effectiveAcceleration;
 
             float alignment = velocity.Normalized().Dot(targetVelocity.Normalized());

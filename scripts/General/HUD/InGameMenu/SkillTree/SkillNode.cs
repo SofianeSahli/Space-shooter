@@ -29,9 +29,7 @@ public partial class SkillNode : Node2D
         tree = manager;
         ui = treeUI;
         Tooltip = toolTip;
-
         Icon.Texture = SkillNodeData.Skill.Icon;
-
         HoverablePanel.GuiInput += OnGuiInput;
         HoverablePanel.MouseEntered += OnHoverEnter;
         HoverablePanel.MouseExited += OnHoverExit;

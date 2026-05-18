@@ -18,7 +18,6 @@ public partial class SkillSelectionPopover : PopupPanel
 		// Safety check
 		if (Skills == null || Skills.Count == 0)
 		{
-			GD.PrintErr("No skills available");
 			//	return;
 		}
 

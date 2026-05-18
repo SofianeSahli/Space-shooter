@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 
 public partial class PlayerStats : Node
@@ -27,9 +28,10 @@ public partial class PlayerStats : Node
     public float FlatDamageBonus = 0f;
     public float DamageMultiplier = 1f;
 
-    public float CritMultiplier { get; internal set; } =1f;
+    public float CritMultiplier { get; internal set; } = 1f;
     public float ArmorPenetration { get; internal set; } = 0f;
 
+    private readonly List<RuntimeModifier> modifiers = new();
 
     public void Initialize(EngineData data)
     {
@@ -41,17 +43,42 @@ public partial class PlayerStats : Node
 
     public void Recalculate()
     {
-        Speed = EngineData.Speed;
-        Acceleration = EngineData.Acceleration;
-        Friction = EngineData.Friction;
-        RotationSpeed = EngineData.RotationSpeed;
+        Speed = ApplyModifiers(
+            EngineData.Speed,
+            StatType.Speed
+        );
+
+        Acceleration = ApplyModifiers(
+            EngineData.Acceleration,
+            StatType.Acceleration
+        );
+
+        RotationSpeed = ApplyModifiers(
+            EngineData.RotationSpeed,
+            StatType.RotationSpeed
+        );
+
+        MaxHealth = ApplyModifiers(
+            100f,
+            StatType.MaxHealth
+        );
+
+        FlatDamageBonus = ApplyModifiers(
+            0f,
+            StatType.Damage
+        );
+
+        CanChargeAttack = HasModifier(
+            StatType.EnableChargedShot
+        );
         BoostMultiplier = EngineData.BoostMultiplier;
-        BoostAccelerationModifier = EngineData.BoostAccelerationModifier;
         MaxBoostEnergy = EngineData.MaxBoostEnergy;
         RechargeRate = EngineData.RechargeRate;
         DepletionRate = EngineData.DepletionRate;
         RechargeDelay = EngineData.RechargeDelay;
+        BoostAccelerationModifier = EngineData.BoostAccelerationModifier;
         PlayerEventBus.Instance.EmitPlayerStatsChanged();
+        PlayerEventBus.Instance.EmitMaxHealthChanged(MaxHealth);
     }
 
     public void UpdateBoost(float dt, bool boostHeld)
@@ -89,4 +116,84 @@ public partial class PlayerStats : Node
                 );
         }
     }
+
+    private float ApplyModifiers(
+        float baseValue,
+        StatType statType
+    )
+    {
+        float flat = 0f;
+        float percentAdd = 0f;
+        float percentMult = 1f;
+
+        foreach (var mod in modifiers)
+        {
+            if (mod.Modifier.Stat != statType)
+                continue;
+
+            switch (mod.Modifier.Type)
+            {
+                case ModifierType.Flat:
+                    flat += mod.Modifier.Value;
+                    break;
+
+                case ModifierType.PercentAdd:
+                    percentAdd += mod.Modifier.Value;
+                    break;
+
+                case ModifierType.PercentMult:
+                    percentMult *= 1f + mod.Modifier.Value;
+                    break;
+            }
+        }
+
+        return (baseValue + flat) * (1f + percentAdd) * percentMult;
+    }
+
+    public void AddModifier(StatModifier mod)
+    {
+        if (mod == null)
+            return;
+
+        RuntimeModifier runtimeMod = new(mod);
+
+        modifiers.Add(runtimeMod);
+        if (mod.Duration > 0f)
+        {
+            Timer timer = new Timer();
+            timer.WaitTime = mod.Duration;
+            timer.OneShot = true;
+            AddChild(timer);
+            runtimeMod.Timer = timer;
+            timer.Timeout += () =>
+            {
+                RemoveModifier(runtimeMod);
+                timer.QueueFree();
+            };
+            timer.Start();
+        }
+
+        Recalculate();
+    }
+
+    private void RemoveModifier(RuntimeModifier runtimeMod)
+    {
+        modifiers.Remove(runtimeMod);
+
+        Recalculate();
+    }
+
+    private bool HasModifier(StatType statType)
+    {
+        foreach (var mod in modifiers)
+        {
+            if (mod.Modifier.Stat == statType)
+                return true;
+        }
+
+        return false;
+    }
+
+
+
 }

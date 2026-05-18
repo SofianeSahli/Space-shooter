@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://5akanwmn257o"]
+
+[ext_resource type="Resource" uid="uid://m55x4mer1j5e" path="res://ObjectsSets/Ammos/MinesDrop.tres" id="1_2gmut"]
+[ext_resource type="Script" uid="uid://bxysd1ive2npl" path="res://scripts/Resources/Items/ItemData.cs" id="1_pw1j3"]
+[ext_resource type="Texture2D" uid="uid://yy4xecl7ixjv" path="res://arts/Bullets/Mines/tile000.png" id="2_006sg"]
+
+[resource]
+script = ExtResource("1_pw1j3")
+SellPrice = 400
+PurchasePrice = 5000
+Modifiers = null
+UsageType = 1
+AmmoData = ExtResource("1_2gmut")
+Id = "MinesItem"
+Name = "MinesItem"
+Icon = ExtResource("2_006sg")
+Description = "Mines dropper engine allowing you to deploy mines"
+metadata/_custom_type_script = "uid://bxysd1ive2npl"

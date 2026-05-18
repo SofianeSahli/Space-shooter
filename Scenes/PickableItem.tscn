@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://batp6wctqte66"]
+
+[ext_resource type="Texture2D" uid="uid://d0sdoq0jj4mwb" path="res://arts/Bullets/Mines/MinesAmmos.png" id="1_mcxvs"]
+[ext_resource type="Script" uid="uid://crasq2mkmuiad" path="res://scripts/General/PickableItem.cs" id="1_wgh4h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mcxvs"]
+
+[node name="PickableItem" type="Area2D" unique_id=795273460]
+collision_layer = 16
+script = ExtResource("1_wgh4h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1964331403]
+texture = ExtResource("1_mcxvs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1930566233]
+shape = SubResource("RectangleShape2D_mcxvs")

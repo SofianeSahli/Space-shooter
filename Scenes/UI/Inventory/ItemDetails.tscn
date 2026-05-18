@@ -31,7 +31,7 @@ expand_margin_left = 1.0
 expand_margin_right = 1.0
 expand_margin_bottom = 2.0
 
-[node name="ItemDetails" type="VBoxContainer" unique_id=223101064 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "SellPriceLabel", "panel", "IconTextureRect")]
+[node name="ItemDetails" type="VBoxContainer" unique_id=223101064 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "SellPriceLabel", "panel", "IconTextureRect", "EmptyLabel")]
 custom_minimum_size = Vector2(256, 0)
 offset_right = 297.0
 offset_bottom = 414.0
@@ -42,6 +42,8 @@ DescriptionLabel = NodePath("PanelContainer/VBoxContainer/MarginContainer/VBoxCo
 SellPriceLabel = NodePath("PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/SellPrice/SellPrice")
 panel = NodePath("PanelContainer/VBoxContainer/PanelContainer")
 IconTextureRect = NodePath("SelectedItemDetails/MarginContainer/VBoxContainer/TextureRect")
+DefaultIcon = ExtResource("1_yo211")
+EmptyLabel = NodePath("SelectedItemDetails/MarginContainer/VBoxContainer/Label")
 
 [node name="SelectedItemDetails" type="PanelContainer" parent="." unique_id=1256416301]
 layout_mode = 2

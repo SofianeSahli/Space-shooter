@@ -15,6 +15,7 @@ public class AmmosRuntime
     public AmmosRuntime(AmmoData data)
     {
         AmmoData = data;
+        GD.Print(data.MagazineSize, data.MaxReserveAmmo);
         CurrentAmmo = data.MagazineSize;
         ReserveAmmo = data.MaxReserveAmmo;
     }
@@ -34,7 +35,23 @@ public class AmmosRuntime
         if (CurrentAmmo <= 0f)
             StartReload();
     }
+  public bool ConsumeOverTime(float amount)
+    {
+        if (IsReloading)
+            return false;
 
+        CurrentAmmo -= amount;
+
+        if (CurrentAmmo <= 0f)
+        {
+            CurrentAmmo = 0f;
+                     StartReload();
+
+            return false;
+        }
+
+        return true;
+    }
     public void Reload()
     {
         if (IsReloading) return;
@@ -94,19 +111,10 @@ public class AmmosRuntime
         return CurrentAmmo <= 0f && ReserveAmmo <= 0f;
     }
 
-    public bool ConsumeOverTime(float amount)
+  
+    public void Replenish(float amount)
     {
-        if (IsReloading)
-            return false;
-
-        CurrentAmmo -= amount;
-
-        if (CurrentAmmo <= 0f)
-        {
-            CurrentAmmo = 0f;
-            return false;
-        }
-
-        return true;
+        ReserveAmmo += amount;
+        StartReload();
     }
 }

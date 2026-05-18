@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="HealGameEffectData" format=3 uid="uid://tjmwf2vgjkr5"]
+
+[ext_resource type="Script" uid="uid://soqxnncpi73e" path="res://scripts/Resources/Items/GameEffects/HealGameEffectData.cs" id="1_ylfnr"]
+
+[resource]
+script = ExtResource("1_ylfnr")
+HealAmount = 50
+metadata/_custom_type_script = "uid://soqxnncpi73e"

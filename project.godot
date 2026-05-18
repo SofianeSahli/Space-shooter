@@ -134,6 +134,7 @@ Ability_4={
 2d_physics/layer_2="Asteroids"
 2d_physics/layer_3="EnnemiesCharacters"
 2d_physics/layer_4="Laser"
+2d_physics/layer_5="PickableItems"
 
 [physics]
 

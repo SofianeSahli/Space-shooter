@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c4dcgopvev8ok"]
+
+[ext_resource type="Script" uid="uid://bxysd1ive2npl" path="res://scripts/Resources/Items/ItemData.cs" id="1_n4jf2"]
+[ext_resource type="Resource" uid="uid://chsitbfcibyvo" path="res://ObjectsSets/Ammos/BeamShot.tres" id="1_qi6xf"]
+[ext_resource type="Texture2D" uid="uid://bbbcanqk2l6y6" path="res://arts/Bullets/LaserBeam/LaserBeam.png" id="1_xb83p"]
+
+[resource]
+script = ExtResource("1_n4jf2")
+SellPrice = 150
+PurchasePrice = 3500
+Modifiers = null
+UsageType = 1
+AmmoData = ExtResource("1_qi6xf")
+Id = "BeamShotLoadOutItem"
+Name = "BeamShotLoadOutItem"
+Icon = ExtResource("1_xb83p")
+Description = "Equipe your plane with ammo data"
+metadata/_custom_type_script = "uid://bxysd1ive2npl"
