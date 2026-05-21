@@ -43,7 +43,7 @@
 [ext_resource type="Script" uid="uid://0oqh35y2mfxe" path="res://scripts/Player/Mouvement/PlayerMotor.cs" id="39_7rj64"]
 [ext_resource type="Script" uid="uid://cn4gyckihfvjk" path="res://scripts/Player/Inventory.cs" id="41_45p8f"]
 [ext_resource type="Resource" uid="uid://gwtrckq76alg" path="res://ObjectsSets/Skills/SkillsDatabase.tres" id="41_fbssk"]
-[ext_resource type="Resource" uid="uid://cgl4wrwp1tq6v" path="res://ObjectsSets/Items/Consumable/HealthPotion.tres" id="42_fbssk"]
+[ext_resource type="Resource" uid="uid://cgl4wrwp1tq6v" path="res://ObjectsSets/Items/Consumable/HealthRestaureSmall.tres" id="42_fbssk"]
 [ext_resource type="Script" uid="uid://cvdcp023sj4si" path="res://scripts/Resources/Items/InventorySlotData.cs" id="43_k6xa4"]
 [ext_resource type="Resource" uid="uid://7ogxc8faitf7" path="res://ObjectsSets/Items/Consumable/MinesAmmoFiller.tres" id="46_a81bd"]
 [ext_resource type="Resource" uid="uid://c4dcgopvev8ok" path="res://ObjectsSets/Items/Equipement/LaserBeamItem.tres" id="47_fhi1l"]

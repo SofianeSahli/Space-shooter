@@ -5,6 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://cc3ksr8eallrj" path="res://Styles/BoxStyleContainer.tres" id="1_vu1ut"]
 [ext_resource type="PackedScene" uid="uid://cf7jww8gtng3e" path="res://Scenes/UI/Widgets/HoverablePanel.tscn" id="2_y6p21"]
 [ext_resource type="StyleBox" uid="uid://fls37ylgb42w" path="res://Styles/InventoryFilterButtons.tres" id="4_eyi3u"]
+[ext_resource type="Script" uid="uid://glkb0y6si51t" path="res://scripts/General/HUD/InGameMenu/Inventory/FilterButtonsContainer.cs" id="4_qsrth"]
 [ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="7_e5aps"]
 [ext_resource type="PackedScene" uid="uid://47xbsgc6oj5" path="res://Scenes/UI/Inventory/ItemDetails.tscn" id="8_e5aps"]
 [ext_resource type="Texture2D" uid="uid://b2xiwpkrs1pd3" path="res://arts/Menus/Icons/Inventory.png" id="8_qsrth"]
@@ -57,7 +58,7 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[node name="Inventory" type="PanelContainer" unique_id=123445645 node_paths=PackedStringArray("Grid", "DetailsPanel", "WeightSlider", "WeightLabel", "DropButton", "UseButton", "EquipePrimaryButton", "EquipeSecondaryButton")]
+[node name="Inventory" type="PanelContainer" unique_id=123445645 node_paths=PackedStringArray("FilterButtonsContainer", "Grid", "DetailsPanel", "WeightSlider", "WeightLabel", "DropButton", "UseButton", "EquipePrimaryButton", "EquipeSecondaryButton")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -67,6 +68,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = ExtResource("1_hvyek")
 script = ExtResource("1_kje2d")
+FilterButtonsContainer = NodePath("VBoxContainer/FilterButtons/MarginContainer/HBoxContainer")
 Grid = NodePath("VBoxContainer/MainContent/HBoxContainer/ScrollContainer/MarginContainer/GridContainer")
 SlotPrefab = ExtResource("2_y6p21")
 DetailsPanel = NodePath("VBoxContainer/MainContent/HBoxContainer/RightSide")
@@ -91,40 +93,48 @@ theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/FilterButtons/MarginContainer" unique_id=1408633992]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/FilterButtons/MarginContainer" unique_id=1408633992 node_paths=PackedStringArray("All", "Weapon", "Ammo", "Consumable", "Junk")]
 layout_mode = 2
 size_flags_horizontal = 0
+theme_override_constants/separation = 16
 alignment = 1
+script = ExtResource("4_qsrth")
+All = NodePath("All")
+Weapon = NodePath("Weapon")
+Ammo = NodePath("Ammo")
+Consumable = NodePath("Consumable")
+Junk = NodePath("Junk")
+SelectedColor = Color(0, 2.1168277, 2.1168277, 1)
 
-[node name="TextureButton" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1139785628]
+[node name="All" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1139785628]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = ExtResource("4_eyi3u")
 text = "All"
 
-[node name="TextureButton2" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1978566702]
+[node name="Weapon" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1978566702]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = ExtResource("4_eyi3u")
 text = "Weapon"
 
-[node name="TextureButton3" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=282469593]
+[node name="Ammo" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=282469593]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = ExtResource("4_eyi3u")
 text = "Ammo"
 
-[node name="TextureButton4" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1591588025]
+[node name="Consumable" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1591588025]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = ExtResource("4_eyi3u")
-text = "Items"
+text = "Consumable"
 
-[node name="TextureButton5" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1122785379]
+[node name="Junk" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1122785379]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
 theme_override_font_sizes/font_size = 12
@@ -250,6 +260,7 @@ theme_override_styles/normal = ExtResource("4_eyi3u")
 text = "Discard"
 
 [node name="Use" type="Button" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1158214474]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
 theme_override_font_sizes/font_size = 12
@@ -257,6 +268,7 @@ theme_override_styles/normal = ExtResource("4_eyi3u")
 text = "Use"
 
 [node name="Equipe1" type="Button" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=153318688]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
 theme_override_font_sizes/font_size = 12
@@ -264,6 +276,7 @@ theme_override_styles/normal = ExtResource("4_eyi3u")
 text = "Equipe Primary weapon"
 
 [node name="Equipe2" type="Button" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1670557968]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
 theme_override_font_sizes/font_size = 12

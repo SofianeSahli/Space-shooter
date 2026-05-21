@@ -3,8 +3,12 @@ using System;
 
 public partial class PickableItem : Area2D
 {
+	[Export]
 	private Sprite2D IconSprite;
 	public ItemData ItemData { get; private set; }
+	[Export] private Sprite2D RingSprite;
+
+	[Export] private float TargetSize = 48f;
 
 	public override void _Ready()
 	{
@@ -12,10 +16,20 @@ public partial class PickableItem : Area2D
 
 	}
 
+	public override void _Process(double delta)
+	{
+		if (RingSprite != null)
+		{
+			RingSprite.Rotation += 1.5f * (float)delta;
+		}
+	}
 	public void Initialize(ItemData itemData)
 	{
 		ItemData = itemData;
-
+		Vector2 size = itemData.Icon.GetSize();
+		float maxDimension = Mathf.Max(size.X, size.Y);
+		float scaleFactor = TargetSize / maxDimension;
+		IconSprite.Scale = Vector2.One * scaleFactor;
 		IconSprite.Texture = itemData.Icon;
 	}
 

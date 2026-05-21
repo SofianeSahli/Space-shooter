@@ -1,10 +1,12 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 public partial class Inventory : Node
 {
 	[Export] public int Size = 20;
+
 	[Export]
 	public InventorySlotData[] Slots = new InventorySlotData[20];
 	private PlayerObject PlayerObject;
@@ -12,11 +14,10 @@ public partial class Inventory : Node
 	private Canon Canon;
 	private HealthIndicator HealthIndicator;
 	public HashSet<AmmoData> AvailableAmmos;
+
 	public override void _Ready()
 	{
-
 		PlayerObject = PlayerEventBus.Instance.GetPlayerObject();
-
 		if (PlayerObject == null)
 		{
 			GD.PrintErr("PlayerObject not found!");
@@ -47,38 +48,61 @@ public partial class Inventory : Node
 
 		PlayerEventBus.Instance.EmitInventoryChanged();
 	}
-
 	public bool AddItem(ItemData item, int amount = 1)
 	{
-		foreach (var slot in Slots)
+		if (item == null)
+			return false;
+
+		var alreadyInInventory = Slots.FirstOrDefault(
+			slot => slot != null &&
+					slot.Item != null &&
+					slot.Item.Id == item.Id
+		);
+
+		if (alreadyInInventory != null)
 		{
-			if (slot.IsEmpty && item is ItemData)
+			alreadyInInventory.Quantity += amount;
+
+			PlayerEventBus.Instance?.EmitItemPicked(
+				Array.IndexOf(Slots, alreadyInInventory),
+				item, true
+			);
+
+			return true;
+		}
+
+		for (int i = 0; i < Slots.Length; i++)
+		{
+			var slot = Slots[i];
+
+			if (slot == null)
+				continue;
+
+			if (slot.IsEmpty)
 			{
 				slot.Item = item;
+				slot.Quantity = amount;
 
-				int toAdd = amount;
-				slot.Quantity = toAdd;
+				PlayerEventBus.Instance?.EmitItemPicked(i, item, false);
 
-				amount -= toAdd;
-
-				if (amount <= 0)
-					return true;
+				return true;
 			}
 		}
 
-		return amount <= 0;
+		return false;
 	}
 
-	public bool RemoveItem(ItemData item, int amount = 1)
+	public int RemoveItem(ItemData item, int amount = 1)
 	{
 		foreach (var slot in Slots)
 		{
 			if (slot.Item == item)
 			{
-				int toRemove = Mathf.Min(slot.Quantity, amount);
+				int toRemove = slot.Quantity;
+				if (amount > 0)
+					toRemove = Mathf.Min(slot.Quantity, amount);
 
 				slot.Quantity -= toRemove;
-				amount -= toRemove;
 
 				if (slot.Quantity <= 0)
 				{
@@ -86,57 +110,38 @@ public partial class Inventory : Node
 					slot.Quantity = 0;
 				}
 
-				if (amount <= 0)
-				{
-					PlayerEventBus.Instance.EmitInventoryChanged();
-					return true;
-				}
+				return slot.Quantity;
 			}
 		}
 
-		return false;
+		return 0;
 	}
 
-	public int Count(ItemData item)
-	{
-		int total = 0;
-
-		foreach (var slot in Slots)
-		{
-			if (slot.Item == item)
-				total += slot.Quantity;
-		}
-
-		return total;
-	}
-
-	public void UseItem(ItemData item, bool IsPrimary = true)
+	public int UseItem(ItemData item, bool IsPrimary = true)
 	{
 		if (item == null)
-			return;
+			return 0;
 
-		bool consumed = false;
 
 		if (item.UsageType == UsageType.Consumable)
 		{
 
-			if (item.Modifiers != null)
+			if (item.Modifiers != null && item.Modifiers.Count > 0)
 			{
 				foreach (var mod in item.Modifiers)
 				{
 					PlayerStats?.AddModifier(mod);
-					consumed = true;
 				}
 			}
 			else
 			{
-				consumed = item.GameEffect.Apply(PlayerObject);
-
+				item.GameEffect.Apply(PlayerObject);
 			}
-
+			return RemoveItem(item, 1);
 		}
 		else
 		{
+
 			if (item.AmmoData != null && Canon != null)
 			{
 				if (IsPrimary)
@@ -145,11 +150,7 @@ public partial class Inventory : Node
 					PlayerEventBus.Instance.EmitSecondaryLoadOutChanged(item.AmmoData);
 			}
 		}
-
-		if (consumed)
-		{
-			RemoveItem(item, 1);
-		}
+		return 1;
 	}
 
 

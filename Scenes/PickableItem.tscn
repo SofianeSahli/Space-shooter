@@ -2,15 +2,32 @@
 
 [ext_resource type="Texture2D" uid="uid://d0sdoq0jj4mwb" path="res://arts/Bullets/Mines/MinesAmmos.png" id="1_mcxvs"]
 [ext_resource type="Script" uid="uid://crasq2mkmuiad" path="res://scripts/General/PickableItem.cs" id="1_wgh4h"]
+[ext_resource type="Texture2D" uid="uid://dbwpsroih0wah" path="res://Ellipse 1.png" id="2_xke52"]
+[ext_resource type="Texture2D" uid="uid://q5r6tynqjmxb" path="res://PickupHalo.png" id="3_i54jy"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mcxvs"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_i54jy"]
+radius = 14.0
 
-[node name="PickableItem" type="Area2D" unique_id=795273460]
+[node name="PickableItem" type="Area2D" unique_id=795273460 node_paths=PackedStringArray("IconSprite", "RingSprite")]
 collision_layer = 16
 script = ExtResource("1_wgh4h")
+IconSprite = NodePath("Sprite2D")
+RingSprite = NodePath("RingSprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1930566233]
+modulate = Color(1.5720325, 1.5720325, 1.5720325, 1)
+shape = SubResource("CircleShape2D_i54jy")
+
+[node name="ShadowSprite" type="Sprite2D" parent="." unique_id=335257725]
+modulate = Color(0.45533067, 1, 1, 0.40300003)
+scale = Vector2(0.17, 0.17)
+texture = ExtResource("2_xke52")
+
+[node name="RingSprite" type="Sprite2D" parent="." unique_id=274604379]
+modulate = Color(0, 1.5665963, 1.5720325, 1)
+self_modulate = Color(5.912981, 5.912981, 5.912981, 1)
+scale = Vector2(0.24666663, 0.34285718)
+texture = ExtResource("3_i54jy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1964331403]
 texture = ExtResource("1_mcxvs")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1930566233]
-shape = SubResource("RectangleShape2D_mcxvs")

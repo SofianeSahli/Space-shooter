@@ -39,15 +39,11 @@ public static class SkillConnection
 
                 Vector2 a = nodes[from].GlobalPosition;
                 Vector2 b = nodes[to].GlobalPosition;
-
                 Vector2 dir = (b - a).Normalized();
-
                 float dist = a.DistanceTo(b);
                 float shorten = Mathf.Clamp(dist * 0.10f, 10f, 30f);
-
                 Vector2 start = a + dir * shorten;
                 Vector2 end = b - dir * shorten;
-
                 line.Points = new[]
                 {
                 lineRoot.ToLocal(start),
@@ -57,8 +53,6 @@ public static class SkillConnection
                 line.DefaultColor = colorFunc(to);
             }
         }
-
-        // 🔥 CLEAN EXTRA LINES
         for (int i = index; i < lines.Count; i++)
             lines[i].QueueFree();
 

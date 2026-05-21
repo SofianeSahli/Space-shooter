@@ -9,6 +9,7 @@ script = ExtResource("1_vcf1r")
 SellPrice = 100
 PurchasePrice = 2000
 Modifiers = null
+UsageType = 1
 AmmoData = ExtResource("1_axqwf")
 Id = "BaseShotItem"
 Name = "BaseShotItem"

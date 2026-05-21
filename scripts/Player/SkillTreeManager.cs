@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 public partial class SkillTreeManager : Node2D
 {
-    [Export] private SkillDatabase SkillDatabase;
     [Export] private AbilitySystem AbilitySystem;
     [Export] private PlayerStats PlayerStats;
     [Export]private ExperienceSystem ExperienceSystem;
@@ -11,10 +10,6 @@ public partial class SkillTreeManager : Node2D
     public HashSet<SkillNodeData> UnlockedPassives { get; private set; } = new();
     public HashSet<SkillNodeData> UnlockedAbilities { get; private set; } = new();
 
-    public override void _Ready()
-    {
-        SkillDatabase?.Build();
-    }
 
 
     public bool IsUnlocked(SkillNodeData skill)

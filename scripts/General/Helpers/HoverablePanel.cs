@@ -40,7 +40,6 @@ public partial class HoverablePanel : PanelContainer
     {
         isPrimarySelected = primarySelected;
         isSecondarySelected = secondarySelected;
-
         UpdateSelectionVisual();
     }
 
@@ -60,6 +59,16 @@ public partial class HoverablePanel : PanelContainer
         {
             AnimateTo(
                 SecondarySelectedStyle,
+                new Vector2(ScaleAmount, ScaleAmount)
+            );
+
+            return;
+        }
+        
+        if (isSecondarySelected && SecondarySelectedStyle != null)
+        {
+            AnimateTo(
+                HoveredStyle,
                 new Vector2(ScaleAmount, ScaleAmount)
             );
 

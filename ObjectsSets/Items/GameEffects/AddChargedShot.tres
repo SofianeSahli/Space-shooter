@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AddAmmoGameEffectData" format=3 uid="uid://c6wo5b8h3tqfh"]
+
+[ext_resource type="Script" uid="uid://cfo8jtfhmxi3k" path="res://scripts/Resources/Items/GameEffects/AddAmmoGameEffectData.cs" id="1_cjh38"]
+[ext_resource type="Resource" uid="uid://ckolnymkgkpr3" path="res://ObjectsSets/Ammos/ChargedShot.tres" id="1_l7typ"]
+
+[resource]
+script = ExtResource("1_cjh38")
+AmmoAmount = 25
+AmmoData = ExtResource("1_l7typ")
+metadata/_custom_type_script = "uid://cfo8jtfhmxi3k"

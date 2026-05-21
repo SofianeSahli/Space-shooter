@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bwlw5jw8cqhi6"]
 
+[ext_resource type="Resource" uid="uid://c6wo5b8h3tqfh" path="res://ObjectsSets/Items/GameEffects/AddChargedShot.tres" id="1_a633h"]
 [ext_resource type="Texture2D" uid="uid://bljpg2n33abvf" path="res://arts/Bullets/BullRedAmmo.png" id="1_huv8v"]
 [ext_resource type="Script" uid="uid://bxysd1ive2npl" path="res://scripts/Resources/Items/ItemData.cs" id="2_o6odh"]
 
@@ -8,9 +9,7 @@ script = ExtResource("2_o6odh")
 SellPrice = 600
 PurchasePrice = 100
 Modifiers = null
-EffectType = 1
-Value = 50
-TargetAmmoId = "ChargedBaseShot"
+GameEffect = ExtResource("1_a633h")
 Id = "ChargedShotAmmoFiller1"
 Name = "ChargedShotAmmoFiller1"
 Icon = ExtResource("1_huv8v")

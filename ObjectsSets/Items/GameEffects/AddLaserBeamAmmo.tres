@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AddAmmoGameEffectData" format=3 uid="uid://clsm8tj2hkasp"]
+
+[ext_resource type="Resource" uid="uid://chsitbfcibyvo" path="res://ObjectsSets/Ammos/BeamShot.tres" id="1_ptjgx"]
+[ext_resource type="Script" uid="uid://cfo8jtfhmxi3k" path="res://scripts/Resources/Items/GameEffects/AddAmmoGameEffectData.cs" id="1_raqea"]
+
+[resource]
+script = ExtResource("1_raqea")
+AmmoAmount = 200
+AmmoData = ExtResource("1_ptjgx")
+metadata/_custom_type_script = "uid://cfo8jtfhmxi3k"

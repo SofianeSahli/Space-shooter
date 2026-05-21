@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bufpix5w161is" path="res://scripts/Ennemies/Hunter.cs" id="1_40fbp"]
 [ext_resource type="Resource" uid="uid://dbhcs36bniu8r" path="res://ObjectsSets/Ennemies/Ammos/BaseShotHunter.tres" id="2_lq5tq"]
-[ext_resource type="Texture2D" uid="uid://brjrp01hnp4cc" path="res://Sans titre.png" id="4_vygg1"]
+[ext_resource type="PackedScene" uid="uid://batp6wctqte66" path="res://Scenes/PickableItem.tscn" id="3_4bgcr"]
+[ext_resource type="Texture2D" uid="uid://dk1sfv81odyuq" path="res://Sans titre.png" id="4_vygg1"]
 [ext_resource type="Shader" uid="uid://dvvkdk1upld75" path="res://Shaders/ExplosionShader.gdshader" id="5_t2t0m"]
 [ext_resource type="Texture2D" uid="uid://dyuo55vqs6pwr" path="res://arts/Ennemies/Hunter/Attack/tile000.png" id="13_lq5tq"]
 [ext_resource type="Shader" uid="uid://ct0p7xkem84kn" path="res://Shaders/GlowShader.gdshader" id="13_mt2m2"]
@@ -141,6 +142,7 @@ Speed = 300.0
 Acceleration = 150.0
 ShootCooldown = 1.0
 timeScaleDeathAnimation = 0.9
+PickupScene = ExtResource("3_4bgcr")
 
 [node name="HitboxCollider" type="CollisionPolygon2D" parent="." unique_id=1035171907]
 visibility_layer = 9

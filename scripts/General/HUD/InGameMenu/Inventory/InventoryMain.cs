@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 public partial class InventoryMain : PanelContainer
 {
+	[Export] private FilterButtonsContainer FilterButtonsContainer;
 	[Export] public GridContainer Grid;
 	[Export] public PackedScene SlotPrefab;
 	[Export] public ItemDetails DetailsPanel;
@@ -15,6 +16,7 @@ public partial class InventoryMain : PanelContainer
 	[Export] private Button DropButton, UseButton, EquipePrimaryButton, EquipeSecondaryButton;
 	private ItemData EquippedPrimaryItem;
 	private ItemData EquippedSecondaryItem;
+
 	public override void _Ready()
 	{
 		var player = PlayerEventBus.Instance.GetPlayerObject();
@@ -33,16 +35,39 @@ public partial class InventoryMain : PanelContainer
 		}
 		BuildSlots();
 		RefreshAll();
-		UseButton.Visible = false;
-		EquipePrimaryButton.Visible = false;
-		EquipeSecondaryButton.Visible = false;
+		LinkSignals();
+	}
+
+	private void LinkSignals()
+	{
 		PlayerEventBus.Instance.InventoryChanged += RefreshAll;
 		DropButton.Pressed += OnDropPressed;
 		UseButton.Pressed += OnUsePressed;
 		EquipePrimaryButton.Pressed += OnEquipePrimaryPressed;
+		PlayerEventBus.Instance.ItemPicked += OnItemPicked;
 		EquipeSecondaryButton.Pressed += OnEquipeSecondaryPressed;
+		FilterButtonsContainer.FilterSelected += OnFilterSelected;
 	}
+	private void OnItemPicked(int index, ItemData item, bool Stacked)
+	{
+		if (item == null)
+			return;
 
+		if (index < 0 || index >= Slot.Count)
+			return;
+
+		var slot = inventory.Slots[index];
+
+		if (slot == null || slot.Item == null)
+			return;
+		if (!Stacked)
+		{
+			WeightSlider.Value += 1;
+			WeightLabel.Text = $"Used Slots: {WeightSlider.Value}/{inventory.Slots.Length}";
+		}
+		Slot[index].SetUpIcon(slot.Item.Icon);
+
+	}
 
 	private void BuildSlots()
 	{
@@ -51,13 +76,10 @@ public partial class InventoryMain : PanelContainer
 			GD.PrintErr("InventoryMain: Missing Grid or SlotPrefab!");
 			return;
 		}
-
 		Slot.Clear();
-
 		for (int i = 0; i < inventory.Slots.Length; i++)
 		{
 			var ui = SlotPrefab.Instantiate<HoverablePanel>();
-
 			Grid.AddChild(ui);
 			Slot.Add(ui);
 			ui.Clicked += OnSlotClicked;
@@ -74,7 +96,7 @@ public partial class InventoryMain : PanelContainer
 			true
 		);
 	}
-	
+
 	private void OnEquipeSecondaryPressed()
 	{
 		if (DetailsPanel.itemData == null)
@@ -83,6 +105,19 @@ public partial class InventoryMain : PanelContainer
 		SetItemInUsage(DetailsPanel.itemData, false);
 	}
 
+	private void OnUsePressed()
+	{
+		if (DetailsPanel.itemData == null)
+			return;
+		int used = inventory.UseItem(DetailsPanel.itemData);
+		GD.Print(used);
+		if (used <= 0)
+		{
+			ClearSelectionUI();
+
+		}
+
+	}
 	private void RefreshAll()
 	{
 		GD.Print("Refreshing inventory UI...");
@@ -158,32 +193,22 @@ public partial class InventoryMain : PanelContainer
 
 	private void OnDropPressed()
 	{
-		GD.Print("Drop button pressed!");
-		// Implement drop logic here
+		var SelectedItem = DetailsPanel.itemData;
+		if (SelectedItem == null)
+			return;
+		inventory.RemoveItem(DetailsPanel.itemData , -1);
+		ClearSelectionUI();
 	}
 
-	private void OnUsePressed()
+	private void ClearSelectionUI()
 	{
-		if (DetailsPanel.itemData != null)
-		{
-			inventory.UseItem(DetailsPanel.itemData);
-			RemoveUsedItem(DetailsPanel.itemData);
-			DetailsPanel.SetItemData(null);
-		}
-	}
-
-	private void RemoveUsedItem(ItemData item)
-	{
-		foreach (var slot in inventory.Slots)
-		{
-			if (slot.Item == item)
-			{
-				slot.Quantity -= 1;
-				if (slot.Quantity <= 0)
-					slot.Item = null;
-				return;
-			}
-		}
+		DetailsPanel.SetItemData(null);
+		UseButton.Visible = false;
+		EquipePrimaryButton.Visible = false;
+		EquipeSecondaryButton.Visible = false;
+		WeightSlider.Value -= 1;
+		WeightLabel.Text = $"Used Slots: {WeightSlider.Value}/{inventory.Slots.Length}";
+		RefreshAll();
 	}
 
 	private void SetItemInUsage(ItemData item, bool isPrimary)
@@ -213,6 +238,60 @@ public partial class InventoryMain : PanelContainer
 				isPrimaryEquipped,
 				isSecondaryEquipped
 			);
+		}
+	}
+
+
+	private void FilterSlots(System.Func<InventorySlotData, bool> predicate)
+	{
+		for (int i = 0; i < inventory.Slots.Length; i++)
+		{
+			var inventorySlot = inventory.Slots[i];
+			var uiSlot = Slot[i];
+
+			if (inventorySlot == null || uiSlot == null)
+			{
+				continue;
+			}
+			bool shouldShow =
+
+				predicate(inventorySlot);
+
+			uiSlot.Visible = shouldShow;
+		}
+	}
+
+	private void OnFilterSelected(string filter)
+	{
+		switch (filter)
+		{
+			case "all":
+				FilterSlots(slot => true);
+				break;
+
+			case "weapon":
+				FilterSlots(slot =>
+					slot.Item != null &&
+					slot.Item.AmmoData != null
+				);
+				break;
+
+			case "ammo":
+				FilterSlots(slot =>
+					slot.Item != null &&
+					slot.Item.GameEffect != null &&
+					slot.Item.GameEffect is AddAmmoGameEffectData &&
+					slot.Item.UsageType == UsageType.Consumable
+				);
+				break;
+
+			case "Consumable":
+				FilterSlots(slot =>
+					slot.Item != null &&
+					slot.Item.UsageType == UsageType.Consumable &&
+					slot.Item.GameEffect is not AddAmmoGameEffectData
+				);
+				break;
 		}
 	}
 }

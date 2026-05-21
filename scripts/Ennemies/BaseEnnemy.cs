@@ -25,6 +25,9 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
     protected bool IsAttacking = false;
     private float JamTimer = 0;
     public bool IsJammed => JamTimer > 0f;
+
+    [Export]
+    private PackedScene PickupScene;
     public override void _Ready()
     {
         Cannon = GetNodeOrNull<Marker2D>("Cannon");
@@ -102,7 +105,6 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
             return;
 
         var shot = PrimaryLoadOut.ProjectileScene.Instantiate<BaseShot>();
-
         Vector2 direction = (player.GlobalPosition - Cannon.GlobalPosition).Normalized();
         shot.GlobalPosition = Cannon.GlobalPosition;
         shot.direction = direction;
@@ -123,7 +125,7 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
 
         GiveExperienceToPlayer();
         DisableChildrenExceptAnimator();
-
+        CallDeferred(nameof(DropSomething));
         await EnemyDeathHandler.HandleDeath(
             this,
             Animator,
@@ -131,6 +133,39 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
         );
     }
 
+    private void DropSomething()
+    {
+        var itemDatabase = GameManager.Instance?.ItemsDatabase;
+
+        if (itemDatabase == null ||
+            itemDatabase.ConsumableItems == null ||
+            itemDatabase.ConsumableItems.Length == 0)
+        {
+            return;
+        }
+
+        if (PickupScene == null)
+        {
+            GD.PrintErr("PickupScene is missing!");
+            return;
+        }
+        int randomIndex = GD.RandRange(
+            0,
+            itemDatabase.ConsumableItems.Length - 1
+        );
+        ItemData item =
+            itemDatabase.ConsumableItems[randomIndex];
+
+        if (item == null)
+            return;
+        PickableItem pickup =
+            PickupScene.Instantiate<PickableItem>();
+        pickup.GlobalPosition = GlobalPosition;
+        pickup.Initialize(item);
+        GetTree()
+            .CurrentScene
+            .AddChild(pickup);
+    }
     private void DisableChildrenExceptAnimator()
     {
         foreach (Node child in GetChildren())

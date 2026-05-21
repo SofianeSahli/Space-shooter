@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemsDatabaseData" format=3 uid="uid://dj46iceanmtoo"]
+
+[ext_resource type="Resource" uid="uid://cmueodm3kc7nq" path="res://ObjectsSets/Items/Equipement/LaserBulletItem.tres" id="1_cd8xv"]
+[ext_resource type="Script" uid="uid://hbs013p71vp" path="res://scripts/Resources/Items/ItemsDatabaseData.cs" id="1_kmiu5"]
+[ext_resource type="Resource" uid="uid://5akanwmn257o" path="res://ObjectsSets/Items/Equipement/MinesItem.tres" id="2_3mjak"]
+[ext_resource type="Resource" uid="uid://cuc0ltvgpw711" path="res://ObjectsSets/Items/Consumable/LaserBeamAmmo.tres" id="3_ecfls"]
+[ext_resource type="Resource" uid="uid://cgl4wrwp1tq6v" path="res://ObjectsSets/Items/Consumable/HealthRestaureSmall.tres" id="4_qvqn4"]
+[ext_resource type="Resource" uid="uid://7ogxc8faitf7" path="res://ObjectsSets/Items/Consumable/MinesAmmoFiller.tres" id="5_82oov"]
+[ext_resource type="Resource" uid="uid://bwlw5jw8cqhi6" path="res://ObjectsSets/Items/Consumable/ChargedShotAmmoFiller1.tres" id="6_10btf"]
+[ext_resource type="Resource" uid="uid://c4dcgopvev8ok" path="res://ObjectsSets/Items/Equipement/LaserBeamItem.tres" id="7_gmjqh"]
+
+[resource]
+script = ExtResource("1_kmiu5")
+ConsumableItems = Array[Object]([ExtResource("6_10btf"), ExtResource("4_qvqn4"), ExtResource("3_ecfls"), ExtResource("5_82oov")])
+EquipablesItems = Array[Object]([ExtResource("7_gmjqh"), ExtResource("1_cd8xv"), ExtResource("2_3mjak")])
+metadata/_custom_type_script = "uid://hbs013p71vp"

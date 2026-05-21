@@ -4,23 +4,37 @@ using System.Collections.Generic;
 [GlobalClass]
 public partial class ItemsDatabaseData : Resource
 {
-    [Export] public ItemData[] AllItems;
+    [Export] public ItemData[] ConsumableItems;
+    [Export] public ItemData[] EquipablesItems;
+    private Dictionary<string, ItemData> ConsumableItemsDict = new();
+    private Dictionary<string, ItemData> EquipablesItemsDict = new();
 
-    private Dictionary<string, ItemData> items = new();
 
     public void Build()
     {
-        items.Clear();
-
-        foreach (var item in AllItems)
+        ConsumableItemsDict.Clear();
+        EquipablesItemsDict.Clear();
+        foreach (var item in ConsumableItems)
         {
             if (item == null) continue;
-            items[item.Id] = (ItemData)item.Duplicate(true);
+            ConsumableItemsDict[item.Id] = item;
+        }
+        foreach (var item in EquipablesItems)
+        {
+            {
+                if (item == null) continue;
+                EquipablesItemsDict[item.Id] = item;
+            }
         }
     }
 
-    public ItemData Get(string id)
+    public ItemData GetConsumable(string id)
     {
-        return items.TryGetValue(id, out var item) ? item : null;
+        return ConsumableItemsDict.TryGetValue(id, out var item) ? item : null;
+    }
+
+    public ItemData GetEquipable(string id)
+    {
+        return EquipablesItemsDict.TryGetValue(id, out var item) ? item : null;
     }
 }

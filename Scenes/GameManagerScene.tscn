@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://w1fsjpup2lfg"]
+
+[ext_resource type="Script" uid="uid://dxu1owql4h08t" path="res://scripts/General/GameManager.cs" id="1_oiyx1"]
+[ext_resource type="Resource" uid="uid://gwtrckq76alg" path="res://ObjectsSets/Skills/SkillsDatabase.tres" id="2_8x4w3"]
+[ext_resource type="Resource" uid="uid://dj46iceanmtoo" path="res://ObjectsSets/Items/ItemsDB.tres" id="3_qjdni"]
+
+[node name="GameManager" type="Node2D" unique_id=708878416]
+script = ExtResource("1_oiyx1")
+SkillDatabase = ExtResource("2_8x4w3")
+ItemsDatabase = ExtResource("3_qjdni")

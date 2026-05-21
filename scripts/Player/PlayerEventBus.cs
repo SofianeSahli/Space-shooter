@@ -41,6 +41,9 @@ public partial class PlayerEventBus : Node
 
     public event Action<AmmosRuntime> PrimaryAmmoRuntimeChanged;
     public event Action<AmmosRuntime> SecondaryAmmoRuntimeChanged;
+    [Signal]
+    public delegate void ItemPickedEventHandler(int index, ItemData item, bool IsStacked);
+
     public override void _Ready()
     {
         Instance = this;
@@ -131,5 +134,10 @@ public partial class PlayerEventBus : Node
     {
         return GetTree()
            .GetFirstNodeInGroup("PlayerObject") as PlayerObject;
+    }
+    public void EmitItemPicked(int index, ItemData item , bool IsStacked)
+    {
+        EmitSignal(SignalName.ItemPicked, index, item , IsStacked);
+
     }
 }
