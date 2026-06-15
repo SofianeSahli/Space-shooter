@@ -32,6 +32,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme = ExtResource("1_qw2u0")
 script = ExtResource("2_bifbt")
 BuyPanel = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Purchase")
@@ -47,20 +49,26 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = -2.0
+offset_right = 6.0
+offset_bottom = 58.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_btioo")
-expand_mode = 2
+expand_mode = 1
+stretch_mode = 6
 
 [node name="ShopKeeper" type="TextureRect" parent="." unique_id=228882488]
 layout_mode = 0
-offset_left = 606.99994
-offset_top = 248.0
-offset_right = 646.1294
-offset_bottom = 287.12946
+offset_left = 644.0
+offset_top = 292.0
+offset_right = 683.12946
+offset_bottom = 331.12946
 scale = Vector2(5.74613, 4.9067917)
 texture = ExtResource("8_wbnan")
 expand_mode = 2
+stretch_mode = 6
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1133494454]
 layout_mode = 0

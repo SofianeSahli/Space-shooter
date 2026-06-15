@@ -1,17 +1,26 @@
 using Godot;
 using System;
-
+public enum NavigationTab
+{
+	Map,
+	SkillTree,
+	Inventory,
+	Character,
+	Shop
+}
 public partial class MainMenuTopBar : PanelContainer
 {
 	[Signal] public delegate void MapPressedEventHandler();
 	[Signal] public delegate void SkillTreePressedEventHandler();
 	[Signal] public delegate void InventoryPressedEventHandler();
 	[Signal] public delegate void CharacterPressedEventHandler();
+	[Signal] public delegate void ShopPressedEventHandler();
 
 	[Export] private NavbarButton MapButton;
 	[Export] private NavbarButton SkillTreeButton;
 	[Export] private NavbarButton InventoryButton;
 	[Export] private NavbarButton CharacterButton;
+	[Export] private NavbarButton ShopButton;
 	[Export] private HSlider ExperienceSlider;
 	[Export] private Label ExperienceLabel;
 	[Export] private Label LevelLabel;
@@ -23,6 +32,7 @@ public partial class MainMenuTopBar : PanelContainer
 		Bind(SkillTreeButton, NavigationTab.SkillTree, SignalName.SkillTreePressed);
 		Bind(InventoryButton, NavigationTab.Inventory, SignalName.InventoryPressed);
 		Bind(CharacterButton, NavigationTab.Character, SignalName.CharacterPressed);
+		Bind(ShopButton, NavigationTab.Shop, SignalName.ShopPressed);
 		SetActiveTab(NavigationTab.Map);
 		PlayerEventBus.Instance.ExperienceUpdate += ExperienceUpdate;
 
@@ -47,7 +57,7 @@ public partial class MainMenuTopBar : PanelContainer
 		SkillTreeButton.SetSelected(tab == NavigationTab.SkillTree);
 		InventoryButton.SetSelected(tab == NavigationTab.Inventory);
 		CharacterButton.SetSelected(tab == NavigationTab.Character);
-
+		ShopButton.SetSelected(tab == NavigationTab.Shop);
 	}
 	public void ExperienceUpdate(float currentExperience, float xpToNextLevel, int currentLevel, int skillPoints)
 	{
@@ -82,10 +92,3 @@ public partial class MainMenuTopBar : PanelContainer
 
 }
 
-public enum NavigationTab
-{
-	Map,
-	SkillTree,
-	Inventory,
-	Character
-}

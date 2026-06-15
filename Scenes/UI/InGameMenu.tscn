@@ -4,18 +4,140 @@
 [ext_resource type="PackedScene" uid="uid://bayo0djbbsmvj" path="res://Scenes/UI/InGameTopMenuBar.tscn" id="2_m01qh"]
 [ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="2_xx4bp"]
 [ext_resource type="PackedScene" uid="uid://da1uvkd2m4w5" path="res://Scenes/UI/MapScene.tscn" id="7_hq7ig"]
+[ext_resource type="PackedScene" uid="uid://b75e7ou8c41mh" path="res://Scenes/UI/Shop/ShopMain.tscn" id="8_ri1hm"]
+[ext_resource type="Texture2D" uid="uid://dbu4wbtko5sy7" path="res://arts/Transparent.png" id="9_7l3fx"]
 [ext_resource type="PackedScene" uid="uid://b8afcv588furv" path="res://Scenes/UI/SkillTree/SkillTreeMain.tscn" id="10_7l3fx"]
 [ext_resource type="PackedScene" uid="uid://l0nyetip11wa" path="res://Scenes/UI/Inventory/InventoryMain.tscn" id="10_koxoh"]
 [ext_resource type="PackedScene" uid="uid://b6yofbw1pdm73" path="res://Scenes/UI/CharacterViewMenu/MainCharacterView.tscn" id="10_ri1hm"]
+[ext_resource type="FontFile" uid="uid://c0onw1j6fwv65" path="res://arts/Fonts/Codex-yYVPV.ttf" id="10_u56nn"]
 
-[node name="InGameMenu" type="CanvasLayer" unique_id=266350271 node_paths=PackedStringArray("TopBar", "MapContent", "SkillTreeContent", "InventoryContent", "CharacterContent")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fcarx"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_txn4c"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.23137255, 0.9098039, 1, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mapfc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kishr"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dntom"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_knfki"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2nxiq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_color = Color(0.99623555, 0.9368107, 0.92794985, 1)
+border_blend = true
+corner_radius_top_left = 150
+corner_radius_top_right = 150
+corner_radius_bottom_right = 150
+corner_radius_bottom_left = 150
+corner_detail = 5
+
+[sub_resource type="Theme" id="Theme_ri1hm"]
+resource_local_to_scene = true
+default_font = ExtResource("10_u56nn")
+Button/colors/font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.043137256, 0.05882353, 0.101960786, 1)
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 4
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 16
+Button/styles/disabled = SubResource("StyleBoxFlat_fcarx")
+Button/styles/focus = SubResource("StyleBoxFlat_txn4c")
+Button/styles/hover = SubResource("StyleBoxFlat_mapfc")
+Button/styles/normal = SubResource("StyleBoxFlat_kishr")
+Button/styles/pressed = SubResource("StyleBoxFlat_dntom")
+HSlider/constants/center_grabber = 0
+HSlider/constants/grabber_offset = 0
+HSlider/constants/tick_offset = 0
+HSlider/icons/grabber = ExtResource("9_7l3fx")
+HSlider/icons/grabber_disabled = ExtResource("9_7l3fx")
+HSlider/icons/grabber_highlight = ExtResource("9_7l3fx")
+HSlider/icons/tick = ExtResource("9_7l3fx")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_knfki")
+HSlider/styles/slider = null
+Panel/styles/panel = SubResource("StyleBoxFlat_2nxiq")
+
+[node name="InGameMenu" type="CanvasLayer" unique_id=266350271 node_paths=PackedStringArray("TopBar", "contents")]
 follow_viewport_enabled = true
 script = ExtResource("1_vjrnc")
 TopBar = NodePath("Control/VBoxContainer/MenuSideBar")
-MapContent = NodePath("Control/VBoxContainer/Panel/MapContainer")
-SkillTreeContent = NodePath("Control/VBoxContainer/Panel/SkillTree")
-InventoryContent = NodePath("Control/VBoxContainer/Panel/InventoryContainer")
-CharacterContent = NodePath("Control/VBoxContainer/Panel/CharacetrOverViewContainer")
+contents = [NodePath("Control/VBoxContainer/Panel/MapContainer"), NodePath("Control/VBoxContainer/Panel/SkillTree"), NodePath("Control/VBoxContainer/Panel/InventoryContainer"), NodePath("Control/VBoxContainer/Panel/CharacetrOverViewContainer"), NodePath("Control/VBoxContainer/Panel/ShopContainer")]
 
 [node name="Control" type="Control" parent="." unique_id=431143214]
 layout_mode = 3
@@ -42,6 +164,7 @@ pivot_offset = Vector2(0, 680)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 0
+alignment = 2
 
 [node name="MenuSideBar" parent="Control/VBoxContainer" unique_id=1599743153 instance=ExtResource("2_m01qh")]
 layout_mode = 2
@@ -51,6 +174,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="SkillTree" type="PanelContainer" parent="Control/VBoxContainer/Panel" unique_id=1377020872]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -59,6 +183,7 @@ layout_mode = 2
 metadata/_tab_index = 1
 
 [node name="MapContainer" type="PanelContainer" parent="Control/VBoxContainer/Panel" unique_id=938730472]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -66,6 +191,7 @@ size_flags_vertical = 3
 layout_mode = 2
 
 [node name="CharacetrOverViewContainer" type="PanelContainer" parent="Control/VBoxContainer/Panel" unique_id=915621997]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -74,7 +200,15 @@ size_flags_vertical = 3
 layout_mode = 2
 
 [node name="InventoryContainer" type="PanelContainer" parent="Control/VBoxContainer/Panel" unique_id=1737360342]
+visible = false
 layout_mode = 2
 
 [node name="Inventory" parent="Control/VBoxContainer/Panel/InventoryContainer" unique_id=123445645 instance=ExtResource("10_koxoh")]
 layout_mode = 2
+
+[node name="ShopContainer" type="PanelContainer" parent="Control/VBoxContainer/Panel" unique_id=1667368020]
+layout_mode = 2
+
+[node name="Control" parent="Control/VBoxContainer/Panel/ShopContainer" unique_id=975500267 instance=ExtResource("8_ri1hm")]
+layout_mode = 2
+theme = SubResource("Theme_ri1hm")

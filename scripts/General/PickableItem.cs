@@ -3,8 +3,11 @@ using System;
 
 public partial class PickableItem : Area2D
 {
+
 	[Export]
 	private Sprite2D IconSprite;
+	[Export]
+	private Timer Timer;
 	public ItemData ItemData { get; private set; }
 	[Export] private Sprite2D RingSprite;
 
@@ -13,7 +16,7 @@ public partial class PickableItem : Area2D
 	public override void _Ready()
 	{
 		BodyEntered += OnBodyEntered;
-
+		Timer.Timeout += QueueFree;
 	}
 
 	public override void _Process(double delta)

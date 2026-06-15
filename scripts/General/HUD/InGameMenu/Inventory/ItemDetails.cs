@@ -3,7 +3,7 @@ using System;
 
 public partial class ItemDetails : VBoxContainer
 {
-	public ItemData itemData { get; private set; } = null;
+	public InventorySlotData itemData { get; private set; } = null;
 	[ExportGroup("UI Nodes")]
 	[Export] public Label NameLabel;
 	[Export] public Label DescriptionLabel;
@@ -12,8 +12,9 @@ public partial class ItemDetails : VBoxContainer
 	[Export] public TextureRect IconTextureRect;
 	[Export] private Texture2D DefaultIcon;
 	[Export] private Label EmptyLabel;
+	[Export] private Label QuantityLabel;
 
-	public void SetItemData(ItemData data)
+	public void SetItemData(InventorySlotData data)
 	{
 		itemData = data;
 		UpdateUI();
@@ -28,17 +29,18 @@ public partial class ItemDetails : VBoxContainer
 			DescriptionLabel.Text = "";
 			SellPriceLabel.Text = "";
 			IconTextureRect.Texture = DefaultIcon;
+			QuantityLabel.Text = "-";
 			return;
 		}
 
-		NameLabel.Text = itemData.Name;
-		DescriptionLabel.Text = itemData.Description;
-		SellPriceLabel.Text = $"{itemData.SellPrice}";
+		NameLabel.Text = itemData.Item.Name;
+		DescriptionLabel.Text = itemData.Item.Description;
+		SellPriceLabel.Text = $"{itemData.Item.SellPrice}";
+		QuantityLabel.Text = $"{itemData.Quantity}";
 
-		if (itemData.Icon != null)
+		if (itemData.Item.Icon != null)
 		{
-
-			IconTextureRect.Texture = itemData.Icon;
+			IconTextureRect.Texture = itemData.Item.Icon;
 		}
 
 	}

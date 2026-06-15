@@ -3,13 +3,45 @@ using System;
 
 public partial class ShopPanel : Control
 {
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-	}
+    public ItemData[] CurrentItems = [];
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
+    [Export]
+    public GridContainer ItemsGrid;
+
+    [Export]
+    public PackedScene ShopItemPanelScene;
+
+    public override void _Ready()
+    {
+        RefreshUI();
+    }
+
+    private void RefreshUI()
+    {
+        foreach (Node child in ItemsGrid.GetChildren())
+        {
+            child.QueueFree();
+        }
+
+        foreach (var item in CurrentItems)
+        {
+            var panel = ShopItemPanelScene.Instantiate<HoverablePanel>();
+
+            panel.SetUpIcon(item.Icon);
+
+            panel.Clicked += _ => OnItemClicked(item);
+
+            ItemsGrid.AddChild(panel);
+        }
+    }
+
+    private void OnItemClicked(ItemData item)
+    {
+        GD.Print($"Selected item: {item.Name}");
+
+        // Show item details
+        // Update preview panel
+        // Enable buy button
+        // etc...
+    }
 }

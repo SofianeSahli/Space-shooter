@@ -1,0 +1,20 @@
+{
+  "csharp.defaultSolution": "SpaceShooter.sln",
+  "csharp.suppressDotnetInstallWarning": true,
+  "csharp.enableDecompilationSupport": false,
+  "csharp.format.enable": false,
+  "omnisharp.useModernNet": true,
+  "omnisharp.useGlobalMono": "never",
+  "omnisharp.enableRoslynAnalyzers": true,
+  "omnisharp.projectLoadTimeout": 120,
+  "files.exclude": {
+    "**/.godot/mono": true,
+    "**/.godot/mono/temp": true,
+    "**/data_SpaceShooter_windows_x86_64": true
+  },
+  "files.watcherExclude": {
+    "**/.godot/**": true,
+    "**/data_SpaceShooter_windows_x86_64/**": true
+  },
+  "dotnet.codeLens.enableReferencesCodeLens": false
+}

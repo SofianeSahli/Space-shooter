@@ -127,6 +127,28 @@ text = "-"
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_4788g")
 
+[node name="QuantityContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1770892666]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_47efl")
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/QuantityContainer" unique_id=927885129]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.5764706, 0.627451, 0.6862745, 1)
+theme_override_font_sizes/font_size = 10
+text = "Name"
+
+[node name="QuantityLabel" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/QuantityContainer" unique_id=156394721]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 10
+text = "-"
+
+[node name="HSeparator5" type="HSeparator" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=2115690117]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_4788g")
+
 [node name="TypeBoxContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1460802666]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_47efl")

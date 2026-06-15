@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 using System;
 
 public partial class InGameMenu : CanvasLayer
@@ -7,12 +8,8 @@ public partial class InGameMenu : CanvasLayer
 	[Export] private MainMenuTopBar TopBar;
 
 	[ExportGroup("Contents")]
-	[Export] private Control MapContent;
-	[Export] private Control SkillTreeContent;
-	[Export] private Control InventoryContent;
-	[Export] private Control CharacterContent;
-
-	private Control[] contents;
+	[Export]
+	private Array<Control> contents ;
 
 	private int currentIndex = -1;
 	private bool isOpen;
@@ -21,13 +18,6 @@ public partial class InGameMenu : CanvasLayer
 	{
 		ProcessMode = ProcessModeEnum.Always;
 
-		contents = new[]
-		{
-			MapContent,
-			SkillTreeContent,
-			InventoryContent,
-			CharacterContent
-		};
 
 		SetupContents();
 		SetupTopBar();
@@ -55,6 +45,7 @@ public partial class InGameMenu : CanvasLayer
 		TopBar.SkillTreePressed += () => OpenTab(1);
 		TopBar.InventoryPressed += () => OpenTab(2);
 		TopBar.CharacterPressed += () => OpenTab(3);
+		TopBar.ShopPressed += () => OpenTab(4);
 	}
 
 	private void SetupContents()
@@ -80,31 +71,26 @@ public partial class InGameMenu : CanvasLayer
 
 	public void OpenTab(int index)
 	{
-		if (index < 0 || index >= contents.Length)
+		if (index < 0 || index >= contents.Count)
 			return;
 
 		Visible = true;
 		isOpen = true;
-
 		GetTree().Paused = true;
-
 		ShowContent(index);
-
 		currentIndex = index;
 	}
 
 	public void CloseMenu()
 	{
 		isOpen = false;
-
 		GetTree().Paused = false;
-
 		Visible = false;
 	}
 
 	private void ShowContent(int index)
 	{
-		for (int i = 0; i < contents.Length; i++)
+		for (int i = 0; i < contents.Count; i++)
 		{
 			var content = contents[i];
 
@@ -135,22 +121,15 @@ public partial class InGameMenu : CanvasLayer
 		}
 
 		content.Visible = true;
-
 		content.Modulate = new Color(1, 1, 1, 0);
 		content.Scale = new Vector2(0.96f, 0.96f);
-
 		Tween tween = CreateTween();
-
 		tween.SetEase(Tween.EaseType.Out);
 		tween.SetTrans(Tween.TransitionType.Cubic);
-
 		content.SetMeta("tween", tween);
-
 		tween.TweenProperty(content, "modulate:a", 1f, 0.18f);
-
 		tween.Parallel()
 			.TweenProperty(content, "scale", Vector2.One, 0.22f);
-
 		tween.Finished += () =>
 		{
 			if (content.HasMeta("tween"))

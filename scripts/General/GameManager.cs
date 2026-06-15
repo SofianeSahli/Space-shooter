@@ -8,6 +8,7 @@ public partial class GameManager : Node
 	[Export] public SkillDatabase SkillDatabase;
 	[Export] public ItemsDatabaseData ItemsDatabase;
 	public int Score = 0;
+	public int Cash = 0;
 	public Rect2 WorldBounds = new Rect2(-5000, -5000, 10000, 10000);
 	public Godot.Collections.Dictionary<string, string> Scenes = new Godot.Collections.Dictionary<string, string>()
 	{

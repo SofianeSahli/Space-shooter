@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c714l1ui6k4t4" path="res://scripts/General/HUD/InGameMenu/Shop/ShopPanel.cs" id="1_ic6h3"]
 [ext_resource type="PackedScene" uid="uid://cf7jww8gtng3e" path="res://Scenes/UI/Widgets/HoverablePanel.tscn" id="2_ic6h3"]
 
-[node name="ShopPanel" type="Control" unique_id=2092273879]
+[node name="ShopPanel" type="Control" unique_id=2092273879 node_paths=PackedStringArray("ItemsGrid")]
 clip_contents = true
 custom_minimum_size = Vector2(900, 600)
 layout_mode = 3
@@ -11,6 +11,8 @@ anchors_preset = 0
 offset_right = 900.0
 offset_bottom = 600.0
 script = ExtResource("1_ic6h3")
+ItemsGrid = NodePath("MarginContainer/VBoxContainer/GridContainer")
+ShopItemPanelScene = ExtResource("2_ic6h3")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=199511500]
 layout_mode = 0
@@ -28,10 +30,19 @@ layout_mode = 2
 theme_override_constants/separation = 32
 alignment = 1
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=93437642]
+[node name="VBoxContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=425971246]
 layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=93437642]
+layout_mode = 2
+size_flags_horizontal = 0
 text = "Available items"
 horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=688619750]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Next item update in : 00:00"
 
 [node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer" unique_id=1122233724]
 layout_mode = 2

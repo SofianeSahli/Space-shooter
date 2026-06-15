@@ -26,7 +26,7 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [node name="ClickableArea" type="PanelContainer" unique_id=1409160584 node_paths=PackedStringArray("Label", "Icon")]
-custom_minimum_size = Vector2(64, 64)
+custom_minimum_size = Vector2(128, 128)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_default_cursor_shape = 2
@@ -45,10 +45,10 @@ theme_override_constants/separation = 8
 alignment = 2
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=819030089]
-custom_minimum_size = Vector2(128, 128)
+clip_contents = true
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+size_flags_vertical = 3
 mouse_filter = 2
 texture = ExtResource("4_gbo2h")
 expand_mode = 2

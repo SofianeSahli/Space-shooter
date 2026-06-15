@@ -90,9 +90,9 @@ public partial class InventoryMain : PanelContainer
 	{
 		if (DetailsPanel.itemData == null)
 			return;
-		inventory.UseItem(DetailsPanel.itemData, true);
+		inventory.UseItem(DetailsPanel.itemData.Item, true);
 		SetItemInUsage(
-			DetailsPanel.itemData,
+			DetailsPanel.itemData.Item,
 			true
 		);
 	}
@@ -101,15 +101,15 @@ public partial class InventoryMain : PanelContainer
 	{
 		if (DetailsPanel.itemData == null)
 			return;
-		inventory.UseItem(DetailsPanel.itemData, false);
-		SetItemInUsage(DetailsPanel.itemData, false);
+		inventory.UseItem(DetailsPanel.itemData.Item, false);
+		SetItemInUsage(DetailsPanel.itemData.Item, false);
 	}
 
 	private void OnUsePressed()
 	{
 		if (DetailsPanel.itemData == null)
 			return;
-		int used = inventory.UseItem(DetailsPanel.itemData);
+		int used = inventory.UseItem(DetailsPanel.itemData.Item);
 		GD.Print(used);
 		if (used <= 0)
 		{
@@ -168,7 +168,7 @@ public partial class InventoryMain : PanelContainer
 		UseButton.Visible = slot.Item.AmmoData == null;
 		EquipePrimaryButton.Visible = slot.Item.AmmoData != null;
 		EquipeSecondaryButton.Visible = slot.Item.AmmoData != null;
-		DetailsPanel.SetItemData(slot.Item);
+		DetailsPanel.SetItemData(slot);
 	}
 
 	public override void _ExitTree()
@@ -196,9 +196,9 @@ public partial class InventoryMain : PanelContainer
 		var SelectedItem = DetailsPanel.itemData;
 		if (SelectedItem == null)
 			return;
-		inventory.RemoveItem(DetailsPanel.itemData , -1);
+		inventory.RemoveItem(DetailsPanel.itemData.Item, -1);
 		ClearSelectionUI();
-	}
+}
 
 	private void ClearSelectionUI()
 	{

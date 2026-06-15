@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public partial class ShopMain : Control
 {
-
+	ShopItems ShopItems = new ShopItems();
 	[Export]
 	HoverablePanel BuyPanel, SellPanel, ExitShopPanel;
 	[Export]
@@ -12,7 +12,7 @@ public partial class ShopMain : Control
 	[Export] PackedScene ShopPanelScene;
 	[Export] Window ShopDialog;
 	[Export] PanelContainer RootContainer;
-	private Control CurrentShopPanel;
+	private ShopPanel CurrentShopPanel;
 
 
 	public override void _Ready()
@@ -38,31 +38,22 @@ public partial class ShopMain : Control
 
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
 
 	private void OpenShop(HoverablePanel isBuy)
 	{
-		// Instance panel
 		if (CurrentShopPanel != null)
 			CurrentShopPanel.QueueFree();
+		ShopItems.CheckRefresh();
 
-		CurrentShopPanel = ShopPanelScene.Instantiate<Control>();
+		CurrentShopPanel = ShopPanelScene.Instantiate<ShopPanel>();
+		CurrentShopPanel.CurrentItems = ShopItems.CurrentItems;
 		RootContainer.AddChild(CurrentShopPanel);
-
-		// Reset animation state
 		RootContainer.Scale = new Vector2(0.8f, 0.8f);
 		RootContainer.Modulate = new Color(1, 1, 1, 0);
-
 		ShopDialog.PopupCentered();
-
-		// Animate
 		var tween = CreateTween();
 		tween.SetEase(Tween.EaseType.Out);
 		tween.SetTrans(Tween.TransitionType.Cubic);
-
 		tween.TweenProperty(RootContainer, "scale", Vector2.One, 0.2f);
 		tween.Parallel().TweenProperty(RootContainer, "modulate:a", 1.0f, 0.2f);
 	}

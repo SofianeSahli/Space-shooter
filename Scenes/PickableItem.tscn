@@ -8,10 +8,11 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_i54jy"]
 radius = 14.0
 
-[node name="PickableItem" type="Area2D" unique_id=795273460 node_paths=PackedStringArray("IconSprite", "RingSprite")]
+[node name="PickableItem" type="Area2D" unique_id=795273460 node_paths=PackedStringArray("IconSprite", "Timer", "RingSprite")]
 collision_layer = 16
 script = ExtResource("1_wgh4h")
 IconSprite = NodePath("Sprite2D")
+Timer = NodePath("Timer")
 RingSprite = NodePath("RingSprite")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1930566233]
@@ -31,3 +32,8 @@ texture = ExtResource("3_i54jy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1964331403]
 texture = ExtResource("1_mcxvs")
+
+[node name="Timer" type="Timer" parent="." unique_id=881300360]
+wait_time = 10.0
+one_shot = true
+autostart = true
