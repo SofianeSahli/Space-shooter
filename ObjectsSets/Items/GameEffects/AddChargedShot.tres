@@ -5,6 +5,6 @@
 
 [resource]
 script = ExtResource("1_cjh38")
-AmmoAmount = 25
+AmmoAmount = 5
 AmmoData = ExtResource("1_l7typ")
 metadata/_custom_type_script = "uid://cfo8jtfhmxi3k"

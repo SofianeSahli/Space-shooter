@@ -11,13 +11,24 @@
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7f5u0"]
 texture = ExtResource("1_8rgmj")
 
-[node name="ScrollContainer" type="ScrollContainer" unique_id=1064654430]
+[node name="Control" type="Control" unique_id=305608082]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1064654430]
+layout_mode = 0
 offset_right = 1282.0
 offset_bottom = 683.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="CharacterOverview" type="PanelContainer" parent="." unique_id=497690480]
+[node name="CharacterOverview" type="PanelContainer" parent="ScrollContainer" unique_id=497690480]
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -25,104 +36,104 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxTexture_7f5u0")
 metadata/_tab_index = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CharacterOverview" unique_id=1162553983]
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/CharacterOverview" unique_id=1162553983]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CharacterOverview/MarginContainer" unique_id=1555028471]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/CharacterOverview/MarginContainer" unique_id=1555028471]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="TopBar" type="HBoxContainer" parent="CharacterOverview/MarginContainer/VBoxContainer" unique_id=1092850795]
+[node name="TopBar" type="HBoxContainer" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer" unique_id=1092850795]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/separation = 256
 
-[node name="LevelBox" type="HBoxContainer" parent="CharacterOverview/MarginContainer/VBoxContainer/TopBar" unique_id=1077756503]
+[node name="LevelBox" type="HBoxContainer" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/TopBar" unique_id=1077756503]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="CharacterOverview/MarginContainer/VBoxContainer/TopBar/LevelBox" unique_id=1970016548]
+[node name="Label" type="Label" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/TopBar/LevelBox" unique_id=1970016548]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
 text = "Level : 
 "
 
-[node name="CurrentLevelLabel" type="Label" parent="CharacterOverview/MarginContainer/VBoxContainer/TopBar/LevelBox" unique_id=185434662]
+[node name="CurrentLevelLabel" type="Label" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/TopBar/LevelBox" unique_id=185434662]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 text = "CurrentPlayer Level"
 
-[node name="SkillsPoints" type="HBoxContainer" parent="CharacterOverview/MarginContainer/VBoxContainer/TopBar" unique_id=2120771361]
+[node name="SkillsPoints" type="HBoxContainer" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/TopBar" unique_id=2120771361]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="CharacterOverview/MarginContainer/VBoxContainer/TopBar/SkillsPoints" unique_id=45851087]
+[node name="Label" type="Label" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/TopBar/SkillsPoints" unique_id=45851087]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 0.5372549)
 text = "Level : 
 "
 
-[node name="CurrentLevelLabel" type="Label" parent="CharacterOverview/MarginContainer/VBoxContainer/TopBar/SkillsPoints" unique_id=1890005481]
+[node name="CurrentLevelLabel" type="Label" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/TopBar/SkillsPoints" unique_id=1890005481]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 text = "Skills Points
 "
 
-[node name="HSeparator" type="HSeparator" parent="CharacterOverview/MarginContainer/VBoxContainer" unique_id=1460234534]
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer" unique_id=1460234534]
 layout_mode = 2
 
-[node name="CharacterOverview" type="VBoxContainer" parent="CharacterOverview/MarginContainer/VBoxContainer" unique_id=267361160]
+[node name="CharacterOverview" type="VBoxContainer" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer" unique_id=267361160]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 
-[node name="CharacterOverViewContainer" type="HBoxContainer" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview" unique_id=173025372]
+[node name="CharacterOverViewContainer" type="HBoxContainer" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview" unique_id=173025372]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/separation = 17
 alignment = 1
 
-[node name="PanelContainer" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=652119442 instance=ExtResource("4_8rgmj")]
+[node name="PanelContainer" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=652119442 instance=ExtResource("4_8rgmj")]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VSeparator" type="VSeparator" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=1805316622]
+[node name="VSeparator" type="VSeparator" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=1805316622]
 layout_mode = 2
 
-[node name="PrimaryLoadOut" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=406135050 instance=ExtResource("2_2ksa0")]
+[node name="PrimaryLoadOut" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=406135050 instance=ExtResource("2_2ksa0")]
 layout_mode = 2
 IsPrimaryLoadOut = true
 
-[node name="SecondaryLoadLout" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=687354802 instance=ExtResource("2_2ksa0")]
+[node name="SecondaryLoadLout" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=687354802 instance=ExtResource("2_2ksa0")]
 layout_mode = 2
 
-[node name="VSeparator2" type="VSeparator" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=580881317]
+[node name="VSeparator2" type="VSeparator" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=580881317]
 layout_mode = 2
 
-[node name="EnginePicture" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=1866111358 instance=ExtResource("1_iu3rn")]
+[node name="EnginePicture" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/CharacterOverViewContainer" unique_id=1866111358 instance=ExtResource("1_iu3rn")]
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview" unique_id=1643484397]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview" unique_id=1643484397]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="HSeparator" type="HSeparator" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer" unique_id=884257830]
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer" unique_id=884257830]
 layout_mode = 2
 
-[node name="LoadOutContainers" type="HBoxContainer" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer" unique_id=1807142142 node_paths=PackedStringArray("LoadOutsContainers")]
+[node name="LoadOutContainers" type="HBoxContainer" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer" unique_id=1807142142 node_paths=PackedStringArray("LoadOutsContainers")]
 layout_mode = 2
 theme_override_constants/separation = 42
 alignment = 1
@@ -130,24 +141,24 @@ script = ExtResource("5_7f5u0")
 LoadOutsContainers = [NodePath("CounterMeasures"), NodePath("CounterMeasures2"), NodePath("CounterMeasures3"), NodePath("CounterMeasures4")]
 SkillPopover = ExtResource("6_nk88h")
 
-[node name="CounterMeasures" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/LoadOutContainers" unique_id=330232118 instance=ExtResource("3_8rgmj")]
+[node name="CounterMeasures" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/LoadOutContainers" unique_id=330232118 instance=ExtResource("3_8rgmj")]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 
-[node name="CounterMeasures2" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/LoadOutContainers" unique_id=745680772 instance=ExtResource("3_8rgmj")]
+[node name="CounterMeasures2" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/LoadOutContainers" unique_id=745680772 instance=ExtResource("3_8rgmj")]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 Index = 1
 
-[node name="CounterMeasures3" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/LoadOutContainers" unique_id=1385892540 instance=ExtResource("3_8rgmj")]
+[node name="CounterMeasures3" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/LoadOutContainers" unique_id=1385892540 instance=ExtResource("3_8rgmj")]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 Index = 2
 
-[node name="CounterMeasures4" parent="CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/LoadOutContainers" unique_id=1411883583 instance=ExtResource("3_8rgmj")]
+[node name="CounterMeasures4" parent="ScrollContainer/CharacterOverview/MarginContainer/VBoxContainer/CharacterOverview/VBoxContainer/LoadOutContainers" unique_id=1411883583 instance=ExtResource("3_8rgmj")]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0

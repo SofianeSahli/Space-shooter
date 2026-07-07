@@ -15,15 +15,13 @@ public partial class MainMenuTopBar : PanelContainer
 	[Signal] public delegate void InventoryPressedEventHandler();
 	[Signal] public delegate void CharacterPressedEventHandler();
 	[Signal] public delegate void ShopPressedEventHandler();
-
 	[Export] private NavbarButton MapButton;
 	[Export] private NavbarButton SkillTreeButton;
 	[Export] private NavbarButton InventoryButton;
 	[Export] private NavbarButton CharacterButton;
 	[Export] private NavbarButton ShopButton;
 	[Export] private HSlider ExperienceSlider;
-	[Export] private Label ExperienceLabel;
-	[Export] private Label LevelLabel;
+	[Export] private Label ExperienceLabel, LevelLabel, MoneyLabel;
 	private NavigationTab _currentTab;
 
 	public override void _Ready()
@@ -35,7 +33,8 @@ public partial class MainMenuTopBar : PanelContainer
 		Bind(ShopButton, NavigationTab.Shop, SignalName.ShopPressed);
 		SetActiveTab(NavigationTab.Map);
 		PlayerEventBus.Instance.ExperienceUpdate += ExperienceUpdate;
-
+		PlayerEventBus.Instance.CashUpdated += CashUpdated;
+		CashUpdated();
 	}
 
 	private void Bind(NavbarButton button, NavigationTab tab, StringName signal)
@@ -83,9 +82,16 @@ public partial class MainMenuTopBar : PanelContainer
 			_ => null
 		};
 	}
+
+	public void CashUpdated()
+	{
+		MoneyLabel.Text = $"{GameManager.Instance.Cash}";
+	}
+
 	public override void _ExitTree()
 	{
 		PlayerEventBus.Instance.ExperienceUpdate -= ExperienceUpdate;
+		PlayerEventBus.Instance.CashUpdated -= CashUpdated;
 
 	}
 

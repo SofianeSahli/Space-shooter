@@ -16,6 +16,7 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 	private ShaderMaterial blinkMaterial;
 	private HealthIndicator HealthManager;
 	public Action OnShieldBreak;
+
 	public override void _Ready()
 	{
 		base._Ready();
@@ -35,17 +36,14 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 	{
 		PlayerSprite.Visible = false;
 		AnimatedSprite.Visible = true;
-
 		GetNode<Node2D>("EngineMarker")?.QueueFree();
-
 		AnimatedSprite.Play("Explosion");
-
 		CollisionPolygon.SetDeferred("disabled", true);
 	}
 
 	public void OnAnimationFinished()
 	{
-		GameManager.Instance.ChangeScene("GameOver");
+		GameManager.Instance.ChangeScene(ScenaPathConst.GameOver);
 	}
 
 	public void ChangeCurrentZone(string NewZone)
@@ -73,13 +71,6 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 			PlayerSprite.Texture = VeryDamaged;
 	}
 
-	public override void _ExitTree()
-	{
-		if (AnimatedSprite != null)
-			AnimatedSprite.AnimationFinished -= OnAnimationFinished;
-
-		base._ExitTree();
-	}
 
 	public async void PerformBlink(Vector2 targetPosition)
 	{
@@ -96,7 +87,7 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 		if (result.Count > 0)
 			targetPosition = (Vector2)result["position"];
 
-		var bounds = GameManager.Instance.WorldBounds;
+	var bounds = GameManager.Instance.WorldBounds;
 		float padding = 20f;
 		targetPosition = new Vector2(
 			Mathf.Clamp(targetPosition.X, bounds.Position.X + padding, bounds.Position.X + bounds.Size.X - padding),
@@ -128,7 +119,6 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 	{
 	}
 
-
 	public void OnApplyDamage(DamageData damage)
 	{
 		float finalDamage = DamageProcessor.ProcessDamage(damage);
@@ -143,8 +133,18 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 	{
 		DamageProcessor.ApplyShield(amount, duration);
 	}
+	
 	public void BreakShield()
 	{
 		OnShieldBreak?.Invoke();
 	}
+
+		public override void _ExitTree()
+	{
+		if (AnimatedSprite != null)
+			AnimatedSprite.AnimationFinished -= OnAnimationFinished;
+
+		base._ExitTree();
+	}
+
 }

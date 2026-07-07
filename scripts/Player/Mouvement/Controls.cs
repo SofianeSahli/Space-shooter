@@ -19,14 +19,14 @@ public partial class Controls : Node2D
 	[Export] PlayerMotor PlayerMotor;
 	[Export] HealthIndicator healthIndicator;
 	[Export] GpuParticles2D ChargingCannon;
+
 	public override void _Ready()
 	{
 		Player = GetParent<PlayerObject>();
 
 		engine = Player.GetNode<Marker2D>("EngineMarker")
-					   .GetChild<Engine>(0); // 🔥 safer than FindChild
-		PlayerStats.Initialize(engine.Stats); // 🔥 THIS is the correct link
-
+					   .GetChild<Engine>(0); 
+		PlayerStats.Initialize(engine.Stats);
 		healthIndicator.Died += () =>
 		{
 			IsDying = true;
@@ -37,11 +37,13 @@ public partial class Controls : Node2D
 			AbilityActions[i] = $"Ability_{i + 1}";
 		CallDeferred(nameof(EmitEngineReady));
 	}
-	// ------------------- CHARGE SYSTEM -------------------
+
+
 	public void MaxHealthChanged(float MaxHealth)
 	{
 		healthIndicator.MaxHealthUpdated(MaxHealth);
 	}
+
 	public override void _Process(double delta)
 	{
 		if (Player == null || IsDying) return;
@@ -88,7 +90,6 @@ public partial class Controls : Node2D
 		currentCharge = 0f;
 	}
 
-	// ------------------- PHYSICS -------------------
 
 	public override void _PhysicsProcess(double delta)
 	{
@@ -106,7 +107,6 @@ public partial class Controls : Node2D
 	}
 
 
-	// ------------------- BOOST SYSTEM -------------------
 
 	private void HandleBoost(float dt)
 	{
@@ -115,7 +115,6 @@ public partial class Controls : Node2D
 		BoostNotifier();
 	}
 
-	// ------------------- MOVEMENT -------------------
 
 	private void BoostNotifier()
 	{

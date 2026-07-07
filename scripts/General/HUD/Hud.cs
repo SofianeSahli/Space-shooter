@@ -53,7 +53,6 @@ public partial class Hud : Control
 
 	public override void _ExitTree()
 	{
-		// ✔ GameManager cleanup
 		if (GameManager.Instance != null)
 
 			if (PlayerEventBus.Instance != null)

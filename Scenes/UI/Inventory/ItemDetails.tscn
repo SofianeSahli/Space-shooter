@@ -31,7 +31,7 @@ expand_margin_left = 1.0
 expand_margin_right = 1.0
 expand_margin_bottom = 2.0
 
-[node name="ItemDetails" type="VBoxContainer" unique_id=223101064 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "SellPriceLabel", "panel", "IconTextureRect", "EmptyLabel")]
+[node name="ItemDetails" type="VBoxContainer" unique_id=223101064 node_paths=PackedStringArray("NameLabel", "DescriptionLabel", "SellPriceLabel", "panel", "IconTextureRect", "EmptyLabel", "QuantityLabel")]
 custom_minimum_size = Vector2(256, 0)
 offset_right = 297.0
 offset_bottom = 414.0
@@ -44,6 +44,7 @@ panel = NodePath("PanelContainer/VBoxContainer/PanelContainer")
 IconTextureRect = NodePath("SelectedItemDetails/MarginContainer/VBoxContainer/TextureRect")
 DefaultIcon = ExtResource("1_yo211")
 EmptyLabel = NodePath("SelectedItemDetails/MarginContainer/VBoxContainer/Label")
+QuantityLabel = NodePath("PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/QuantityContainer/QuantityLabel")
 
 [node name="SelectedItemDetails" type="PanelContainer" parent="." unique_id=1256416301]
 layout_mode = 2
@@ -137,7 +138,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.5764706, 0.627451, 0.6862745, 1)
 theme_override_font_sizes/font_size = 10
-text = "Name"
+text = "Quantity"
 
 [node name="QuantityLabel" type="Label" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/QuantityContainer" unique_id=156394721]
 layout_mode = 2

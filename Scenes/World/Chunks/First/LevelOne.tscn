@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://3734twhb0uys"]
+
+[ext_resource type="PackedScene" uid="uid://dgpgbmfb4sjcw" path="res://Scenes/World/Chunks/First/Parallax.tscn" id="1_vs06n"]
+[ext_resource type="PackedScene" uid="uid://crtmbuvoshbul" path="res://Scenes/EventsArea/MetorsFallsArea.tscn" id="6_bqtws"]
+[ext_resource type="PackedScene" uid="uid://h3vffka84v34" path="res://Scenes/Ennemies/Dreadnought/Dreadnought.tscn" id="9_d4ro1"]
+
+[node name="RootLevel" type="Node2D" unique_id=1689617371]
+top_level = true
+
+[node name="Background3" parent="." unique_id=218395768 instance=ExtResource("1_vs06n")]
+
+[node name="MeteorFallsArea" parent="." unique_id=198403118 instance=ExtResource("6_bqtws")]
+position = Vector2(439, -811)
+
+[node name="Dreadnought" parent="." unique_id=1566359011 instance=ExtResource("9_d4ro1")]
+position = Vector2(3604, 1073)

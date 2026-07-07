@@ -32,7 +32,7 @@ public partial class Map : MarginContainer
 
 		Player = PlayerEventBus.Instance?.GetPlayerObject();
 
-		WorldBound = GameManager.Instance.WorldBounds;
+		//WorldBound = GameManager.Instance.WorldBounds;
 
 		PackedScene MapEventArea = GD.Load<PackedScene>("res://Scenes/UI/MapEventArea.tscn");
 

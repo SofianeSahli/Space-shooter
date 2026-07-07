@@ -6,14 +6,10 @@ public partial class LoadOutIndicator : VBoxContainer
 	[Export] public Label CurrentAmmo;
 	[Export] public Label TotalAmmo;
 	[Export] public PanelContainer OverlayPanel;
-
 	[Export] private bool IsPrimary;
 	[Export] private float blinkDuration = 0.4f;
-
 	private ShaderMaterial overlayMat;
 	private AmmosRuntime runtime;
-
-	// 🔥 Blink
 	private Tween blinkTween;
 	private StyleBoxFlat defaultStyle;
 	private StyleBoxFlat blinkStyle;

@@ -14,7 +14,6 @@ public partial class ShopMain : Control
 	[Export] PanelContainer RootContainer;
 	private ShopPanel CurrentShopPanel;
 
-
 	public override void _Ready()
 	{
 		BuyPanel.SetUpIcon(ShopIcons[0]);
@@ -23,10 +22,10 @@ public partial class ShopMain : Control
 		BuyPanel.Label.Text = "Buy";
 		SellPanel.Label.Text = "Sell";
 		ExitShopPanel.Label.Text = "Exit";
-		BuyPanel.Clicked += OpenShop;
+		BuyPanel.Clicked += (panel) => OpenShop(panel, true);
+		SellPanel.Clicked += (panel) => OpenShop(panel, false);
 		SetUpShopDialog();
 	}
-
 
 	private void SetUpShopDialog()
 	{
@@ -35,18 +34,24 @@ public partial class ShopMain : Control
 		ShopDialog.TransparentBg = true;
 		ShopDialog.Transparent = true;
 		ShopDialog.Unresizable = true;
-
 	}
 
-
-	private void OpenShop(HoverablePanel isBuy)
+	private void OpenShop(HoverablePanel Panel, bool IsBuy)
 	{
 		if (CurrentShopPanel != null)
 			CurrentShopPanel.QueueFree();
-		ShopItems.CheckRefresh();
-
 		CurrentShopPanel = ShopPanelScene.Instantiate<ShopPanel>();
-		CurrentShopPanel.CurrentItems = ShopItems.CurrentItems;
+		CurrentShopPanel.CurrentItems = [];
+		if (IsBuy)
+		{
+			ShopItems.CheckRefresh();
+			CurrentShopPanel.CurrentItems = ShopItems.CurrentItem;
+		}
+		else
+		{
+			CurrentShopPanel.CurrentItems = ShopItems.PrepareItemsFromInventory();
+		}
+		CurrentShopPanel.IsBuy = IsBuy;
 		RootContainer.AddChild(CurrentShopPanel);
 		RootContainer.Scale = new Vector2(0.8f, 0.8f);
 		RootContainer.Modulate = new Color(1, 1, 1, 0);
@@ -57,4 +62,6 @@ public partial class ShopMain : Control
 		tween.TweenProperty(RootContainer, "scale", Vector2.One, 0.2f);
 		tween.Parallel().TweenProperty(RootContainer, "modulate:a", 1.0f, 0.2f);
 	}
+
+
 }

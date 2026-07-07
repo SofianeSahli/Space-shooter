@@ -8,7 +8,6 @@ public partial class PlayerEventBus : Node
     [Signal] public delegate void ChargeUpdatedEventHandler(float chargePercent);
     [Signal] public delegate void BoostChangedEventHandler(float value, bool isCoolingDown);
     [Signal] public delegate void SpeedChangedEventHandler(float speed);
-
     [Signal]
     public delegate void ExperienceUpdateEventHandler(
         float currentExperience,
@@ -38,7 +37,8 @@ public partial class PlayerEventBus : Node
     public delegate void CounterMeasureLoadOutChangedEventHandler();
     [Signal]
     public delegate void InventoryChangedEventHandler();
-
+    [Signal]
+    public delegate void CashUpdatedEventHandler();
     public event Action<AmmosRuntime> PrimaryAmmoRuntimeChanged;
     public event Action<AmmosRuntime> SecondaryAmmoRuntimeChanged;
     [Signal]
@@ -48,7 +48,6 @@ public partial class PlayerEventBus : Node
     {
         Instance = this;
     }
-
 
     public void EmitShoot(float chargePercent)
     {
@@ -60,7 +59,6 @@ public partial class PlayerEventBus : Node
         EmitSignal(SignalName.ChargeUpdated, chargePercent);
     }
 
-    // ⚡ Movement
     public void EmitBoostChanged(float value, bool isCoolingDown)
     {
         EmitSignal(SignalName.BoostChanged, value, isCoolingDown);
@@ -85,22 +83,27 @@ public partial class PlayerEventBus : Node
     {
         EmitSignal(SignalName.CurrentZoneChanged, zone);
     }
+
     public void EmitEngineChanged(EngineData EngineData)
     {
         EmitSignal(SignalName.EngineChanged, EngineData);
     }
+
     public void EmitPrimaryLoadOutChanged(AmmoData AmmoData)
     {
         EmitSignal(SignalName.PrimaryLoadOutChanged, AmmoData);
     }
+
     public void EmitSecondaryLoadOutChanged(AmmoData AmmoData)
     {
         EmitSignal(SignalName.SecondaryLoadOutChanged, AmmoData);
     }
+
     public void EmitCounterMeasureDataChanged()
     {
         EmitSignal(SignalName.CounterMeasureLoadOutChanged);
     }
+
     public void EmitMaxHealthChanged(float MaxHealth)
     {
         EmitSignal(SignalName.MaxHealthChanged, MaxHealth);
@@ -110,6 +113,7 @@ public partial class PlayerEventBus : Node
     {
         EmitSignal(SignalName.PlayerStatsChanged);
     }
+
     public void EmitAbilityUnlocked(SkillNodeData Ability)
     {
         EmitSignal(SignalName.AbilityUnlocked, Ability);
@@ -130,14 +134,21 @@ public partial class PlayerEventBus : Node
     {
         EmitSignal(SignalName.InventoryChanged);
     }
+
     public PlayerObject GetPlayerObject()
     {
         return GetTree()
            .GetFirstNodeInGroup("PlayerObject") as PlayerObject;
     }
-    public void EmitItemPicked(int index, ItemData item , bool IsStacked)
-    {
-        EmitSignal(SignalName.ItemPicked, index, item , IsStacked);
 
+    public void EmitItemPicked(int index, ItemData item, bool IsStacked)
+    {
+        EmitSignal(SignalName.ItemPicked, index, item, IsStacked);
+
+    }
+
+    public void EmitCashUpdated()
+    {
+        EmitSignal(SignalName.CashUpdated);
     }
 }

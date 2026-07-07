@@ -28,11 +28,11 @@ public partial class PlayerCamera : Camera2D
 
 
 	private void SetupCameraLimits()
-	{
+	{/*
 		LimitLeft = (int)GameManager.Instance.WorldBounds.Position.X;
 		LimitTop = (int)GameManager.Instance.WorldBounds.Position.Y;
 		LimitRight = (int)(GameManager.Instance.WorldBounds.Position.X + GameManager.Instance.WorldBounds.Size.X);
-		LimitBottom = (int)(GameManager.Instance.WorldBounds.Position.Y + GameManager.Instance.WorldBounds.Size.Y);
+		LimitBottom = (int)(GameManager.Instance.WorldBounds.Position.Y + GameManager.Instance.WorldBounds.Size.Y);*/
 	}
 }
 

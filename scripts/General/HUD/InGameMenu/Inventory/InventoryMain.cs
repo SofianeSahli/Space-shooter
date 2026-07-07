@@ -1,7 +1,7 @@
 using Godot;
 using System.Collections.Generic;
 
-public partial class InventoryMain : PanelContainer
+public partial class InventoryMain : PanelContainer, IFilterSignalReciever
 {
 	[Export] private FilterButtonsContainer FilterButtonsContainer;
 	[Export] public GridContainer Grid;
@@ -48,6 +48,7 @@ public partial class InventoryMain : PanelContainer
 		EquipeSecondaryButton.Pressed += OnEquipeSecondaryPressed;
 		FilterButtonsContainer.FilterSelected += OnFilterSelected;
 	}
+
 	private void OnItemPicked(int index, ItemData item, bool Stacked)
 	{
 		if (item == null)
@@ -171,25 +172,7 @@ public partial class InventoryMain : PanelContainer
 		DetailsPanel.SetItemData(slot);
 	}
 
-	public override void _ExitTree()
-	{
-		if (PlayerEventBus.Instance != null)
-		{
-			PlayerEventBus.Instance.InventoryChanged -= RefreshAll;
-			DropButton.Pressed -= OnDropPressed;
-			UseButton.Pressed -= OnUsePressed;
-			EquipePrimaryButton.Pressed -= OnEquipePrimaryPressed;
-			EquipeSecondaryButton.Pressed -= OnEquipeSecondaryPressed;
-		}
 
-		foreach (var ui in Slot)
-		{
-			if (ui == null)
-				continue;
-			ui.Clicked -= OnSlotClicked;
-		}
-		Slot.Clear();
-	}
 
 	private void OnDropPressed()
 	{
@@ -198,7 +181,7 @@ public partial class InventoryMain : PanelContainer
 			return;
 		inventory.RemoveItem(DetailsPanel.itemData.Item, -1);
 		ClearSelectionUI();
-}
+	}
 
 	private void ClearSelectionUI()
 	{
@@ -261,7 +244,7 @@ public partial class InventoryMain : PanelContainer
 		}
 	}
 
-	private void OnFilterSelected(string filter)
+	public void OnFilterSelected(string filter)
 	{
 		switch (filter)
 		{
@@ -293,5 +276,26 @@ public partial class InventoryMain : PanelContainer
 				);
 				break;
 		}
+	}
+
+
+	public override void _ExitTree()
+	{
+		if (PlayerEventBus.Instance != null)
+		{
+			PlayerEventBus.Instance.InventoryChanged -= RefreshAll;
+			DropButton.Pressed -= OnDropPressed;
+			UseButton.Pressed -= OnUsePressed;
+			EquipePrimaryButton.Pressed -= OnEquipePrimaryPressed;
+			EquipeSecondaryButton.Pressed -= OnEquipeSecondaryPressed;
+		}
+
+		foreach (var ui in Slot)
+		{
+			if (ui == null)
+				continue;
+			ui.Clicked -= OnSlotClicked;
+		}
+		Slot.Clear();
 	}
 }

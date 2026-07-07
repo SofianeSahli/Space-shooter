@@ -167,7 +167,7 @@ corner_radius_bottom_left = 12
 expand_margin_top = 8.0
 expand_margin_bottom = 8.0
 
-[node name="MenuTopBar" type="PanelContainer" unique_id=1599743153 node_paths=PackedStringArray("MapButton", "SkillTreeButton", "InventoryButton", "CharacterButton", "ShopButton", "ExperienceSlider", "ExperienceLabel", "LevelLabel")]
+[node name="MenuTopBar" type="PanelContainer" unique_id=1599743153 node_paths=PackedStringArray("MapButton", "SkillTreeButton", "InventoryButton", "CharacterButton", "ShopButton", "ExperienceSlider", "ExperienceLabel", "LevelLabel", "MoneyLabel")]
 z_index = 15
 offset_left = 2.0
 offset_top = 2.0
@@ -184,6 +184,7 @@ ShopButton = NodePath("MenuActions/HBoxContainer/Shop")
 ExperienceSlider = NodePath("MenuActions/VBoxContainer/LevelContainer/ExperienceBar")
 ExperienceLabel = NodePath("MenuActions/VBoxContainer/LevelContainer/ExperienceLabel")
 LevelLabel = NodePath("MenuActions/VBoxContainer/LevelLabel")
+MoneyLabel = NodePath("MenuActions/Margin/HBoxContainer/CashAmount")
 metadata/_edit_use_anchors_ = true
 
 [node name="MenuActions" type="HBoxContainer" parent="." unique_id=918631843]

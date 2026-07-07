@@ -2,7 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://b1yex3uhci2j0" path="res://Shaders/Parallax.gdshader" id="1_1na8k"]
 [ext_resource type="Texture2D" uid="uid://bpv4cwpn82x10" path="res://arts/Backgrounds/Animated/tile000.png" id="2_1na8k"]
-[ext_resource type="Texture2D" uid="uid://brjrp01hnp4cc" path="res://Sans titre.png" id="2_nam1v"]
+[ext_resource type="Texture2D" uid="uid://dk1sfv81odyuq" path="res://Sans titre.png" id="2_nam1v"]
 [ext_resource type="Texture2D" uid="uid://7a7bll2rrvj" path="res://arts/Backgrounds/Animated/tile001.png" id="3_nam1v"]
 [ext_resource type="Texture2D" uid="uid://cremjjkqh13c8" path="res://arts/Backgrounds/Animated/tile002.png" id="4_ojyoj"]
 [ext_resource type="Texture2D" uid="uid://v4y6u64cunys" path="res://arts/Backgrounds/Animated/tile003.png" id="5_ult31"]
@@ -66,11 +66,11 @@ scale = Vector2(25387, 20711)
 texture = ExtResource("2_nam1v")
 
 [node name="Parallax2D2" type="Parallax2D" parent="." unique_id=973471652]
-repeat_size = Vector2(1920, 1080)
+repeat_size = Vector2(1483, 840)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Parallax2D2" unique_id=584250408]
-position = Vector2(970.33875, 546.1875)
-scale = Vector2(3.0176914, 3.0322914)
+position = Vector2(722.55994, 419)
+scale = Vector2(2.2451248, 2.338889)
 sprite_frames = SubResource("SpriteFrames_r42fk")
 autoplay = "default"
 frame_progress = 0.0147454785

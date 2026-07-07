@@ -10,20 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bqa6nldl8swmk" path="res://arts/Menus/Icons/Exit.png" id="5_wbnan"]
 [ext_resource type="PackedScene" uid="uid://bhoj4h1f02my5" path="res://Scenes/UI/Shop/ShopPanel.tscn" id="6_wbnan"]
 [ext_resource type="Texture2D" uid="uid://c5j0gnknmjhbg" path="res://arts/Character/Shopkeeper.png" id="8_wbnan"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbnan"]
-bg_color = Color(0.09320182, 0.16409835, 0.30153242, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.106126174, 0.18281268, 0.34064347, 0.58400005)
-border_blend = true
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-corner_detail = 20
+[ext_resource type="StyleBox" uid="uid://d08bjlkqtn8xl" path="res://Styles/MainActivityBackgroundGradiant.tres" id="11_uev4q"]
 
 [node name="Control" type="Control" unique_id=975500267 node_paths=PackedStringArray("BuyPanel", "SellPanel", "ExitShopPanel", "ShopDialog", "RootContainer")]
 layout_mode = 3
@@ -140,4 +127,4 @@ visible = false
 [node name="PanelContainer" type="PanelContainer" parent="Window" unique_id=1211872623]
 offset_right = 40.0
 offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_wbnan")
+theme_override_styles/panel = ExtResource("11_uev4q")

@@ -48,6 +48,7 @@ public partial class Inventory : Node
 
 		PlayerEventBus.Instance.EmitInventoryChanged();
 	}
+
 	public bool AddItem(ItemData item, int amount = 1)
 	{
 		if (item == null)
@@ -62,7 +63,6 @@ public partial class Inventory : Node
 		if (alreadyInInventory != null)
 		{
 			alreadyInInventory.Quantity += amount;
-
 			PlayerEventBus.Instance?.EmitItemPicked(
 				Array.IndexOf(Slots, alreadyInInventory),
 				item, true
@@ -82,9 +82,7 @@ public partial class Inventory : Node
 			{
 				slot.Item = item;
 				slot.Quantity = amount;
-
 				PlayerEventBus.Instance?.EmitItemPicked(i, item, false);
-
 				return true;
 			}
 		}
@@ -109,7 +107,7 @@ public partial class Inventory : Node
 					slot.Item = null;
 					slot.Quantity = 0;
 				}
-
+				PlayerEventBus.Instance.EmitInventoryChanged();
 				return slot.Quantity;
 			}
 		}
@@ -152,7 +150,5 @@ public partial class Inventory : Node
 		}
 		return 1;
 	}
-
-
 
 }

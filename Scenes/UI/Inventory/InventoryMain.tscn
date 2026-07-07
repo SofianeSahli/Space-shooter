@@ -5,7 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://cc3ksr8eallrj" path="res://Styles/BoxStyleContainer.tres" id="1_vu1ut"]
 [ext_resource type="PackedScene" uid="uid://cf7jww8gtng3e" path="res://Scenes/UI/Widgets/HoverablePanel.tscn" id="2_y6p21"]
 [ext_resource type="StyleBox" uid="uid://fls37ylgb42w" path="res://Styles/InventoryFilterButtons.tres" id="4_eyi3u"]
-[ext_resource type="Script" uid="uid://glkb0y6si51t" path="res://scripts/General/HUD/InGameMenu/Inventory/FilterButtonsContainer.cs" id="4_qsrth"]
+[ext_resource type="PackedScene" uid="uid://cgpoubf7qrm5d" path="res://Scenes/UI/Widgets/FiltersButtons.tscn" id="4_qsrth"]
 [ext_resource type="Theme" uid="uid://gwfhsh54eyfv" path="res://arts/UiThem.tres" id="7_e5aps"]
 [ext_resource type="PackedScene" uid="uid://47xbsgc6oj5" path="res://Scenes/UI/Inventory/ItemDetails.tscn" id="8_e5aps"]
 [ext_resource type="Texture2D" uid="uid://b2xiwpkrs1pd3" path="res://arts/Menus/Icons/Inventory.png" id="8_qsrth"]
@@ -58,7 +58,18 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[node name="Inventory" type="PanelContainer" unique_id=123445645 node_paths=PackedStringArray("FilterButtonsContainer", "Grid", "DetailsPanel", "WeightSlider", "WeightLabel", "DropButton", "UseButton", "EquipePrimaryButton", "EquipeSecondaryButton")]
+[node name="Control" type="Control" unique_id=1413692958]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Inventory" type="PanelContainer" parent="." unique_id=123445645 node_paths=PackedStringArray("FilterButtonsContainer", "Grid", "DetailsPanel", "WeightSlider", "WeightLabel", "DropButton", "UseButton", "EquipePrimaryButton", "EquipeSecondaryButton")]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -68,7 +79,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = ExtResource("1_hvyek")
 script = ExtResource("1_kje2d")
-FilterButtonsContainer = NodePath("VBoxContainer/FilterButtons/MarginContainer/HBoxContainer")
+FilterButtonsContainer = NodePath("VBoxContainer/FilterButtons/MarginContainer/Filter")
 Grid = NodePath("VBoxContainer/MainContent/HBoxContainer/ScrollContainer/MarginContainer/GridContainer")
 SlotPrefab = ExtResource("2_y6p21")
 DetailsPanel = NodePath("VBoxContainer/MainContent/HBoxContainer/RightSide")
@@ -79,69 +90,24 @@ UseButton = NodePath("VBoxContainer/BottomSide/MarginContainer/PanelContainer/Ma
 EquipePrimaryButton = NodePath("VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Equipe1")
 EquipeSecondaryButton = NodePath("VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Equipe2")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1461272442]
+[node name="VBoxContainer" type="VBoxContainer" parent="Inventory" unique_id=1461272442]
 layout_mode = 2
 alignment = 1
 
-[node name="FilterButtons" type="PanelContainer" parent="VBoxContainer" unique_id=1006142712]
+[node name="FilterButtons" type="PanelContainer" parent="Inventory/VBoxContainer" unique_id=1006142712]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hvyek")
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/FilterButtons" unique_id=1896559180]
+[node name="MarginContainer" type="MarginContainer" parent="Inventory/VBoxContainer/FilterButtons" unique_id=1896559180]
 layout_mode = 2
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/FilterButtons/MarginContainer" unique_id=1408633992 node_paths=PackedStringArray("All", "Weapon", "Ammo", "Consumable", "Junk")]
+[node name="Filter" parent="Inventory/VBoxContainer/FilterButtons/MarginContainer" unique_id=1809409897 instance=ExtResource("4_qsrth")]
 layout_mode = 2
-size_flags_horizontal = 0
-theme_override_constants/separation = 16
-alignment = 1
-script = ExtResource("4_qsrth")
-All = NodePath("All")
-Weapon = NodePath("Weapon")
-Ammo = NodePath("Ammo")
-Consumable = NodePath("Consumable")
-Junk = NodePath("Junk")
-SelectedColor = Color(0, 2.1168277, 2.1168277, 1)
 
-[node name="All" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1139785628]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = ExtResource("4_eyi3u")
-text = "All"
-
-[node name="Weapon" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1978566702]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = ExtResource("4_eyi3u")
-text = "Weapon"
-
-[node name="Ammo" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=282469593]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = ExtResource("4_eyi3u")
-text = "Ammo"
-
-[node name="Consumable" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1591588025]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = ExtResource("4_eyi3u")
-text = "Consumable"
-
-[node name="Junk" type="Button" parent="VBoxContainer/FilterButtons/MarginContainer/HBoxContainer" unique_id=1122785379]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = ExtResource("4_eyi3u")
-text = "Junk"
-
-[node name="MainContent" type="MarginContainer" parent="VBoxContainer" unique_id=163652191]
+[node name="MainContent" type="MarginContainer" parent="Inventory/VBoxContainer" unique_id=163652191]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 32
@@ -149,12 +115,12 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 16
 
-[node name="HBoxContainer" type="Control" parent="VBoxContainer/MainContent" unique_id=1770342977]
+[node name="HBoxContainer" type="Control" parent="Inventory/VBoxContainer/MainContent" unique_id=1770342977]
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/MainContent/HBoxContainer" unique_id=1251458682]
+[node name="ScrollContainer" type="ScrollContainer" parent="Inventory/VBoxContainer/MainContent/HBoxContainer" unique_id=1251458682]
 clip_contents = false
 layout_mode = 1
 anchors_preset = -1
@@ -166,7 +132,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = ExtResource("1_vu1ut")
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MainContent/HBoxContainer/ScrollContainer" unique_id=1995030229]
+[node name="MarginContainer" type="MarginContainer" parent="Inventory/VBoxContainer/MainContent/HBoxContainer/ScrollContainer" unique_id=1995030229]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
@@ -175,7 +141,7 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="GridContainer" type="GridContainer" parent="VBoxContainer/MainContent/HBoxContainer/ScrollContainer/MarginContainer" unique_id=1149942482]
+[node name="GridContainer" type="GridContainer" parent="Inventory/VBoxContainer/MainContent/HBoxContainer/ScrollContainer/MarginContainer" unique_id=1149942482]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -183,7 +149,7 @@ theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 16
 columns = 6
 
-[node name="RightSide" parent="VBoxContainer/MainContent/HBoxContainer" unique_id=223101064 instance=ExtResource("8_e5aps")]
+[node name="RightSide" parent="Inventory/VBoxContainer/MainContent/HBoxContainer" unique_id=223101064 instance=ExtResource("8_e5aps")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.83500004
@@ -196,26 +162,26 @@ grow_horizontal = 0
 grow_vertical = 2
 size_flags_horizontal = 10
 
-[node name="BottomSide" type="PanelContainer" parent="VBoxContainer" unique_id=605834953]
+[node name="BottomSide" type="PanelContainer" parent="Inventory/VBoxContainer" unique_id=605834953]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ldgcs")
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/BottomSide" unique_id=28696288]
+[node name="MarginContainer" type="MarginContainer" parent="Inventory/VBoxContainer/BottomSide" unique_id=28696288]
 layout_mode = 2
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_bottom = 8
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/BottomSide/MarginContainer" unique_id=305396743]
+[node name="HBoxContainer" type="HBoxContainer" parent="Inventory/VBoxContainer/BottomSide/MarginContainer" unique_id=305396743]
 layout_mode = 2
 
-[node name="PanelContainer" type="HBoxContainer" parent="VBoxContainer/BottomSide/MarginContainer" unique_id=1334924129]
+[node name="PanelContainer" type="HBoxContainer" parent="Inventory/VBoxContainer/BottomSide/MarginContainer" unique_id=1334924129]
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer" unique_id=1165395537]
+[node name="PanelContainer" type="PanelContainer" parent="Inventory/VBoxContainer/BottomSide/MarginContainer/PanelContainer" unique_id=1165395537]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qsrth")
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/PanelContainer" unique_id=1012620068]
+[node name="TextureRect" type="TextureRect" parent="Inventory/VBoxContainer/BottomSide/MarginContainer/PanelContainer/PanelContainer" unique_id=1012620068]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 theme = ExtResource("7_e5aps")
@@ -223,16 +189,16 @@ texture = ExtResource("8_qsrth")
 expand_mode = 3
 stretch_mode = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer" unique_id=135336633]
+[node name="VBoxContainer" type="VBoxContainer" parent="Inventory/VBoxContainer/BottomSide/MarginContainer/PanelContainer" unique_id=135336633]
 layout_mode = 2
 
-[node name="SlotsUsedLabel" type="Label" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/VBoxContainer" unique_id=1341830707]
+[node name="SlotsUsedLabel" type="Label" parent="Inventory/VBoxContainer/BottomSide/MarginContainer/PanelContainer/VBoxContainer" unique_id=1341830707]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75686276, 0.78431374, 0.8117647, 1)
 theme_override_font_sizes/font_size = 9
 text = "0/20 Slots used"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/VBoxContainer" unique_id=1793934305]
+[node name="HSlider" type="HSlider" parent="Inventory/VBoxContainer/BottomSide/MarginContainer/PanelContainer/VBoxContainer" unique_id=1793934305]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -242,24 +208,24 @@ theme_override_styles/grabber_area = SubResource("StyleBoxFlat_e5aps")
 editable = false
 scrollable = false
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer" unique_id=475620364]
+[node name="MarginContainer" type="MarginContainer" parent="Inventory/VBoxContainer/BottomSide/MarginContainer/PanelContainer" unique_id=475620364]
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 4
 theme_override_constants/margin_right = 32
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer" unique_id=1673054052]
+[node name="HBoxContainer" type="HBoxContainer" parent="Inventory/VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer" unique_id=1673054052]
 layout_mode = 2
 size_flags_horizontal = 10
 
-[node name="Discard" type="Button" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=256594321]
+[node name="Discard" type="Button" parent="Inventory/VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=256594321]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = ExtResource("4_eyi3u")
 text = "Discard"
 
-[node name="Use" type="Button" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1158214474]
+[node name="Use" type="Button" parent="Inventory/VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1158214474]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
@@ -267,7 +233,7 @@ theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = ExtResource("4_eyi3u")
 text = "Use"
 
-[node name="Equipe1" type="Button" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=153318688]
+[node name="Equipe1" type="Button" parent="Inventory/VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=153318688]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
@@ -275,7 +241,7 @@ theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = ExtResource("4_eyi3u")
 text = "Equipe Primary weapon"
 
-[node name="Equipe2" type="Button" parent="VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1670557968]
+[node name="Equipe2" type="Button" parent="Inventory/VBoxContainer/BottomSide/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1670557968]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)

@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://cgpoubf7qrm5d"]
+
+[ext_resource type="Script" uid="uid://glkb0y6si51t" path="res://scripts/General/HUD/InGameMenu/Inventory/FilterButtonsContainer.cs" id="1_i168s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_47u3t"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.18485233, 0.2864032, 0.45875323, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18431373, 0.30980393, 0.47843137, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i168s"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.18485233, 0.2864032, 0.45875323, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18431373, 0.30980393, 0.47843137, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3h1bw"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.18485233, 0.2864032, 0.45875323, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18431373, 0.30980393, 0.47843137, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_isrdr"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.18485233, 0.2864032, 0.45875323, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18431373, 0.30980393, 0.47843137, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+
+[node name="Filter" type="HBoxContainer" unique_id=1809409897]
+custom_minimum_size = Vector2(256, 0)
+size_flags_horizontal = 0
+theme_override_constants/separation = 16
+alignment = 1
+script = ExtResource("1_i168s")
+SelectedColor = Color(0, 2.1168277, 2.1168277, 1)
+
+[node name="All" type="Button" parent="." unique_id=57596364]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_47u3t")
+text = "All"
+
+[node name="Weapon" type="Button" parent="." unique_id=1006197933]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_i168s")
+text = "Weapon"
+
+[node name="Ammo" type="Button" parent="." unique_id=1850446642]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_3h1bw")
+text = "Ammo"
+
+[node name="Consumable" type="Button" parent="." unique_id=1691709917]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.9607843, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_isrdr")
+text = "Consumable"

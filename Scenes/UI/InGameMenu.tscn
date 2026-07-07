@@ -133,11 +133,10 @@ HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_knfki")
 HSlider/styles/slider = null
 Panel/styles/panel = SubResource("StyleBoxFlat_2nxiq")
 
-[node name="InGameMenu" type="CanvasLayer" unique_id=266350271 node_paths=PackedStringArray("TopBar", "contents")]
+[node name="InGameMenu" type="CanvasLayer" unique_id=266350271 node_paths=PackedStringArray("TopBar")]
 follow_viewport_enabled = true
 script = ExtResource("1_vjrnc")
 TopBar = NodePath("Control/VBoxContainer/MenuSideBar")
-contents = [NodePath("Control/VBoxContainer/Panel/MapContainer"), NodePath("Control/VBoxContainer/Panel/SkillTree"), NodePath("Control/VBoxContainer/Panel/InventoryContainer"), NodePath("Control/VBoxContainer/Panel/CharacetrOverViewContainer"), NodePath("Control/VBoxContainer/Panel/ShopContainer")]
 
 [node name="Control" type="Control" parent="." unique_id=431143214]
 layout_mode = 3
@@ -169,46 +168,27 @@ alignment = 2
 [node name="MenuSideBar" parent="Control/VBoxContainer" unique_id=1599743153 instance=ExtResource("2_m01qh")]
 layout_mode = 2
 
-[node name="Panel" type="PanelContainer" parent="Control/VBoxContainer" unique_id=941235261]
+[node name="MainBody" type="PanelContainer" parent="Control/VBoxContainer" unique_id=941235261]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="SkillTree" type="PanelContainer" parent="Control/VBoxContainer/Panel" unique_id=1377020872]
+[node name="Map" parent="Control/VBoxContainer/MainBody" unique_id=1501953385 instance=ExtResource("7_hq7ig")]
 visible = false
 layout_mode = 2
-size_flags_vertical = 3
 
-[node name="SkillTree" parent="Control/VBoxContainer/Panel/SkillTree" unique_id=1577632638 instance=ExtResource("10_7l3fx")]
+[node name="SkillTree" parent="Control/VBoxContainer/MainBody" unique_id=1577632638 instance=ExtResource("10_7l3fx")]
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="MapContainer" type="PanelContainer" parent="Control/VBoxContainer/Panel" unique_id=938730472]
-visible = false
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="MapContainer" parent="Control/VBoxContainer/Panel/MapContainer" unique_id=1501953385 instance=ExtResource("7_hq7ig")]
-layout_mode = 2
-
-[node name="CharacetrOverViewContainer" type="PanelContainer" parent="Control/VBoxContainer/Panel" unique_id=915621997]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="CharacterOverview" parent="Control/VBoxContainer/Panel/CharacetrOverViewContainer" unique_id=1064654430 instance=ExtResource("10_ri1hm")]
-layout_mode = 2
-
-[node name="InventoryContainer" type="PanelContainer" parent="Control/VBoxContainer/Panel" unique_id=1737360342]
+[node name="LoadOut" parent="Control/VBoxContainer/MainBody" unique_id=123445645 instance=ExtResource("10_koxoh")]
 visible = false
 layout_mode = 2
 
-[node name="Inventory" parent="Control/VBoxContainer/Panel/InventoryContainer" unique_id=123445645 instance=ExtResource("10_koxoh")]
+[node name="Inventory" parent="Control/VBoxContainer/MainBody" unique_id=1064654430 instance=ExtResource("10_ri1hm")]
+visible = false
 layout_mode = 2
 
-[node name="ShopContainer" type="PanelContainer" parent="Control/VBoxContainer/Panel" unique_id=1667368020]
-layout_mode = 2
-
-[node name="Control" parent="Control/VBoxContainer/Panel/ShopContainer" unique_id=975500267 instance=ExtResource("8_ri1hm")]
+[node name="Shop" parent="Control/VBoxContainer/MainBody" unique_id=975500267 instance=ExtResource("8_ri1hm")]
+visible = false
 layout_mode = 2
 theme = SubResource("Theme_ri1hm")

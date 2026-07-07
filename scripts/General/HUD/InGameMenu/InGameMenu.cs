@@ -1,29 +1,96 @@
 using Godot;
-using Godot.Collections;
-using System;
 
 public partial class InGameMenu : CanvasLayer
 {
 	[ExportGroup("Navigation")]
 	[Export] private MainMenuTopBar TopBar;
 
-	[ExportGroup("Contents")]
-	[Export]
-	private Array<Control> contents ;
+	private Godot.Collections.Array<Control> contents = new();
 
 	private int currentIndex = -1;
 	private bool isOpen;
 
+	private static readonly NodePath ContentContainerPath =
+		"Control/VBoxContainer/MainBody";
+
+
 	public override void _Ready()
 	{
 		ProcessMode = ProcessModeEnum.Always;
-
-
-		SetupContents();
+		SetupContentsFromPanel();
 		SetupTopBar();
-
 		Visible = false;
 	}
+
+
+	private void SetupContentsFromPanel()
+	{
+		contents.Clear();
+
+		Control container = GetNode<PanelContainer>(ContentContainerPath);
+		foreach (Node child in container.GetChildren())
+		{
+			if (child is Control control && IsInstanceValid(control))
+			{
+				GD.Print($"Adding child {control.Name} to contents.");
+				contents.Add(control);
+			}
+		}
+
+		SetupContents();
+
+	}
+
+
+	private void SetupContents()
+	{
+		foreach (Control content in contents)
+		{
+			if (content == null || !IsInstanceValid(content))
+			{
+				GD.PrintErr("Invalid content detected.");
+				continue;
+			}
+			content.Visible = false;
+			content.Modulate = new Color(1, 1, 1, 0);
+			content.Scale = new Vector2(0.96f, 0.96f);
+		}
+	}
+
+
+	private void SetupTopBar()
+	{
+		if (TopBar == null)
+		{
+			return;
+		}
+
+		TopBar.MapPressed += () =>
+		{
+			OpenTab(0);
+		};
+
+		TopBar.SkillTreePressed += () =>
+		{
+			OpenTab(1);
+		};
+
+		TopBar.InventoryPressed += () =>
+		{
+			OpenTab(2);
+		};
+
+		TopBar.CharacterPressed += () =>
+		{
+			OpenTab(3);
+		};
+
+		TopBar.ShopPressed += () =>
+		{
+			OpenTab(4);
+		};
+	}
+
 
 	public override void _Input(InputEvent @event)
 	{
@@ -36,38 +103,6 @@ public partial class InGameMenu : CanvasLayer
 		}
 	}
 
-	private void SetupTopBar()
-	{
-		if (TopBar == null)
-			return;
-
-		TopBar.MapPressed += () => OpenTab(0);
-		TopBar.SkillTreePressed += () => OpenTab(1);
-		TopBar.InventoryPressed += () => OpenTab(2);
-		TopBar.CharacterPressed += () => OpenTab(3);
-		TopBar.ShopPressed += () => OpenTab(4);
-	}
-
-	private void SetupContents()
-	{
-		foreach (var content in contents)
-		{
-			if (content == null)
-				continue;
-
-			content.Visible = false;
-			content.Modulate = new Color(1, 1, 1, 0);
-			content.Scale = new Vector2(0.96f, 0.96f);
-		}
-	}
-
-	public void ToggleMenu()
-	{
-		if (isOpen)
-			CloseMenu();
-		else
-			OpenTab(0);
-	}
 
 	public void OpenTab(int index)
 	{
@@ -81,6 +116,7 @@ public partial class InGameMenu : CanvasLayer
 		currentIndex = index;
 	}
 
+
 	public void CloseMenu()
 	{
 		isOpen = false;
@@ -88,67 +124,49 @@ public partial class InGameMenu : CanvasLayer
 		Visible = false;
 	}
 
+
 	private void ShowContent(int index)
 	{
 		for (int i = 0; i < contents.Count; i++)
 		{
-			var content = contents[i];
-
-			if (content == null)
-				continue;
-
+			Control content = contents[i];
 			if (i == index)
-			{
 				ShowAnimated(content);
-			}
 			else
-			{
 				HideContent(content);
-			}
 		}
 	}
 
+
 	private void ShowAnimated(Control content)
 	{
-		if (content.HasMeta("tween"))
-		{
-			var oldTween = content.GetMeta("tween").As<Tween>();
-
-			if (oldTween != null && oldTween.IsValid())
-				oldTween.Kill();
-
-			content.RemoveMeta("tween");
-		}
-
+		GD.Print($"Showing content {content.Name} with animation.");
 		content.Visible = true;
 		content.Modulate = new Color(1, 1, 1, 0);
 		content.Scale = new Vector2(0.96f, 0.96f);
 		Tween tween = CreateTween();
 		tween.SetEase(Tween.EaseType.Out);
 		tween.SetTrans(Tween.TransitionType.Cubic);
-		content.SetMeta("tween", tween);
-		tween.TweenProperty(content, "modulate:a", 1f, 0.18f);
-		tween.Parallel()
-			.TweenProperty(content, "scale", Vector2.One, 0.22f);
-		tween.Finished += () =>
-		{
-			if (content.HasMeta("tween"))
-				content.RemoveMeta("tween");
-		};
+		tween.TweenProperty(
+			content,
+			"modulate:a",
+			1f,
+			0.18f
+		);
+		tween.Parallel().TweenProperty(
+			content,
+			"scale",
+			Vector2.One,
+			0.22f
+		);
 	}
+
 
 	private void HideContent(Control content)
 	{
+		GD.Print($"Hiding content {content.Name}.");
 		content.Visible = false;
-
-		if (content.HasMeta("tween"))
-		{
-			var oldTween = content.GetMeta("tween").As<Tween>();
-
-			if (oldTween != null && oldTween.IsValid())
-				oldTween.Kill();
-
-			content.RemoveMeta("tween");
-		}
+		content.Modulate = new Color(1, 1, 1, 0);
+		content.Scale = new Vector2(0.96f, 0.96f);
 	}
 }

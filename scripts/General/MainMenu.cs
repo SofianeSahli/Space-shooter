@@ -17,7 +17,7 @@ public partial class MainMenu : VBoxContainer
 
 		SurvivalMode.Pressed += () =>
 		{
-			GameManager.Instance.ChangeScene("SurvivalMode");
+			GameManager.Instance.ChangeScene(ScenaPathConst.FirstChunk);
 
 		};
 	}
