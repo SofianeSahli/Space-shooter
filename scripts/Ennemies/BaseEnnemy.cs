@@ -166,6 +166,7 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
             .CurrentScene
             .AddChild(pickup);
     }
+    
     private void DisableChildrenExceptAnimator()
     {
         foreach (Node child in GetChildren())

@@ -80,12 +80,11 @@ public partial class PlayerMotor : Node2D
 
         // Clamp to max speed
         Player.Velocity = velocity.LimitLength(currentMaxSpeed);
-
         engine?.ChangeAnimation(Player.Velocity);
         Player.MoveAndSlide();
-        ClampPlayerToBounds();
+      //  ClampPlayerToBounds();
     }
-
+/*
     private void ClampPlayerToBounds()
     {
         Vector2 pos = Player.GlobalPosition;
@@ -108,5 +107,5 @@ public partial class PlayerMotor : Node2D
             Player.Velocity = new Vector2(Player.Velocity.X, 0);
 
         Player.GlobalPosition = pos;
-    }
+    }*/
 }

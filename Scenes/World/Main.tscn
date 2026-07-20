@@ -1,11 +1,19 @@
 [gd_scene format=3 uid="uid://cj7wd2qrs8ts2"]
 
 [ext_resource type="PackedScene" uid="uid://cp374h8dax5f7" path="res://Scenes/Character/PlayerObject.tscn" id="1_4narx"]
+[ext_resource type="Texture2D" uid="uid://wwdl5kxyfcn2" path="res://arts/Backgrounds/Blue/blue-back.png" id="1_4pger"]
+[ext_resource type="Script" uid="uid://bb5vpxv27nyv7" path="res://scripts/World/BackgroundManager.cs" id="1_ss04b"]
+[ext_resource type="Texture2D" uid="uid://crormwj6fbhjv" path="res://arts/Rectangle 1.png" id="2_1w88n"]
 [ext_resource type="Script" uid="uid://dtuucmvie338f" path="res://scripts/Player/PlayerCamera.cs" id="2_jl77m"]
+[ext_resource type="PackedScene" uid="uid://7ltkb0ikgi0o" path="res://LevelTwo.tscn" id="2_k8ej5"]
+[ext_resource type="Texture2D" uid="uid://brclmcets3b0v" path="res://arts/Backgrounds/Blue/blue-stars.png" id="2_x4w24"]
 [ext_resource type="PackedScene" uid="uid://bkfa7u4pn173w" path="res://Scenes/UI/InGameMenu.tscn" id="3_bm7dg"]
 [ext_resource type="PackedScene" uid="uid://bqhx50sd653iu" path="res://Scenes/UI/Hud.tscn" id="4_nf17q"]
 [ext_resource type="Texture2D" uid="uid://dbu4wbtko5sy7" path="res://arts/Transparent.png" id="5_6ojii"]
+[ext_resource type="Script" uid="uid://cl3wt4vcagrpm" path="res://scripts/World/ChunkManager.cs" id="6_6ojii"]
 [ext_resource type="FontFile" uid="uid://c0onw1j6fwv65" path="res://arts/Fonts/Codex-yYVPV.ttf" id="6_k8ej5"]
+[ext_resource type="PackedScene" uid="uid://3734twhb0uys" path="res://Scenes/World/Chunks/First/LevelOne.tscn" id="7_k8ej5"]
+[ext_resource type="PackedScene" uid="uid://h3vffka84v34" path="res://Scenes/Ennemies/Dreadnought/Dreadnought.tscn" id="8_1w88n"]
 
 [sub_resource type="Environment" id="Environment_4narx"]
 background_mode = 3
@@ -109,7 +117,7 @@ corner_radius_bottom_right = 150
 corner_radius_bottom_left = 150
 corner_detail = 5
 
-[sub_resource type="Theme" id="Theme_kfoje"]
+[sub_resource type="Theme" id="Theme_xvnxp"]
 resource_local_to_scene = true
 default_font = ExtResource("6_k8ej5")
 Button/colors/font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
@@ -148,8 +156,56 @@ Panel/styles/panel = SubResource("StyleBoxFlat_2nxiq")
 
 [node name="Main" type="Node2D" unique_id=965224585]
 
+[node name="BackgroundManager" type="Node2D" parent="." unique_id=2014495746 node_paths=PackedStringArray("backgroundSprite")]
+light_mask = 512
+visibility_layer = 512
+z_index = -30
+script = ExtResource("1_ss04b")
+deepSpace = ExtResource("2_1w88n")
+nebula = ExtResource("1_4pger")
+backgroundSprite = NodePath("Parallax2D/Sprite2D")
+
+[node name="Parallax2D" type="Parallax2D" parent="BackgroundManager" unique_id=379244624]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(1280, 720)
+autoscroll = Vector2(2, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="BackgroundManager/Parallax2D" unique_id=399041022]
+position = Vector2(647, 357.99997)
+scale = Vector2(4.806615, 4.5276513)
+texture = ExtResource("1_4pger")
+
+[node name="Parallax2D2" type="Parallax2D" parent="BackgroundManager" unique_id=2116009572]
+repeat_size = Vector2(1280, 720)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="BackgroundManager/Parallax2D2" unique_id=1924897332]
+position = Vector2(642, 342.5)
+scale = Vector2(4.727941, 4.25625)
+texture = ExtResource("2_x4w24")
+
+[node name="WorldRoot" type="Node" parent="." unique_id=1612824026]
+
+[node name="ChunkManager" type="Node2D" parent="WorldRoot" unique_id=1503851813 node_paths=PackedStringArray("ChunksRoot")]
+script = ExtResource("6_6ojii")
+ChunksRoot = NodePath("../ChunksRoot")
+Chunk00 = ExtResource("7_k8ej5")
+Chunk10 = ExtResource("2_k8ej5")
+
+[node name="ChunksRoot" type="Node2D" parent="WorldRoot" unique_id=1982078950]
+
+[node name="Dreadnought" parent="." unique_id=1566359011 instance=ExtResource("8_1w88n")]
+position = Vector2(1612, 870)
+
+[node name="Dreadnought2" parent="." unique_id=658828235 instance=ExtResource("8_1w88n")]
+position = Vector2(1612, 870)
+
+[node name="Dreadnought3" parent="." unique_id=224209900 instance=ExtResource("8_1w88n")]
+position = Vector2(1612, 870)
+
 [node name="PlayerObject" parent="." unique_id=833827351 instance=ExtResource("1_4narx")]
-position = Vector2(3627, 1290)
+top_level = true
+position = Vector2(1361, 1089)
 
 [node name="Camera2D" type="Camera2D" parent="PlayerObject" unique_id=103451983]
 scale = Vector2(4.9999995, 4.9999995)
@@ -167,10 +223,7 @@ environment = SubResource("Environment_4narx")
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1561319392]
 
 [node name="Control" parent="HudLayer" unique_id=1141076350 instance=ExtResource("4_nf17q")]
-theme = SubResource("Theme_kfoje")
+theme = SubResource("Theme_xvnxp")
 
-[node name="WorldRoot" type="Node" parent="." unique_id=1612824026]
-
-[node name="InGameMenu" parent="." unique_id=266350271 node_paths=PackedStringArray("contents") instance=ExtResource("3_bm7dg")]
+[node name="InGameMenu" parent="." unique_id=266350271 instance=ExtResource("3_bm7dg")]
 follow_viewport_enabled = false
-contents = [NodePath(""), NodePath(""), NodePath(""), NodePath(""), NodePath("")]

@@ -34,8 +34,11 @@ public partial class LaserBeam : Node2D
     {
         float delta = (float)deltaD;
 
-        if (firingSource == null)
+        if (firingSource == null || !GodotObject.IsInstanceValid(firingSource))
+        {
+            QueueFree();
             return;
+        }
 
         Vector2 dir = Vector2.Up.Rotated(firingSource.GlobalRotation);
         Vector2 start = firingSource.GlobalPosition;

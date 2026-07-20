@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdayuymcqrcmn"
-path="res://.godot/imported/Blue Nebula 1 - 1024x1024.png-665e88135410b0824707591d1e0b381c.ctex"
+uid="uid://vvjhvvhdlbiw"
+path="res://.godot/imported/Spawner.png-19f6ae06dda6806e9565010975b76f24.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arts/Backgrounds/Blue Nebula 1 - 1024x1024.png"
-dest_files=["res://.godot/imported/Blue Nebula 1 - 1024x1024.png-665e88135410b0824707591d1e0b381c.ctex"]
+source_file="res://arts/Backgrounds/Spawner.png"
+dest_files=["res://.godot/imported/Spawner.png-19f6ae06dda6806e9565010975b76f24.ctex"]
 
 [params]
 

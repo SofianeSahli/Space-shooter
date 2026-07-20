@@ -47,6 +47,7 @@ public partial class Dreadnought : BaseEnnemy
 		Velocity = Velocity.MoveToward(targetVelocity, Acceleration * dt);
 		MoveAndSlide();
 	}
+	
 	public override void _PhysicsProcess(double delta)
 	{
 		base._PhysicsProcess(delta);
@@ -60,6 +61,7 @@ public partial class Dreadnought : BaseEnnemy
 			spawnTimer = SpawnCooldown;
 		}
 	}
+
 	private void TrySpawn()
 	{
 		if (MinionScene == null) return;
@@ -86,6 +88,7 @@ public partial class Dreadnought : BaseEnnemy
 			enemy.TreeExited += OnMinionRemoved;
 		}
 	}
+
 	private void OnMinionRemoved()
 	{
 		currentMinions = Mathf.Max(0, currentMinions - 1);

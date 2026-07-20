@@ -3,13 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://cgygqqyd4k4qu" path="res://arts/MainShip/Engine/BaseEngine/Main Ship - Engines - Base Engine.png" id="1_kly74"]
 [ext_resource type="Script" uid="uid://buooju25jv04r" path="res://scripts/Player/Engine/Engine.cs" id="1_uh6ap"]
 [ext_resource type="Script" uid="uid://d10iglnkdck5e" path="res://scripts/Resources/Engine/EngineData.cs" id="2_xliqn"]
-[ext_resource type="Texture2D" uid="uid://brjrp01hnp4cc" path="res://Sans titre.png" id="4_pex21"]
+[ext_resource type="Texture2D" uid="uid://dk1sfv81odyuq" path="res://Sans titre.png" id="4_pex21"]
 
 [sub_resource type="Resource" id="Resource_02yp7"]
 resource_name = "Stats"
 script = ExtResource("2_xliqn")
-Speed = 200.0
-Acceleration = 350.0
+Speed = 150.0
+Acceleration = 100.0
 Friction = 0.5
 RotationSpeed = 2.0
 Id = "BaseEngine"

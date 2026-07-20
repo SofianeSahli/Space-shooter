@@ -372,6 +372,7 @@ animations = [{
 }]
 
 [node name="Dreadnought" type="CharacterBody2D" unique_id=1566359011 groups=["Hunntersa", "RadarDetectable"]]
+top_level = true
 collision_layer = 4
 collision_mask = 10
 script = ExtResource("1_s42on")

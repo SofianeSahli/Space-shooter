@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://7ltkb0ikgi0o"]
+
+[ext_resource type="Script" uid="uid://bkb14yn8xih8i" path="res://scripts/World/WorldChunk.cs" id="1_m4qa2"]
+
+[node name="Node2D" type="Node2D" unique_id=1311690195]
+script = ExtResource("1_m4qa2")

@@ -1,16 +1,336 @@
 [gd_scene format=3 uid="uid://3734twhb0uys"]
 
-[ext_resource type="PackedScene" uid="uid://dgpgbmfb4sjcw" path="res://Scenes/World/Chunks/First/Parallax.tscn" id="1_vs06n"]
+[ext_resource type="Script" uid="uid://bkb14yn8xih8i" path="res://scripts/World/WorldChunk.cs" id="1_ebtam"]
+[ext_resource type="Texture2D" uid="uid://c7p18y4imrnc8" path="res://arts/Backgrounds/Planet/0.png" id="5_guv1f"]
+[ext_resource type="Texture2D" uid="uid://c331hhdgcm31g" path="res://arts/Backgrounds/Planet/1.png" id="6_3kvfr"]
 [ext_resource type="PackedScene" uid="uid://crtmbuvoshbul" path="res://Scenes/EventsArea/MetorsFallsArea.tscn" id="6_bqtws"]
-[ext_resource type="PackedScene" uid="uid://h3vffka84v34" path="res://Scenes/Ennemies/Dreadnought/Dreadnought.tscn" id="9_d4ro1"]
+[ext_resource type="Texture2D" uid="uid://pclkrin12uip" path="res://arts/Backgrounds/Planet/2.png" id="7_u0fif"]
+[ext_resource type="Texture2D" uid="uid://ba5qeq6tvh35c" path="res://arts/Backgrounds/Planet/3.png" id="8_ra1je"]
+[ext_resource type="Texture2D" uid="uid://b3u3was7jxx0k" path="res://arts/Backgrounds/Planet/4.png" id="9_c1pyk"]
+[ext_resource type="Texture2D" uid="uid://6bkn8vfc25p5" path="res://arts/Backgrounds/Planet/5.png" id="10_btv7j"]
+[ext_resource type="Texture2D" uid="uid://2qk3xtkcs40y" path="res://arts/Backgrounds/Planet/6.png" id="11_f33ah"]
+[ext_resource type="Texture2D" uid="uid://bb4tlk5evgm6b" path="res://arts/Backgrounds/Planet/7.png" id="12_i2weu"]
+[ext_resource type="Texture2D" uid="uid://dds351wjymc2k" path="res://arts/Backgrounds/Planet/8.png" id="13_b4bam"]
+[ext_resource type="Texture2D" uid="uid://c510xyqkokx0w" path="res://arts/Backgrounds/Planet/9.png" id="14_qtxmn"]
+[ext_resource type="Texture2D" uid="uid://d0fvstej2w50r" path="res://arts/Backgrounds/Planet/10.png" id="15_ety1l"]
+[ext_resource type="Texture2D" uid="uid://dsia2qsli662m" path="res://arts/Backgrounds/Planet/11.png" id="16_b8ctt"]
+[ext_resource type="Texture2D" uid="uid://df7co0xounxk1" path="res://arts/Backgrounds/Planet/12.png" id="17_qv6mh"]
+[ext_resource type="Texture2D" uid="uid://dc2kc54dkds27" path="res://arts/Backgrounds/Planet/13.png" id="18_bvrn3"]
+[ext_resource type="Texture2D" uid="uid://doph20orcp4nh" path="res://arts/Backgrounds/Planet/14.png" id="19_j42gs"]
+[ext_resource type="Texture2D" uid="uid://bb7lvjf5wk2mq" path="res://arts/Backgrounds/Planet/15.png" id="20_1pyvb"]
+[ext_resource type="Texture2D" uid="uid://dl1yf763ic0ap" path="res://arts/Backgrounds/Planet/16.png" id="21_nlnql"]
+[ext_resource type="Texture2D" uid="uid://bqqn57uid42i2" path="res://arts/Backgrounds/Planet/17.png" id="22_yq3sg"]
+[ext_resource type="Texture2D" uid="uid://cwweq610pygb6" path="res://arts/Backgrounds/Planet/18.png" id="23_ffkj1"]
+[ext_resource type="Texture2D" uid="uid://1ifvk4tc3hsl" path="res://arts/Backgrounds/Planet/19.png" id="24_0kvjh"]
+[ext_resource type="Texture2D" uid="uid://c8c3sdqhl4qe7" path="res://arts/Backgrounds/Planet/20.png" id="25_w32sc"]
+[ext_resource type="Texture2D" uid="uid://bdhr3gl7a1asr" path="res://arts/Backgrounds/Planet/21.png" id="26_56lm2"]
+[ext_resource type="Texture2D" uid="uid://cj3sebqsfb413" path="res://arts/Backgrounds/Planet/22.png" id="27_gjhiq"]
+[ext_resource type="Texture2D" uid="uid://il16bd0d2xro" path="res://arts/Backgrounds/Planet/23.png" id="28_vd63n"]
+[ext_resource type="Texture2D" uid="uid://boso1vhsuw7dm" path="res://arts/Backgrounds/Planet/24.png" id="29_x5he3"]
+[ext_resource type="Texture2D" uid="uid://bof61igddlxng" path="res://arts/Backgrounds/Planet/25.png" id="30_axkd1"]
+[ext_resource type="Texture2D" uid="uid://dnnstp22eqb3u" path="res://arts/Backgrounds/Planet/26.png" id="31_wwl8f"]
+[ext_resource type="Texture2D" uid="uid://br0aat7lfp6bl" path="res://arts/Backgrounds/Planet/27.png" id="32_36ojb"]
+[ext_resource type="Texture2D" uid="uid://bbjb817fkm6v6" path="res://arts/Backgrounds/Planet/28.png" id="33_cyc22"]
+[ext_resource type="Texture2D" uid="uid://bwsxylmc6itp4" path="res://arts/Backgrounds/Planet/29.png" id="34_1r23x"]
+[ext_resource type="Texture2D" uid="uid://bjmf4o63utihf" path="res://arts/Backgrounds/Planet/31.png" id="35_syirc"]
+[ext_resource type="Texture2D" uid="uid://dt843cangyruf" path="res://arts/Backgrounds/Planet/32.png" id="36_f0tuv"]
+[ext_resource type="Texture2D" uid="uid://cs1subye0lwl0" path="res://arts/Backgrounds/Planet/33.png" id="37_8c7tx"]
+[ext_resource type="Texture2D" uid="uid://dflco1kp35tic" path="res://arts/Backgrounds/Planet/34.png" id="38_f3kb4"]
+[ext_resource type="Texture2D" uid="uid://mpswinrf2ses" path="res://arts/Backgrounds/Planet/35.png" id="39_legmy"]
+[ext_resource type="Texture2D" uid="uid://l8xrtsy5wgx4" path="res://arts/Backgrounds/Planet/36.png" id="40_ng1ly"]
+[ext_resource type="Texture2D" uid="uid://cym6l46b2jpu6" path="res://arts/Backgrounds/Planet/37.png" id="41_tjwy0"]
+[ext_resource type="Texture2D" uid="uid://5t0i24dtwtid" path="res://arts/Backgrounds/Planet/38.png" id="42_w4ljn"]
+[ext_resource type="Texture2D" uid="uid://bqq0y2hpucphr" path="res://arts/Backgrounds/Planet/39.png" id="43_qw8ub"]
+[ext_resource type="Texture2D" uid="uid://dsxj2w5g7wku3" path="res://arts/Backgrounds/Planet/40.png" id="44_1visy"]
+[ext_resource type="Texture2D" uid="uid://yxx4rsbthb5m" path="res://arts/Backgrounds/Planet/41.png" id="45_n1b8r"]
+[ext_resource type="Texture2D" uid="uid://daa4o567sjt0g" path="res://arts/Backgrounds/Planet/42.png" id="46_vohgn"]
+[ext_resource type="Texture2D" uid="uid://cn7lwjhcjdyh6" path="res://arts/Backgrounds/Planet/43.png" id="47_3m8lj"]
+[ext_resource type="Texture2D" uid="uid://dgn0t8qg86u3x" path="res://arts/Backgrounds/Planet/44.png" id="48_ol1v5"]
+[ext_resource type="Texture2D" uid="uid://dw5vgw1l1e00e" path="res://arts/Backgrounds/Planet/45.png" id="49_kvqj2"]
+[ext_resource type="Texture2D" uid="uid://bpsnb5upxb2v2" path="res://arts/Backgrounds/Planet/46.png" id="50_vephg"]
+[ext_resource type="Texture2D" uid="uid://cthwocbrmhen2" path="res://arts/Backgrounds/Planet/47.png" id="51_iuxey"]
+[ext_resource type="Texture2D" uid="uid://dcsrf14ucj581" path="res://arts/Backgrounds/Planet/48.png" id="52_56g7r"]
+[ext_resource type="Texture2D" uid="uid://bcjbbwfa0gguq" path="res://arts/Backgrounds/Planet/49.png" id="53_nwm0m"]
+[ext_resource type="Texture2D" uid="uid://c5nlargqwwkoj" path="res://arts/Backgrounds/Planet/50.png" id="54_bb81y"]
+[ext_resource type="Texture2D" uid="uid://bry5xq8b3jpou" path="res://arts/Backgrounds/Planet/51.png" id="55_emdid"]
+[ext_resource type="Texture2D" uid="uid://b8yxchexyeg22" path="res://arts/Backgrounds/Planet/52.png" id="56_yuuku"]
+[ext_resource type="Texture2D" uid="uid://kvq332xjqg16" path="res://arts/Backgrounds/Planet/53.png" id="57_2buk8"]
+[ext_resource type="Texture2D" uid="uid://ys3mudu5stuj" path="res://arts/Backgrounds/Planet/54.png" id="58_seyue"]
+[ext_resource type="Texture2D" uid="uid://bp6rfe3garglf" path="res://arts/Backgrounds/Planet/55.png" id="59_rrion"]
+[ext_resource type="Texture2D" uid="uid://b8xseq0wmfn2k" path="res://arts/Backgrounds/Planet/56.png" id="60_yk0gb"]
+[ext_resource type="Texture2D" uid="uid://dv6mo74vhgjp0" path="res://arts/Backgrounds/Planet/57.png" id="61_tbml1"]
+[ext_resource type="Texture2D" uid="uid://kvxvft47g8v3" path="res://arts/Backgrounds/Planet/58.png" id="62_sgdkx"]
+[ext_resource type="Texture2D" uid="uid://bwxpe46gg1e0x" path="res://arts/Backgrounds/Planet/59.png" id="63_24s3b"]
+[ext_resource type="Texture2D" uid="uid://bmmmvbm06f15j" path="res://arts/Backgrounds/Planet/60.png" id="64_87ywo"]
+[ext_resource type="Texture2D" uid="uid://dl1a2a716dlhi" path="res://arts/Backgrounds/Planet/61.png" id="65_ijr5r"]
+[ext_resource type="Texture2D" uid="uid://csb32jr526xnj" path="res://arts/Backgrounds/Planet/62.png" id="66_gym7q"]
+[ext_resource type="Texture2D" uid="uid://hqesumx4e7ih" path="res://arts/Backgrounds/Planet/63.png" id="67_02ach"]
+[ext_resource type="Texture2D" uid="uid://c2r43tbks35hc" path="res://arts/Backgrounds/Planet/64.png" id="68_w4ban"]
+[ext_resource type="Texture2D" uid="uid://dsq28wdosywwy" path="res://arts/Backgrounds/Planet/65.png" id="69_bedd2"]
+[ext_resource type="Texture2D" uid="uid://bybbmpc2c3h5o" path="res://arts/Backgrounds/Planet/66.png" id="70_1tfn5"]
+[ext_resource type="Texture2D" uid="uid://cjs2m5mndockb" path="res://arts/Backgrounds/Planet/67.png" id="71_3gk4v"]
+[ext_resource type="Texture2D" uid="uid://fgcf1f4sc6oi" path="res://arts/Backgrounds/Planet/68.png" id="72_uxqwo"]
+[ext_resource type="Texture2D" uid="uid://t8orknhagmpl" path="res://arts/Backgrounds/Planet/69.png" id="73_af67p"]
+[ext_resource type="Texture2D" uid="uid://d3xa4vswg00wt" path="res://arts/Backgrounds/Planet/70.png" id="74_x61xa"]
+[ext_resource type="Texture2D" uid="uid://bvhcdacc41doa" path="res://arts/Backgrounds/Planet/71.png" id="75_mmc4m"]
+[ext_resource type="Texture2D" uid="uid://bu4281u1y48mo" path="res://arts/Backgrounds/Planet/72.png" id="76_tdhvu"]
+[ext_resource type="Texture2D" uid="uid://6m361hqu3lgy" path="res://arts/Backgrounds/Planet/73.png" id="77_3h6o2"]
+[ext_resource type="Texture2D" uid="uid://b12d2ommohc4p" path="res://arts/Backgrounds/Planet/74.png" id="78_cmytf"]
+[ext_resource type="Texture2D" uid="uid://ds3veye3mj3ms" path="res://arts/Backgrounds/Planet/75.png" id="79_4ow41"]
+[ext_resource type="Texture2D" uid="uid://d153dn1w5pip8" path="res://arts/Backgrounds/Planet/76.png" id="80_dd2ge"]
+[ext_resource type="Texture2D" uid="uid://dt8h00tlagvis" path="res://arts/Backgrounds/Planet/77.png" id="81_hntem"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6ggkg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_guv1f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_3kvfr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_u0fif")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ra1je")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_c1pyk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_btv7j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_f33ah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_i2weu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_b4bam")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_qtxmn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ety1l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_b8ctt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_qv6mh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_bvrn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_j42gs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_1pyvb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_nlnql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_yq3sg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_ffkj1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_0kvjh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_w32sc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_56lm2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_gjhiq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_vd63n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_x5he3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_axkd1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_wwl8f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_36ojb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_cyc22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_1r23x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_syirc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_f0tuv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_8c7tx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_f3kb4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_legmy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_ng1ly")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_tjwy0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_w4ljn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_qw8ub")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_1visy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_n1b8r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_vohgn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_3m8lj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_ol1v5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_kvqj2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_vephg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_iuxey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_56g7r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_nwm0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_bb81y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_emdid")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_yuuku")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_2buk8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_seyue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_rrion")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_yk0gb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_tbml1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_sgdkx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_24s3b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_87ywo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_ijr5r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_gym7q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_02ach")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_w4ban")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_bedd2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_1tfn5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_3gk4v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_uxqwo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_af67p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_x61xa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_mmc4m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_tdhvu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_3h6o2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_cmytf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_4ow41")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_dd2ge")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_hntem")
+}],
+"loop": true,
+"name": &"Default",
+"speed": 5.0
+}]
 
 [node name="RootLevel" type="Node2D" unique_id=1689617371]
-top_level = true
-
-[node name="Background3" parent="." unique_id=218395768 instance=ExtResource("1_vs06n")]
+z_index = -2
+script = ExtResource("1_ebtam")
 
 [node name="MeteorFallsArea" parent="." unique_id=198403118 instance=ExtResource("6_bqtws")]
-position = Vector2(439, -811)
 
-[node name="Dreadnought" parent="." unique_id=1566359011 instance=ExtResource("9_d4ro1")]
-position = Vector2(3604, 1073)
+[node name="SpaceStation" type="Node2D" parent="." unique_id=1223949757]
+position = Vector2(4511, 7121.9995)
+scale = Vector2(5, 5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SpaceStation" unique_id=1232939226]
+sprite_frames = SubResource("SpriteFrames_6ggkg")
+animation = &"Default"
+autoplay = "Default"
+frame_progress = 0.4631725

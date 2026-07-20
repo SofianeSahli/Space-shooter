@@ -1,0 +1,45 @@
+[gd_scene format=4 uid="uid://ho8m7s30avc5"]
+
+[ext_resource type="Texture2D" uid="uid://bs6rvg54duldk" path="res://arts/Tilset/2.png" id="1_f8e52"]
+[ext_resource type="Texture2D" uid="uid://p43v3tcxec4q" path="res://arts/Tilset/1.png" id="2_rqjmx"]
+[ext_resource type="Texture2D" uid="uid://s8i4uqaphlce" path="res://arts/Tilset/3.png" id="3_0xwmd"]
+[ext_resource type="Texture2D" uid="uid://saoajyxqu25n" path="res://arts/Tilset/ramp.png" id="4_ii6cv"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f8e52"]
+texture = ExtResource("1_f8e52")
+texture_region_size = Vector2i(32, 32)
+0:0/animation_columns = 2
+0:0/animation_separation = Vector2i(32, 16)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rqjmx"]
+texture = ExtResource("2_rqjmx")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ii6cv"]
+texture = ExtResource("3_0xwmd")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_546f4"]
+texture = ExtResource("4_ii6cv")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_0xwmd"]
+tile_shape = 1
+tile_size = Vector2i(32, 16)
+sources/2 = SubResource("TileSetAtlasSource_f8e52")
+sources/3 = SubResource("TileSetAtlasSource_rqjmx")
+sources/4 = SubResource("TileSetAtlasSource_ii6cv")
+sources/5 = SubResource("TileSetAtlasSource_546f4")
+
+[node name="Node2D" type="Node2D" unique_id=237084466]
+metadata/_edit_horizontal_guides_ = [1786.0]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=7029453]
+y_sort_enabled = true
+position = Vector2(-5, 1)
+tile_map_data = PackedByteArray("AAABAP7/AwAAAAAAAAABAP3/AwAAAAAAAAABAP//AwAAAAAAAAACAP7/AwAAAAAAAAAAAP//BAAAAAAAAAABAAAABAAAAAAAAAABAAEABAAAAAAAAAACAAAABAAAAAAAAAACAP//BAAAAAAAAAAAAP7/BAAAAAAAAAAAAAAABQAAAAAAAAABAPz/AwAAAAAAAAACAP3/AwAAAAAAAAADAPz/AwAAAAAAAAADAPv/AwAAAAAAAAADAPr/AwAAAAAAAAACAPn/AwAAAAAAAAACAPr/AwAAAAAAAAACAPz/AwAAAAAAAAACAPv/AwAAAAAAAAABAPv/AwAAAAAAAAAAAP3/AwAAAAAAAAADAP7/AwAAAAAAAAADAP3/AwAAAAAAAAAEAPz/AwAAAAAAAAAEAPv/AwAAAAAAAAAEAPr/AwAAAAAAAAADAPn/AwAAAAAAAAADAPj/BQAAAAAAAAACAPf/AwAAAAAAAAACAPb/AwAAAAAAAAABAPX/AwAAAAAAAAACAPj/AwAAAAAAAAABAPn/AwAAAAAAAAABAPr/AwAAAAAAAAAAAPz/AwAAAAAAAAAAAPv/AwAAAAAAAAD///v/AwAAAAAAAAAAAPr/AwAAAAAAAAAAAPn/AwAAAAAAAAABAPj/AwAAAAAAAAABAPf/AwAAAAAAAAABAPb/AwAAAAAAAAAAAPf/AwAAAAAAAAAAAPj/AwAAAAAAAAD///z/AwAAAAAAAAD///r/AwAAAAAAAAD///n/AwAAAAAAAAD+//v/AwAAAAAAAAACAPT/BAAAAAAAAAACAPX/BAAAAAAAAAADAPb/BAAAAAAAAAADAPf/BAAAAAAAAAAEAPj/BAAAAAAAAAAFAPj/BAAAAAAAAAAGAPj/BAAAAAAAAAAGAPf/BAAAAAAAAAAHAPb/BAAAAAAAAAAHAPf/BAAAAAAAAAAEAPn/BAAAAAAAAAAFAPr/BAAAAAAAAAAFAPn/BAAAAAAAAAAGAPr/BAAAAAAAAAAGAPn/BAAAAAAAAAAHAPj/BAAAAAAAAAAEAPf/BAAAAAAAAAAEAPb/BAAAAAAAAAADAPX/BAAAAAAAAAADAPT/BAAAAAAAAAACAPP/BAAAAAAAAAACAPL/BAAAAAAAAAAFAPf/BAAAAAAAAAAFAPb/BAAAAAAAAAAEAPX/BAAAAAAAAAAEAPT/BAAAAAAAAAADAPP/BAAAAAAAAAADAPL/BAAAAAAAAAACAPH/BAAAAAAAAAA=")
+tile_set = SubResource("TileSet_0xwmd")
