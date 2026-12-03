@@ -40,9 +40,8 @@ public partial class PickableItem : Area2D
 	{
 		if (body is PlayerObject player)
 		{
-			player.GetNode<Inventory>("Inventory").AddItem(ItemData);
-
-			QueueFree();
+			if (player.GetNode<Inventory>("Inventory").AddItem(ItemData))
+				QueueFree(); // inventory full: leave it on the ground until the timer expires
 		}
 	}
 }

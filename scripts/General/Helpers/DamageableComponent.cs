@@ -27,7 +27,8 @@ public class DamageProcessor
     public float ProcessDamage(DamageData dmg)
     {
         float damage = dmg.Amount;
-        damage *= dmg.CritMultiplier;
+        // A default(DamageData) has CritMultiplier 0; treat it as "no crit".
+        damage *= dmg.CritMultiplier > 0f ? dmg.CritMultiplier : 1f;
         if (shield > 0f && !dmg.IgnoreShield)
         {
             float absorbed = Mathf.Min(shield, damage);
@@ -48,8 +49,9 @@ public class DamageProcessor
         if (!dmg.IgnoreArmor)
         {
             float effectiveArmor = Mathf.Max(0f, armor - dmg.ArmorPenetration);
-            damage -= effectiveArmor;
-            damage = Mathf.Max(1f, damage);
+            // Armor never reduces a hit below 1, but never inflates a hit that is already smaller
+            // (e.g. continuous laser ticks of ~0.3 per frame).
+            damage = Mathf.Max(damage - effectiveArmor, Mathf.Min(damage, 1f));
         }
         OnDamageTaken?.Invoke(damage);
         return damage;

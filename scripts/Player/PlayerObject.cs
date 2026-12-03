@@ -32,6 +32,11 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 			AnimatedSprite.AnimationFinished += OnAnimationFinished;
 	}
 
+	public override void _PhysicsProcess(double delta)
+	{
+		DamageProcessor.Update((float)delta);
+	}
+
 	public void PlayDeathAnimation()
 	{
 		PlayerSprite.Visible = false;
@@ -72,15 +77,19 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 	}
 
 
+	private bool isBlinking = false;
+
 	public async void PerformBlink(Vector2 targetPosition)
 	{
-		if (blinkMaterial == null) return;
+		if (blinkMaterial == null || isBlinking) return;
+		isBlinking = true;
 
 		var space = GetWorld2D().DirectSpaceState;
 		var query = PhysicsRayQueryParameters2D.Create(
 			GlobalPosition,
 			targetPosition
 		);
+		query.Exclude = new Godot.Collections.Array<Rid> { GetRid() };
 
 		var result = space.IntersectRay(query);
 
@@ -100,7 +109,7 @@ public partial class PlayerObject : CharacterBody2D, IDamageable, IShieldable
 		await ToSignal(GetTree().CreateTimer(0.05f), SceneTreeTimer.SignalName.Timeout);
 		blinkMaterial.SetShaderParameter("direction", 1f);
 		await FadeBlink(0f, 1f);
-
+		isBlinking = false;
 	}
 
 	private async Task FadeBlink(float from, float to)

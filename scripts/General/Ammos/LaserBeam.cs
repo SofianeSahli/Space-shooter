@@ -44,10 +44,7 @@ public partial class LaserBeam : Node2D
         Vector2 start = firingSource.GlobalPosition;
         GlobalPosition = start;
         Vector2 endRay = start + dir * MaxLength;
-        var space = GetWorld2D().DirectSpaceState;
-        var result = space.IntersectRay(
-            PhysicsRayQueryParameters2D.Create(start, endRay)
-        );
+        var result = CastBeam(start, endRay);
         float targetLength = result.Count > 0
             ? start.DistanceTo((Vector2)result["position"])
             : MaxLength;
@@ -72,8 +69,6 @@ public partial class LaserBeam : Node2D
         {
             impact.GlobalPosition = start + end;
             impact.Visible = currentLength > 5f;
-
-            impact.Visible = true;
             impact.Rotation = dir.Angle() + Mathf.Pi / 2f;
         }
 
@@ -88,12 +83,46 @@ public partial class LaserBeam : Node2D
                 {
                     Amount = DamagePerSecond * delta,
                     Source = this,
-                    Type = DamageType.Laser
+                    Type = DamageType.Laser,
+                    CritMultiplier = 1f,
+                    // Continuous ticks must not be floored to 1 by armor
+                    IgnoreArmor = true
                 });
 
             }
         }
 
         Visible = currentLength > 1f;
+    }
+
+    // Ray that also hits damageable Areas (asteroids), but ignores other Areas
+    // (pickups, event zones, shots) and the firing ship itself.
+    private Godot.Collections.Dictionary CastBeam(Vector2 start, Vector2 end)
+    {
+        var space = GetWorld2D().DirectSpaceState;
+        var exclude = new Godot.Collections.Array<Rid>();
+        if (firingSource?.GetParent() is CollisionObject2D owner)
+            exclude.Add(owner.GetRid());
+
+        for (int i = 0; i < 8; i++)
+        {
+            var query = PhysicsRayQueryParameters2D.Create(start, end);
+            query.CollideWithAreas = true;
+            query.Exclude = exclude;
+            var result = space.IntersectRay(query);
+
+            if (result.Count == 0)
+                return result;
+
+            var collider = result["collider"].As<GodotObject>();
+            if (collider is IDamageable || collider is not CollisionObject2D co)
+                return result;
+            if (collider is not Area2D)
+                return result; // solid body: the beam stops here
+
+            exclude.Add(co.GetRid());
+        }
+
+        return new Godot.Collections.Dictionary();
     }
 }

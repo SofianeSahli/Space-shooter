@@ -6,6 +6,8 @@ public partial class BaseShot : Area2D
 	protected float damage;
 	public Vector2 direction;
 	public AmmoData ammoData;
+	[Export] public float MaxLifetime = 8f;
+	private float age = 0f;
 	[Export]
 	VisibleOnScreenNotifier2D VisibleOnScreenNotifier2D;
 	public override void _Ready()
@@ -18,6 +20,11 @@ public partial class BaseShot : Area2D
 	public override void _Process(double delta)
 	{
 		GlobalPosition += direction * speed * (float)delta;
+
+		// ScreenExited only fires after a shot was on screen; never leak the others
+		age += (float)delta;
+		if (age >= MaxLifetime)
+			QueueFree();
 	}
 
 	public virtual void Setup(InstantAmmoData ammo, float finalDamage = 0)

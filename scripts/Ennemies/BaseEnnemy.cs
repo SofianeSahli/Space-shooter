@@ -32,7 +32,8 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
     {
         Cannon = GetNodeOrNull<Marker2D>("Cannon");
         Animator = GetNodeOrNull<AnimatedSprite2D>("Animator");
-        Animator.AnimationFinished += OnAnimationFinished;
+        if (Animator != null)
+            Animator.AnimationFinished += OnAnimationFinished;
         HealthManager = DamageableHelper.Setup(this, OnShouldDie, OnTookDamage);
         player = PlayerEventBus.Instance?.GetPlayerObject() as CharacterBody2D;
         var radar = GetTree().GetFirstNodeInGroup("Radar") as Radar;
@@ -174,6 +175,12 @@ public abstract partial class BaseEnnemy : CharacterBody2D, IDamageable
             if (child == Animator) continue;
 
             child.ProcessMode = ProcessModeEnum.Disabled;
+
+            // ProcessMode does not remove shapes from the physics space
+            if (child is CollisionShape2D shape)
+                shape.SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
+            else if (child is CollisionPolygon2D poly)
+                poly.SetDeferred(CollisionPolygon2D.PropertyName.Disabled, true);
 
             if (child is CanvasItem canvasItem)
                 canvasItem.Visible = false;

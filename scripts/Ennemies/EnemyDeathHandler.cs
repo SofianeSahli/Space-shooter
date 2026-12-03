@@ -51,7 +51,7 @@ public static class EnemyDeathHandler
 		Godot.Engine.TimeScale = timeScale;
 
 		await node.ToSignal(
-			node.GetTree().CreateTimer(0.05f),
+			node.GetTree().CreateTimer(0.05f, true, false, true), // ignore time scale
 			SceneTreeTimer.SignalName.Timeout
 		);
 
