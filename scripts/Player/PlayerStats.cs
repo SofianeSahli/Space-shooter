@@ -71,6 +71,7 @@ public partial class PlayerStats : Node
         CanChargeAttack = HasModifier(
             StatType.EnableChargedShot
         );
+        Friction = EngineData.Friction;
         BoostMultiplier = EngineData.BoostMultiplier;
         MaxBoostEnergy = EngineData.MaxBoostEnergy;
         RechargeRate = EngineData.RechargeRate;

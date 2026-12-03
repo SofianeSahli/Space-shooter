@@ -155,6 +155,7 @@ metadata/_custom_type_script = "uid://cvdcp023sj4si"
 [node name="PlayerObject" type="CharacterBody2D" unique_id=833827351 groups=["PlayerObject"]]
 visibility_layer = 15
 collision_mask = 15
+motion_mode = 1
 script = ExtResource("1_tfryp")
 Damaged = ExtResource("2_7jct2")
 SlightDamage = ExtResource("3_dnrfy")

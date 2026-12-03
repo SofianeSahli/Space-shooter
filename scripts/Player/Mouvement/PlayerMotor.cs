@@ -19,39 +19,41 @@ public partial class PlayerMotor : Node2D
 
     public void TickMovement(Vector2 input, bool isBoosting, float dt)
     {
-        Vector2 velocity = Player.Velocity;
-        Vector2 mousePos = GetGlobalMousePosition();
-        Vector2 toMouse = mousePos - Player.GlobalPosition;
-
-        // ---------------- ROTATION ----------------
+        // ---------------- ROTATION (constant angular speed, no easing tail) ----------------
+        Vector2 toMouse = GetGlobalMousePosition() - Player.GlobalPosition;
         if (toMouse.Length() > 5f)
         {
             float targetRotation = toMouse.Angle() + Mathf.Pi / 2f;
-            Player.Rotation = Mathf.LerpAngle(
-                Player.Rotation,
-                targetRotation,
-                stats.RotationSpeed * dt
-            );
+            float diff = Mathf.AngleDifference(Player.Rotation, targetRotation);
+            float step = stats.RotationSpeed * dt;
+            Player.Rotation += Mathf.Clamp(diff, -step, step);
         }
 
         // ---------------- INPUT ----------------
         if (input.Length() > 1f)
             input = input.Normalized();
 
-        float currentMaxSpeed = stats.Speed;
-        float effectiveAcceleration = stats.Acceleration;
-        float effectiveFriction = stats.Friction;
+        // Boost without direction input thrusts forward
+        if (isBoosting && input == Vector2.Zero)
+            input = Vector2.Up;
+
+        // Velocity moves toward a target: thrust when steering, friction when idle.
+        // This gives acceleration, braking and drift decay without special cases
+        // and without snapping the speed.
+        Vector2 targetVelocity = Vector2.Zero;
+        float rate = stats.Friction;
 
         if (input != Vector2.Zero)
         {
             float speedFactor = (input.Y < 0 || Mathf.Abs(input.X) > 0) ? 0.33f : 1f;
-            currentMaxSpeed = stats.Speed * speedFactor;
+            float maxSpeed = stats.Speed * speedFactor;
+            rate = stats.Acceleration;
 
             if (isBoosting)
             {
+                maxSpeed *= stats.BoostMultiplier;
+                rate *= stats.BoostAccelerationModifier;
                 engine.UpdateAnimation(EngineData.BOOST_ANIMATION);
-                currentMaxSpeed *= stats.BoostMultiplier;
-                effectiveAcceleration *= stats.BoostAccelerationModifier;
             }
             else
             {
@@ -60,29 +62,16 @@ public partial class PlayerMotor : Node2D
 
             Vector2 forward = -Player.Transform.Y;
             Vector2 right = Player.Transform.X;
-            Vector2 moveDir = forward * input.Y + right * input.X;
-            Vector2 targetVelocity = moveDir * currentMaxSpeed;
-            Vector2 accelerationForce = moveDir * effectiveAcceleration;
-
-            float alignment = velocity.Normalized().Dot(targetVelocity.Normalized());
-            if (velocity.Length() < currentMaxSpeed || alignment > 0)
-            {
-                velocity += accelerationForce * dt;
-            }
+            targetVelocity = (forward * input.Y + right * input.X) * maxSpeed;
         }
-
-        // Apply friction (deceleration in units/sec²)
-        if (velocity.Length() > 0)
+        else
         {
-            float frictionDecel = Mathf.Min(effectiveFriction * dt, velocity.Length());
-            velocity = velocity.MoveToward(Vector2.Zero, frictionDecel);
+            engine.UpdateAnimation(""); // flames off
         }
 
-        // Clamp to max speed
-        Player.Velocity = velocity.LimitLength(currentMaxSpeed);
+        Player.Velocity = Player.Velocity.MoveToward(targetVelocity, rate * dt);
         engine?.ChangeAnimation(Player.Velocity);
         Player.MoveAndSlide();
-      //  ClampPlayerToBounds();
     }
 /*
     private void ClampPlayerToBounds()

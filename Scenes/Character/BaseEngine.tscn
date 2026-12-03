@@ -8,10 +8,10 @@
 [sub_resource type="Resource" id="Resource_02yp7"]
 resource_name = "Stats"
 script = ExtResource("2_xliqn")
-Speed = 150.0
-Acceleration = 100.0
-Friction = 0.5
-RotationSpeed = 2.0
+Speed = 400.0
+Acceleration = 800.0
+Friction = 200.0
+RotationSpeed = 6.0
 Id = "BaseEngine"
 Name = "Base Engine"
 Icon = ExtResource("1_kly74")
