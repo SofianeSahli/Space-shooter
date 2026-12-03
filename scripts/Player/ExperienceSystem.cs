@@ -29,6 +29,16 @@ public partial class ExperienceSystem : Node2D
         PlayerEventBus.Instance.EmitExperienceUpdate(CurrentXp, XpToNextLevel, CurrentLevel, SkillPoint);
 
     }
+    public bool SpendSkillPoint()
+    {
+        if (SkillPoint <= 0)
+            return false;
+
+        SkillPoint--;
+        PlayerEventBus.Instance.EmitExperienceUpdate(CurrentXp, XpToNextLevel, CurrentLevel, SkillPoint);
+        return true;
+    }
+
     private void UpdateXpRequirement()
     {
         XpToNextLevel = 100 + CurrentLevel * 200;

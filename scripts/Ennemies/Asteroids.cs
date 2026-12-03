@@ -57,7 +57,7 @@ public partial class Asteroids : Area2D, IDamageable
 	{
 		if (isDying) return;
 		Position += new Vector2(MouvementX, 1f) * Speed * (float)delta;
-		Rotate(RotationAngle);
+		Rotate(RotationAngle * 60f * (float)delta); // RotationAngle was tuned as radians per frame at 60 FPS
 	}
 
 	public void CollisionDetected(Node2D body)
@@ -106,7 +106,8 @@ public partial class Asteroids : Area2D, IDamageable
 	public override void _ExitTree()
 	{
 		base._ExitTree();
-		Animator.AnimationFinished -= OnAnimationFinished;
+		if (Animator != null)
+			Animator.AnimationFinished -= OnAnimationFinished;
 	}
 
 	public void OnShouldDie()

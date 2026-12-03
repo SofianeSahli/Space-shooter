@@ -44,6 +44,9 @@ public partial class SkillTreeManager : Node2D
         if (!CanUnlock(SkillNodeData))
             return false;
 
+        if (!ExperienceSystem.SpendSkillPoint())
+            return false;
+
         UnlockedNodes.Add(SkillNodeData);
         if (SkillNodeData.Skill.Type == SkillType.Active)
         {

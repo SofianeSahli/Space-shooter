@@ -22,6 +22,9 @@ public partial class ChunkManager : Node
 
     public override void _Process(double delta)
     {
+        if (Player == null || !IsInstanceValid(Player))
+            return;
+
         Vector2I playerChunk = GetChunkCoordinate(Player.GlobalPosition);
 
         if (playerChunk != currentPlayerChunk)

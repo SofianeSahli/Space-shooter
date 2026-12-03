@@ -8,7 +8,7 @@ public partial class GameManager : Node
 	[Export] public SkillDatabase SkillDatabase;
 	[Export] public ItemsDatabaseData ItemsDatabase;
 	public int Score  {get; private set;} = 0;
-	public int Cash  {get; private set;} = 100000000;
+	public int Cash  {get; private set;} = 1000;
 	public Rect2 WorldBounds = new Rect2(-5000, -5000, 10000, 10000);
 
 	public static GameManager Instance { get; private set; }

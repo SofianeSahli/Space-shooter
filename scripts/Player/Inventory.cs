@@ -115,6 +115,16 @@ public partial class Inventory : Node
 		return 0;
 	}
 
+	private int GetQuantity(ItemData item)
+	{
+		foreach (var slot in Slots)
+		{
+			if (slot != null && slot.Item == item)
+				return slot.Quantity;
+		}
+		return 0;
+	}
+
 	public int UseItem(ItemData item, bool IsPrimary = true)
 	{
 		if (item == null)
@@ -124,17 +134,22 @@ public partial class Inventory : Node
 		if (item.UsageType == UsageType.Consumable)
 		{
 
+			bool used = false;
+
 			if (item.Modifiers != null && item.Modifiers.Count > 0)
 			{
 				foreach (var mod in item.Modifiers)
 				{
 					PlayerStats?.AddModifier(mod);
 				}
+				used = true;
 			}
-			else
-			{
-				item.GameEffect.Apply(PlayerObject);
-			}
+
+			if (item.GameEffect != null)
+				used |= item.GameEffect.Apply(PlayerObject);
+
+			if (!used)
+				return GetQuantity(item); // effect did not apply (e.g. wrong ammo): keep the item
 			return RemoveItem(item, 1);
 		}
 		else

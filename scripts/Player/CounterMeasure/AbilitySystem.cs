@@ -142,11 +142,10 @@ public partial class AbilitySystem : Node2D
         if (modifier == null)
             return;
 
-        activeModifiers.Add(modifier);
-
+        // Create missing states first: a state created here replays activeModifiers,
+        // so adding the new modifier before would apply it twice.
         if (CounterMeasures != null)
         {
-
             foreach (var skill in CounterMeasures)
             {
                 if (skill == null) continue;
@@ -154,13 +153,17 @@ public partial class AbilitySystem : Node2D
             }
         }
 
+        activeModifiers.Add(modifier);
+
         foreach (var state in stateMap.Values)
         {
             if (state == null)
                 continue;
 
             state.Stats ??= new RuntimeAbility(state.SkillsData.Ability);
-            if (state.SkillsData.Id != modifier.UpdatableAbilityId)
+            // Same rule as GetOrCreateState: a null id targets every ability
+            if (modifier.UpdatableAbilityId != null &&
+                state.SkillsData.Id != modifier.UpdatableAbilityId)
                 continue;
 
             state.Stats.ApplyModifier(modifier);
