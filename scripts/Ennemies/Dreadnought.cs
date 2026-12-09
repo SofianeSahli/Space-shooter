@@ -17,7 +17,7 @@ public partial class Dreadnought : BaseEnnemy
 	public override void _Ready()
 	{
 		base._Ready();
-		MinionScene = GD.Load<PackedScene>("res://Scenes/Ennemies/Hunter.tscn");
+		MinionScene ??= GD.Load<PackedScene>("res://Scenes/Ennemies/Hunter.tscn");
 		ShootRange = 700;
 		if (ExperienceReward == 0f)
 			ExperienceReward = 50f;
@@ -55,7 +55,10 @@ public partial class Dreadnought : BaseEnnemy
 		float dt = (float)delta;
 		spawnTimer -= dt;
 
-		if (spawnTimer <= 0f)
+		bool playerNear = player != null &&
+			GlobalPosition.DistanceTo(player.GlobalPosition) <= DetectionRange;
+
+		if (spawnTimer <= 0f && playerNear)
 		{
 			TrySpawn();
 			spawnTimer = SpawnCooldown;

@@ -15,7 +15,6 @@ public class AmmosRuntime
     public AmmosRuntime(AmmoData data)
     {
         AmmoData = data;
-        GD.Print(data.MagazineSize, data.MaxReserveAmmo);
         CurrentAmmo = data.MagazineSize;
         ReserveAmmo = data.MaxReserveAmmo;
     }
@@ -97,6 +96,7 @@ public class AmmosRuntime
 
     public float GetMagazinePercent()
     {
+        if (AmmoData.MagazineSize <= 0f) return 0f;
         return CurrentAmmo / AmmoData.MagazineSize;
     }
 
@@ -115,6 +115,12 @@ public class AmmosRuntime
     public void Replenish(float amount)
     {
         ReserveAmmo += amount;
-        StartReload();
+        if (AmmoData.MaxReserveAmmo > 0f)
+            ReserveAmmo = Mathf.Min(ReserveAmmo, AmmoData.MaxReserveAmmo);
+
+        // Only reload automatically if the magazine ran dry; never interrupt shooting
+        // or restart a reload in progress just because ammo was picked up.
+        if (CurrentAmmo <= 0f && !IsReloading && ReserveAmmo > 0f)
+            StartReload();
     }
 }

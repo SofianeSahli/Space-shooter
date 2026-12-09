@@ -61,7 +61,7 @@ public partial class Mines : Area2D
             Shape = shape,
             Transform = new Transform2D(0, GlobalPosition),
             CollideWithBodies = true,
-            CollideWithAreas = false,
+            CollideWithAreas = true, // asteroids are Area2D
             Exclude = new Godot.Collections.Array<Rid> { GetRid() }
         };
 
